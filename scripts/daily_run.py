@@ -136,7 +136,7 @@ def test_all_library(out_dir: Path) -> int:
                 {
                     "id": post["id"],
                     "layout": post["layout"],
-                    "theme": post["theme"],
+                    "theme": post.get("theme", post.get("palette", "photo")),
                     "png": res["png_path"],
                     "min_font_px": res["qa"].get("min_font_size_px"),
                     "ok": res["qa"].get("ok"),
