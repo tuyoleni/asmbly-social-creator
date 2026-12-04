@@ -20,25 +20,29 @@ Great social design adapts proven visual structures that already stop thumbs on 
 
 Base directory: `/home/antigravity/asmbly-social-creator`.
 
-- `scripts/discover_pins.py` — Deterministic Pinterest self-discovery via Composio (`--list-unseen`, `--next`, `--save-image`).
-- `scripts/generate_from_pin.py` — 1-of-1 Pinterest-image-to-bespoke-HTML Vision generator + Visual Self-QA (zero reused templates; used automatically on GitHub Actions when `GEMINI_API_KEY` is configured).
-- `scripts/render.py` — Strict 2x Retina (`2160×2700`) Playwright renderer with local `Inter-Variable.woff2`, unmodified `brand/asmbly.svg` / `brand/asmbly-icon.svg`, and automated DOM QA (`>=28px` mobile legibility + zero fake carousel cues).
-- `scripts/daily_run.py` — 100% Pinterest-driven weekday runner (`queue/` first, then autonomous `discover_pins.py` + `generate_from_pin.py` — never falls back to recycled templates).
-- `scripts/publish.py` — Auto-publisher to Instagram (`@simeon.json` via Composio) and Asmbly LinkedIn Company Page (via Buffer).
+- `scripts/discover_pins.py` — Deterministic Pinterest self-discovery via Composio (`--list-unseen`, `--next`, `--media-type all|image|video`, `--save-image`) covering BOTH static layouts and Pinterest Reels/motion inspiration.
+- `scripts/generate_from_pin.py` — 1-of-1 Pinterest-image-to-bespoke-HTML Vision generator + Visual Self-QA (zero reused templates).
+- `scripts/render.py` — Strict 2x Retina (`2160×2700`) Playwright renderer for 4:5 graphics (`>=28px` mobile floor + zero fake carousel cues).
+- `scripts/render_reel.py` + `scripts/audio.py` — Unified 9:16 (`1080×1920`, 30fps) Reels motion renderer + Instagram Reels safe-zone QA + contact-sheet export + warm editorial background music mixed at **exact `50%` volume (`--music-volume 0.50`)**.
+- `scripts/daily_run.py` — Unified Pinterest-driven weekday runner handling BOTH 4:5 graphics and 9:16 Reels (`queue/*.mp4`, `queue/*.reel.html`, `queue/*.png`, `queue/*.html`).
+- `scripts/publish.py` — Unified auto-publisher to Instagram (Feed Photos + Reels via Composio) and Asmbly LinkedIn Company Page (Images + Native Video via Buffer).
 - `brand/layout_references.json` — Catalog of proven Pinterest pin archetypes.
 - `brand/backgrounds/` — Bundled sunlit architectural/foliage/dappled-shadow photography for zero-network offline rendering.
 - `brand/facts.json` & `brand/tokens.json` — Verified Asmbly facts, metrics, 11 native curriculums, and real `asmbly.space` design tokens.
-- `seen.json` — Tracks every used Pinterest `pin_id` and published post so no pin or post is repeated.
+- `seen.json` — Tracks every used Pinterest `pin_id` and published post/Reel so no pin is ever repeated.
 
 ---
 
-## Non-Negotiable Visual Quality Gates
+## Non-Negotiable Visual & Audio Quality Gates
 
-Every single graphic — built 1-of-1 from an unseen Pinterest pin by Antigravity or `scripts/generate_from_pin.py` — MUST pass ALL of these rules:
+Every single graphic or Reel — built 1-of-1 from an unseen Pinterest pin by Antigravity or `scripts/generate_from_pin.py` — MUST pass ALL of these rules:
 
-### 1. Bright, Crisp Editorial Surfaces (No Muddy Dark Canvases)
+### 1. Bright, Crisp Editorial Surfaces (NEVER Dark Navy Backgrounds)
 - Prefer **warm cream (`#faf9f7`)**, **cool architectural stone (`#e9ebef` / `#f4f6f9`)**, **pure white (`#ffffff`)**, **serene sunlit photography** (`brand/backgrounds/foliage-sky.jpg`, `morning-light.jpg`), and **vibrant Asmbly color cards** (`#266df0` royal blue, real 5E `oklch` mint/gold/blue).
-- **AVOID muddy flat dark-navy (`#0f1a26`) full-bleed backgrounds** with dark-on-dark cards — they look dull on mobile feeds. Use `#0f1a26` strictly as high-contrast ink or crisp solid cut-out blocks on a light canvas.
+- **NEVER use dark navy (`#0f1a26`) as a full-bleed background** on static posts OR Reels. Use `#0f1a26` / `#11161d` strictly for crisp high-contrast typography or cut-out blocks on light canvases.
+
+### 1b. Reels Background Audio = 50% Volume
+- Always mix Reel background music at **`50%` volume (`--music-volume 0.50`)** via `scripts/audio.py` so music feels warm, calm, and never overpowering.
 
 ### 2. True Mobile-Feed Typography (`>= 28px` Hard Floor on `1080px` Canvas)
 An Instagram/LinkedIn `1080×1350` graphic displays at ~`375px` wide on a phone (`0.35x` scale). Anything below `28px` shrinks under `10px` and becomes unreadable:

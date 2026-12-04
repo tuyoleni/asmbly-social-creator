@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #faf9f7;
+    color: #11161d;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Instagram Reels safe zone: top>=240, bottom>=380, left>=76, right>=124 */
+    padding: 240px 128px 390px 84px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Subtle top brand badge that stays clean across scenes */
+  .top-brand {
+    position: absolute;
+    top: 230px;
+    left: 84px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 30;
+  }
+  .top-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .top-word {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #11161d;
+  }
+
+  /* SCENE 1: Warm Cream Kinetic Hook */
+  #s1 {
+    background: #faf9f7;
+    gap: 44px;
+  }
+  .hook-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hook-line {
+    font-size: 92px;
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    color: #11161d;
+    will-change: transform, opacity;
+  }
+  .hook-line.blue {
+    color: #266df0;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1.8px solid #dce2ea;
+    border-radius: 24px;
+    padding: 24px 32px;
+    box-shadow: 0 18px 46px rgba(17, 22, 29, 0.06);
+  }
+  .stat-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #266df0;
+    flex-shrink: 0;
+  }
+  .stat-text {
+    font-size: 34px;
+    font-weight: 400;
+    color: #36414e;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .stat-text strong {
+    color: #11161d;
+    font-weight: 600;
+  }
+
+  /* SCENE 2: Vibrant Royal Blue Counter Card */
+  #s2 {
+    background: #f4f6f9;
+    align-items: center;
+    padding: 240px 84px 360px 84px;
+  }
+  .blue-card {
+    width: 100%;
+    border-radius: 44px;
+    background: #266df0;
+    color: #ffffff;
+    padding: 76px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 46px;
+    box-shadow: 0 36px 90px rgba(38, 109, 240, 0.28);
+  }
+  .s2-kicker {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.84);
+  }
+  .s2-counter {
+    font-size: 168px;
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+  .s2-bar-track {
+    width: 100%;
+    height: 16px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.24);
+    overflow: hidden;
+  }
+  .s2-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: #ffffff;
+  }
+  .s2-title {
+    font-size: 62px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #ffffff;
+  }
+
+  /* SCENE 3: 5E Editorial Cards Cascade on Crisp Light Canvas */
+  #s3 {
+    background: #faf9f7;
+    gap: 26px;
+    padding: 290px 116px 360px 80px;
+  }
+  .s3-head {
+    font-size: 74px;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    color: #11161d;
+    margin-bottom: 18px;
+  }
+  .five-card {
+    position: relative;
+    background: #ffffff;
+    border: 1.8px solid #1b222a;
+    border-radius: 26px;
+    padding: 26px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(17, 22, 29, 0.06);
+  }
+  .five-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .five-sub {
+    font-size: 30px;
+    font-weight: 400;
+    color: #535e6b;
+    letter-spacing: -0.015em;
+  }
+  .five-title {
+    font-size: 46px;
+    font-weight: 500;
+    color: #11161d;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .five-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 600;
+    color: #11161d;
+    flex-shrink: 0;
+  }
+
+  /* SCENE 4: Clean White Tabbed Folder Payoff */
+  #s4 {
+    background: #eef1f5;
+    align-items: center;
+    padding: 240px 104px 360px 80px;
+  }
+  .folder-wrap {
+    position: relative;
+    width: 780px;
+    height: 980px;
+    filter: drop-shadow(0 26px 46px rgba(15, 27, 38, 0.09));
+  }
+  .f-tab {
+    position: absolute;
+    right: -48px;
+    width: 80px;
+    height: 196px;
+    border-radius: 0 26px 26px 0;
+    z-index: 1;
+  }
+  .f-top-tab {
+    position: absolute;
+    top: 0;
+    right: -48px;
+    width: 74px;
+    height: 224px;
+    border-radius: 0 28px 28px 0;
+    background: #ffffff;
+    z-index: 5;
+  }
+  .f-body {
+    position: relative;
+    z-index: 4;
+    width: 780px;
+    height: 980px;
+    border-radius: 34px 0 34px 34px;
+    background: #ffffff;
+    padding: 76px 64px 68px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .f-headline {
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: #11161d;
+  }
+  .f-mid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: auto 0;
+  }
+  .f-sub {
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #465361;
+    letter-spacing: -0.015em;
+  }
+  .f-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    background: #266df0;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 20px 42px;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .f-foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .f-logo {
+    width: 38px;
+    height: 38px;
+    color: #11161d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .f-brand {
+    font-size: 34px;
+    font-weight: 500;
+    color: #11161d;
+    letter-spacing: -0.02em;
+  }
+</style>
+</head>
+<body>
+  <div class="top-brand" id="topBrand">
+    <div class="top-icon">{{ASMBLY_ICON_SVG}}</div>
+    <div class="top-word">Asmbly Planner</div>
+  </div>
+
+  <!-- SCENE 1: 0.0s - 2.8s -->
+  <section class="scene" id="s1">
+    <div class="hook-lines">
+      <div class="hook-line" id="h1">Sunday night.</div>
+      <div class="hook-line" id="h2">Still formatting</div>
+      <div class="hook-line blue" id="h3">lesson tables?</div>
+    </div>
+    <div class="stat-pill" id="pill1">
+      <span class="stat-dot" data-bleed="true"></span>
+      <span class="stat-text"><strong>72%</strong> of a teacher's week goes to admin.</span>
+    </div>
+  </section>
+
+  <!-- SCENE 2: 2.8s - 6.2s -->
+  <section class="scene" id="s2">
+    <div class="blue-card" id="blueCard">
+      <div class="s2-kicker">One syllabus topic in.</div>
+      <div class="s2-counter" id="counter">00s</div>
+      <div class="s2-bar-track" data-bleed="true"><div class="s2-bar-fill" id="barFill" data-bleed="true"></div></div>
+      <div class="s2-title">One complete 5E lesson out.</div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: 6.2s - 9.6s -->
+  <section class="scene" id="s3">
+    <div class="s3-head" id="s3Head">All 5 phases ready.</div>
+    <div class="five-card" id="c1">
+      <div class="five-left"><span class="five-sub">Spark curiosity</span><span class="five-title">Engage</span></div>
+      <div class="five-badge" style="background:oklch(0.8 0.15 80);">1</div>
+    </div>
+    <div class="five-card" id="c2">
+      <div class="five-left"><span class="five-sub">Guided discovery</span><span class="five-title">Explore</span></div>
+      <div class="five-badge" style="background:oklch(0.74 0.14 155);">2</div>
+    </div>
+    <div class="five-card" id="c3">
+      <div class="five-left"><span class="five-sub">Core concepts</span><span class="five-title">Explain</span></div>
+      <div class="five-badge" style="background:oklch(0.72 0.14 250);">3</div>
+    </div>
+    <div class="five-card" id="c4">
+      <div class="five-left"><span class="five-sub">Real application</span><span class="five-title">Elaborate</span></div>
+      <div class="five-badge" style="background:oklch(0.72 0.13 295);">4</div>
+    </div>
+    <div class="five-card" id="c5">
+      <div class="five-left"><span class="five-sub">Worksheets &amp; marking guide</span><span class="five-title">Evaluate</span></div>
+      <div class="five-badge" style="background:oklch(0.72 0.13 22);">5</div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: 9.6s - 12.0s -->
+  <section class="scene" id="s4">
+    <div class="folder-wrap" id="folderWrap">
+      <div class="f-tab" data-bleed="true" style="top:260px; background:oklch(0.74 0.14 155);"></div>
+      <div class="f-tab" data-bleed="true" style="top:486px; background:oklch(0.72 0.13 295);"></div>
+      <div class="f-top-tab" data-bleed="true"></div>
+      <div class="f-body">
+        <div class="f-mid">
+          <div class="f-headline">More time<br />to teach.</div>
+          <div class="f-sub">Try Asmbly Planner free for 30 days with your real syllabus.</div>
+          <div class="f-cta">asmbly.space</div>
+        </div>
+        <div class="f-foot">
+          <div class="f-logo">{{ASMBLY_LOGO_SVG}}</div>
+          <div class="f-brand">Asmbly</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function easeOutCubic(x) { const c = clamp(x, 0, 1); return 1 - Math.pow(1 - c, 3); }
+  function easeOutBack(x) {
+    const c = clamp(x, 0, 1);
+    const c1 = 1.4, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+  }
+  function sceneAlpha(t, start, end, fade = 0.22) {
+    if (t < start - fade || t > end + fade) return 0;
+    const fin = start === 0 ? 1 : easeOutCubic((t - (start - fade)) / (fade * 1.4));
+    const fout = end >= 12.0 ? 1 : easeOutCubic(((end + fade) - t) / (fade * 1.4));
+    return clamp(Math.min(fin, fout), 0, 1);
+  }
+
+  const s1 = document.getElementById('s1');
+  const s2 = document.getElementById('s2');
+  const s3 = document.getElementById('s3');
+  const s4 = document.getElementById('s4');
+  const topBrand = document.getElementById('topBrand');
+
+  const h1 = document.getElementById('h1');
+  const h2 = document.getElementById('h2');
+  const h3 = document.getElementById('h3');
+  const pill1 = document.getElementById('pill1');
+
+  const blueCard = document.getElementById('blueCard');
+  const counter = document.getElementById('counter');
+  const barFill = document.getElementById('barFill');
+
+  const s3Head = document.getElementById('s3Head');
+  const cards = ['c1', 'c2', 'c3', 'c4', 'c5'].map(id => document.getElementById(id));
+  const tilts = [-1.8, 1.4, -1.2, 1.6, -1.0];
+
+  const folderWrap = document.getElementById('folderWrap');
+
+  window.__setTime = function(t) {
+    // Top brand visible cleanly on scenes 1-3, fades out gracefully on scene 4 (folder has its own lockup)
+    topBrand.style.opacity = t < 9.3 ? 1 : clamp(1 - (t - 9.3) / 0.35, 0, 1);
+
+    // Scene 1: 0.0 -> 2.8s
+    const a1 = sceneAlpha(t, 0.0, 2.75);
+    s1.style.opacity = a1;
+    if (a1 > 0) {
+      [h1, h2, h3].forEach((el, idx) => {
+        const p = easeOutCubic((t - idx * 0.16) / 0.48);
+        el.style.opacity = p;
+        el.style.transform = `translateY(${(1 - p) * 44}px)`;
+      });
+      const pp = easeOutCubic((t - 0.72) / 0.50);
+      pill1.style.opacity = pp;
+      pill1.style.transform = `translateY(${(1 - pp) * 34}px)`;
+    }
+
+    // Scene 2: 2.8 -> 6.2s
+    const a2 = sceneAlpha(t, 2.85, 6.15);
+    s2.style.opacity = a2;
+    if (a2 > 0) {
+      const local = t - 2.85;
+      const cardP = easeOutCubic(local / 0.45);
+      blueCard.style.transform = `translateY(${(1 - cardP) * 60}px) scale(${0.95 + 0.05 * cardP})`;
+      const prog = easeOutCubic((local - 0.25) / 2.2);
+      const secs = Math.round(prog * 60);
+      counter.textContent = String(secs).padStart(2, '0') + 's';
+      barFill.style.width = `${(prog * 100).toFixed(1)}%`;
+    }
+
+    // Scene 3: 6.2 -> 9.6s
+    const a3 = sceneAlpha(t, 6.25, 9.55);
+    s3.style.opacity = a3;
+    if (a3 > 0) {
+      const local = t - 6.25;
+      const hp = easeOutCubic(local / 0.4);
+      s3Head.style.opacity = hp;
+      s3Head.style.transform = `translateY(${(1 - hp) * 30}px)`;
+      cards.forEach((el, idx) => {
+        const cp = easeOutBack((local - 0.18 - idx * 0.24) / 0.46);
+        const op = easeOutCubic((local - 0.18 - idx * 0.24) / 0.28);
+        el.style.opacity = op;
+        el.style.transform = `translateY(${(1 - cp) * 48}px) rotate(${tilts[idx]}deg)`;
+      });
+    }
+
+    // Scene 4: 9.6 -> 12.0s
+    const a4 = sceneAlpha(t, 9.65, 12.0);
+    s4.style.opacity = a4;
+    if (a4 > 0) {
+      const local = t - 9.65;
+      const fp = easeOutCubic(local / 0.55);
+      folderWrap.style.transform = `translateY(${(1 - fp) * 56}px) scale(${0.96 + 0.04 * fp})`;
+    }
+  };
+
+  window.__setTime(1.2);
+</script>
+</body>
+</html>

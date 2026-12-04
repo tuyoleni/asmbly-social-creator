@@ -114,9 +114,10 @@ def download_image(url: str, dest: Path) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Deterministic Pinterest pin self-discovery for Asmbly Social Creator.")
+    parser = argparse.ArgumentParser(description="Deterministic Pinterest pin self-discovery (images + Reels/video) for Asmbly Social Creator.")
     parser.add_argument("--list-unseen", action="store_true", help="List all unseen pins on the configured Pinterest board")
-    parser.add_argument("--next", action="store_true", help="Pick and download the next unseen pin image")
+    parser.add_argument("--next", action="store_true", help="Pick and download the next unseen pin cover/image")
+    parser.add_argument("--media-type", choices=["all", "image", "video"], default="all", help="Filter board pins by media type (default: all)")
     parser.add_argument("--out", type=Path, default=None, help="Output image path for --next (default: /tmp/pin-<id>.jpg)")
     parser.add_argument("--save-image", type=Path, default=None, help="Upload a reference image to the Pinterest board to train its feed")
     parser.add_argument("--title", default="Asmbly Editorial Reference", help="Title when saving a pin via --save-image")
@@ -150,6 +151,10 @@ def main() -> int:
         pid = str(p.get("id", ""))
         if not pid or pid in used_ids:
             continue
+        media = p.get("media") or {}
+        mtype = "video" if "video" in str(media.get("media_type", "")).lower() or media.get("video_url") else "image"
+        if args.media_type != "all" and mtype != args.media_type:
+            continue
         img_url = extract_pin_image_url(p)
         if not img_url:
             continue
@@ -157,9 +162,11 @@ def main() -> int:
             {
                 "pin_id": pid,
                 "pin_url": f"https://www.pinterest.com/pin/{pid}/",
+                "media_type": mtype,
                 "title": p.get("title") or "",
                 "description": (p.get("description") or "")[:180],
                 "image_url": img_url,
+                "video_url": media.get("video_url"),
             }
         )
 

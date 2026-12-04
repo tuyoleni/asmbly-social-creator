@@ -36,8 +36,10 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Install Chromium for Playwright
-        run: playwright install chromium --with-deps
+      - name: Install Chromium for Playwright and ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          playwright install chromium --with-deps
 
       - name: Discover Pinterest pin, render 1-of-1 graphic, QA, and publish
         env:
