@@ -385,8 +385,13 @@ def main() -> int:
                     "buffer_mode": args.buffer_mode,
                 }
 
+    if args.publish:
+        result["ok"] = bool(result["platforms"]) and all(bool(v.get("ok")) for v in result["platforms"].values())
+    else:
+        result["ok"] = bool(result["platforms"]) and all(bool(v.get("ready")) for v in result["platforms"].values())
+
     print(json.dumps(result, indent=2))
-    return 0
+    return 0 if (result["ok"] or not args.publish) else 1
 
 
 if __name__ == "__main__":

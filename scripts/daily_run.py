@@ -202,7 +202,9 @@ def main() -> int:
 
     pub_proc = subprocess.run(pub_cmd, capture_output=True, text=True, check=False)
     pub_res = json.loads(pub_proc.stdout) if pub_proc.stdout.strip().startswith("{") else {"raw": pub_proc.stdout, "stderr": pub_proc.stderr}
-    if pub_proc.returncode != 0 or (not args.dry_run and not pub_res.get("ok")):
+    plat_results = (pub_res.get("platforms") or {}).values()
+    publish_ok = bool(pub_res.get("ok")) or (bool(plat_results) and all(bool(v.get("ok")) for v in plat_results))
+    if pub_proc.returncode != 0 or (not args.dry_run and not publish_ok):
         print(
             json.dumps(
                 {
