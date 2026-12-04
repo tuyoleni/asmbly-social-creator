@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-Asmbly Social Creator — Zero-LLM-API Cloud Publisher (GitHub Actions).
+Asmbly Social Creator — 100% Pinterest-Driven Daily Publisher (Zero Reused Templates).
 
-Requires ONLY the 2 keys you already have (zero Gemini/OpenAI API keys):
-  - COMPOSIO_CONSUMER_KEY (Instagram @simeon.json)
-  - BUFFER_API_KEY (Asmbly LinkedIn Company Page)
-
-Execution priority on each scheduled weekday run:
-  1. Custom queue (`queue/`): If you dropped any bespoke Pinterest-inspired
-     post (`<slug>.png` + `<slug>.txt`, or `<slug>.html` + `<slug>.txt`) into
-     `queue/`, publishes the oldest queued post first and moves it to `output/`.
-  2. Verified editorial library (`library/posts.json` + `scripts/templates.py`):
-     Picks the next unpublished Asmbly post, renders a 2x Retina 4:5 PNG
-     (2160x2700) via `scripts/render.py --strict` (real local Inter + unmodified
-     `brand/asmbly.svg` + >=20px mobile-legible DOM QA), and publishes live to
-     BOTH Instagram and Asmbly LinkedIn Company Page.
+Execution priority on every scheduled weekday run:
+  1. Custom queue (`queue/`): Publishes the oldest 1-of-1 Pinterest-inspired
+     post created by Antigravity (`queue/<slug>.png` + `.txt`, or
+     `queue/<slug>.html` + `.txt`), moving it into `output/` and updating
+     `seen.json`.
+  2. Autonomous Pinterest self-discovery + Vision generation (when `queue/` is
+     empty and `GEMINI_API_KEY` is set):
+       - Runs `scripts/discover_pins.py --next` to pull the next unseen pin
+         from your Pinterest board (`Asmbly Design Inspo`).
+       - Runs `scripts/generate_from_pin.py` to build a brand-new 1-of-1 HTML
+         layout copying that pin's exact visual structure in Asmbly's brand,
+         passing strict >=28px DOM QA + Vision Visual Self-QA.
+       - Publishes live to Instagram (`@simeon.json` via Composio) and LinkedIn
+         (`Asmbly` Company Page via Buffer), then logs `pin_id` + URLs in
+         `seen.json`.
+  3. Never falls back to canned/reused templates: if `queue/` is empty and
+     `GEMINI_API_KEY` is not set, exits cleanly with instructions.
 """
 
 from __future__ import annotations
@@ -34,20 +38,12 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 SEEN_PATH = PROJECT_ROOT / "seen.json"
-BRAND_DIR = PROJECT_ROOT / "brand"
 OUTPUT_DIR = PROJECT_ROOT / "output"
 QUEUE_DIR = PROJECT_ROOT / "queue"
-LIBRARY_PATH = PROJECT_ROOT / "library" / "posts.json"
 
 sys.path.insert(0, str(SCRIPT_DIR))
+from generate_from_pin import generate_from_pin, strip_dashes  # noqa: E402
 from publish import BufferClient  # noqa: E402
-from templates import render_post_html  # noqa: E402
-
-
-def strip_dashes(text: str) -> str:
-    text = text.replace("—", ", ").replace("–", ", ")
-    text = re.sub(r"\s+-\s+", ", ", text)
-    return text
 
 
 def find_next_queued_item() -> dict | None:
@@ -58,29 +54,13 @@ def find_next_queued_item() -> dict | None:
         stem = txt_path.stem
         png_path = QUEUE_DIR / f"{stem}.png"
         html_path = QUEUE_DIR / f"{stem}.html"
+        meta_path = QUEUE_DIR / f"{stem}.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
         if png_path.exists():
-            return {"mode": "queue_png", "slug": stem, "png": png_path, "txt": txt_path}
+            return {"mode": "queue_png", "slug": stem, "png": png_path, "txt": txt_path, "meta_path": meta_path if meta_path.exists() else None, "meta": meta}
         if html_path.exists():
-            return {"mode": "queue_html", "slug": stem, "html": html_path, "txt": txt_path}
+            return {"mode": "queue_html", "slug": stem, "html": html_path, "txt": txt_path, "meta_path": meta_path if meta_path.exists() else None, "meta": meta}
     return None
-
-
-def pick_next_library_post(seen: dict, post_id: str | None = None) -> dict:
-    library = json.loads(LIBRARY_PATH.read_text(encoding="utf-8"))
-    if post_id:
-        for post in library:
-            if post["id"] == post_id or post["slug"] == post_id:
-                return post
-        raise SystemExit(f"Library post '{post_id}' not found in {LIBRARY_PATH}")
-
-    used_ids = {str(p.get("pin_id")) for p in seen.get("used_pins", [])}
-    for post in library:
-        if post["id"] not in used_ids:
-            return post
-
-    # All library posts published once: cycle cleanly from the start with a cycle suffix
-    cycle_idx = len(seen.get("used_pins", [])) % len(library)
-    return library[cycle_idx]
 
 
 def render_html_strict(html_code: str, caption_text: str, slug: str, date_str: str, out_dir: Path) -> dict:
@@ -117,61 +97,43 @@ def render_html_strict(html_code: str, caption_text: str, slug: str, date_str: s
     return json.loads(proc.stdout)
 
 
-def test_all_library(out_dir: Path) -> int:
-    library = json.loads(LIBRARY_PATH.read_text(encoding="utf-8"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    today_str = dt.date.today().isoformat()
-    results = []
-    failures = []
-    for post in library:
-        # Enforce zero em/en dashes in library copy too
-        raw_blob = json.dumps(post, ensure_ascii=False)
-        if "—" in raw_blob or "–" in raw_blob or " - " in raw_blob:
-            failures.append({"id": post["id"], "error": "Contains forbidden dash punctuation"})
-            continue
-        html_code = render_post_html(post)
-        try:
-            res = render_html_strict(html_code, post["caption"], post["slug"], today_str, out_dir)
-            results.append(
-                {
-                    "id": post["id"],
-                    "layout": post["layout"],
-                    "theme": post.get("theme", post.get("palette", "photo")),
-                    "png": res["png_path"],
-                    "min_font_px": res["qa"].get("min_font_size_px"),
-                    "ok": res["qa"].get("ok"),
-                }
-            )
-        except Exception as exc:
-            failures.append({"id": post["id"], "error": str(exc)})
-    print(json.dumps({"ok": len(failures) == 0, "total": len(library), "passed": len(results), "failures": failures, "results": results}, indent=2))
-    return 0 if not failures else 2
+def discover_next_unseen_pin(tmp_dir: Path) -> dict:
+    out_img = tmp_dir / "pin.jpg"
+    proc = subprocess.run(
+        [sys.executable, str(SCRIPT_DIR / "discover_pins.py"), "--next", "--out", str(out_img)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    parsed = json.loads(proc.stdout) if proc.stdout.strip().startswith("{") else {"raw": proc.stdout, "stderr": proc.stderr}
+    if proc.returncode != 0 or not parsed.get("ok"):
+        raise RuntimeError(f"discover_pins.py failed: {parsed}")
+    return parsed["selected"]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Zero-LLM-API autonomous Asmbly social runner.")
-    parser.add_argument("--dry-run", action="store_true", help="Render & QA without publishing live")
-    parser.add_argument("--post-id", default=None, help="Optional specific library post ID or slug")
-    parser.add_argument("--test-all-library", type=Path, default=None, help="Render all library posts into a directory and run strict DOM QA")
+    parser = argparse.ArgumentParser(description="100% Pinterest-driven Asmbly social runner (zero reused templates).")
+    parser.add_argument("--dry-run", action="store_true", help="Render & run QA without publishing live")
+    parser.add_argument("--pin-image", type=Path, default=None, help="Optional local Pinterest pin image to generate from directly")
     args = parser.parse_args()
-
-    if args.test_all_library is not None:
-        return test_all_library(args.test_all_library)
 
     seen = json.loads(SEEN_PATH.read_text(encoding="utf-8"))
     today_str = dt.date.today().isoformat()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    queued = None if args.post_id else find_next_queued_item()
+    queued = None if args.pin_image else find_next_queued_item()
     source_id = ""
+    pin_url = None
     slug = ""
     final_png: Path
     final_txt: Path
     queue_cleanup: list[Path] = []
 
     if queued:
+        meta = queued["meta"]
         slug = re.sub(r"[^a-z0-9-]+", "-", queued["slug"].lower()).strip("-")
-        source_id = f"queue-{slug}"
+        source_id = str(meta.get("pin_id") or f"queue-{slug}")
+        pin_url = meta.get("pin_url")
         caption_text = strip_dashes(queued["txt"].read_text(encoding="utf-8")).strip()
         if queued["mode"] == "queue_png":
             final_png = OUTPUT_DIR / f"{today_str}-{slug}.png"
@@ -185,14 +147,45 @@ def main() -> int:
             final_png = Path(render_info["png_path"])
             final_txt = Path(render_info["caption_path"])
             queue_cleanup = [queued["html"], queued["txt"]]
+        if queued["meta_path"]:
+            queue_cleanup.append(queued["meta_path"])
     else:
-        post = pick_next_library_post(seen, post_id=args.post_id)
-        source_id = post["id"]
-        slug = post["slug"]
-        html_code = render_post_html(post)
-        render_info = render_html_strict(html_code, post["caption"], slug, today_str, OUTPUT_DIR)
-        final_png = Path(render_info["png_path"])
-        final_txt = Path(render_info["caption_path"])
+        gemini_key = os.environ.get("GEMINI_API_KEY")
+        if not gemini_key:
+            print(
+                json.dumps(
+                    {
+                        "ok": True,
+                        "skipped": True,
+                        "reason": "queue/ is empty and GEMINI_API_KEY is not set. Add bespoke Pinterest posts via Antigravity into queue/, or add GEMINI_API_KEY in GitHub Actions secrets for fully autonomous Pinterest-to-HTML generation.",
+                    },
+                    indent=2,
+                )
+            )
+            return 0
+
+        with tempfile.TemporaryDirectory() as td:
+            if args.pin_image:
+                pin_path = args.pin_image
+                source_id = f"pin-{pin_path.stem}"
+                pin_url = None
+            else:
+                selected = discover_next_unseen_pin(Path(td))
+                pin_path = Path(selected["image_path"])
+                source_id = str(selected["pin_id"])
+                pin_url = selected.get("pin_url")
+
+            seen_slugs = [str(p.get("slug", "")) for p in seen.get("used_pins", [])]
+            gen_info = generate_from_pin(
+                pin_image=pin_path,
+                out_dir=OUTPUT_DIR,
+                date_str=today_str,
+                api_key=gemini_key,
+                seen_slugs=seen_slugs,
+            )
+            slug = gen_info["slug"]
+            final_png = Path(gen_info["png_path"])
+            final_txt = Path(gen_info["caption_path"])
 
     pub_cmd = [
         sys.executable,
@@ -238,18 +231,19 @@ def main() -> int:
     if not args.dry_run:
         for p in queue_cleanup:
             p.unlink(missing_ok=True)
-        seen.setdefault("used_pins", []).append(
-            {
-                "pin_id": source_id,
-                "date": today_str,
-                "slug": slug,
-                "ratio": "4:5",
-                "output_png": f"output/{final_png.name}",
-                "output_txt": f"output/{final_txt.name}",
-                "instagram_url": ig_url,
-                "linkedin_url": li_url,
-            }
-        )
+        entry = {
+            "pin_id": source_id,
+            "date": today_str,
+            "slug": slug,
+            "ratio": "4:5",
+            "output_png": f"output/{final_png.name}",
+            "output_txt": f"output/{final_txt.name}",
+            "instagram_url": ig_url,
+            "linkedin_url": li_url,
+        }
+        if pin_url:
+            entry["pin_url"] = pin_url
+        seen.setdefault("used_pins", []).append(entry)
         SEEN_PATH.write_text(json.dumps(seen, indent=2) + "\n", encoding="utf-8")
 
     print(
@@ -258,6 +252,7 @@ def main() -> int:
                 "ok": True,
                 "dry_run": args.dry_run,
                 "source_id": source_id,
+                "pin_url": pin_url,
                 "png": str(final_png),
                 "caption_file": str(final_txt),
                 "instagram_url": ig_url,

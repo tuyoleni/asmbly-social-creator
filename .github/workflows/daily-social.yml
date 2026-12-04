@@ -7,14 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Render & run DOM QA without publishing live'
+        description: 'Render & run QA without publishing live'
         type: boolean
         default: false
-      post_id:
-        description: 'Optional specific library post ID or slug (e.g. year-plan-90s)'
-        type: string
-        required: false
-        default: ''
 
 permissions:
   contents: write
@@ -44,19 +39,16 @@ jobs:
       - name: Install Chromium for Playwright
         run: playwright install chromium --with-deps
 
-      - name: Render, QA, and publish social post
+      - name: Discover Pinterest pin, render 1-of-1 graphic, QA, and publish
         env:
           COMPOSIO_CONSUMER_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
-          INPUT_POST_ID: ${{ inputs.post_id }}
         run: |
           args=()
           if [ "$INPUT_DRY_RUN" = "true" ]; then
             args+=(--dry-run)
-          fi
-          if [ -n "$INPUT_POST_ID" ]; then
-            args+=(--post-id "$INPUT_POST_ID")
           fi
           python3 scripts/daily_run.py "${args[@]}"
 

@@ -1,37 +1,27 @@
 # Asmbly Social Creator
 
-Zero-extra-API automated 2x Retina social graphic renderer and cloud publisher for **Asmbly** (`asmbly.space`).
+100% Pinterest-driven, zero-reused-templates 2x Retina social graphic creator and publisher for **Asmbly** (`asmbly.space`).
 
-Runs free on **GitHub Actions** every **Monday to Friday at 1:00 PM CAT (`Africa/Windhoek`, `11:00 UTC`)** with **zero external LLM API keys or extra subscriptions**, using only the 2 keys you already have (`COMPOSIO_CONSUMER_KEY` and `BUFFER_API_KEY`).
+Every single post is a **1-of-1 build** faithfully adapted from whatever unseen inspiration pin is discovered on Pinterest — never recycled templates or generic charts — stripped of 100% original branding and rebuilt cleanly in Asmbly's bright editorial identity (`>=28px` mobile-legible text, optical centering, zero fake carousel cues, real `brand/asmbly.svg`, and verified facts).
 
-Publishes automatically to:
-- **Instagram**: `@simeon.json` (pinned to Composio account `instagram_atopic-poss`)
-- **LinkedIn Company Page**: [Asmbly](https://www.linkedin.com/company/145312735) via Buffer (`channel_id: 6b132ae08541f09ecb49e92d`)
+Publishes automatically Mon–Fri at **1:00 PM CAT (`Africa/Windhoek`, `11:00 UTC`)** to:
+- **Instagram**: `@simeon.json` (Composio Connect `instagram_atopic-poss`)
+- **LinkedIn Company Page**: [Asmbly](https://www.linkedin.com/company/145312735) via Buffer (`6b132ae08541f09ecb49e92d`)
 
-## How Each Weekday Run Works
+## How It Works (Zero Reused Templates)
 
-1. **Custom Queue First (`queue/`)**: If you drop bespoke Pinterest-inspired posts created in Antigravity (`queue/<slug>.png` + `queue/<slug>.txt`, or `queue/<slug>.html` + `queue/<slug>.txt`), GitHub Actions publishes the next queued post first and moves it into `output/`.
-2. **Built-in Verified Library (`library/posts.json` + `scripts/templates.py`)**: When `queue/` is empty, it selects the next unpublished verified Asmbly post (15 pre-QA'd weekday posts across 6 distinct Swiss editorial layouts, alternating light `#f6f9fc` and matte dark navy `#0f1a26`).
-3. **Strict 2x Retina Render + DOM QA (`scripts/render.py --strict`)**: Renders `1080x1350` at `2x` (`2160x2700`), injects the real unmodified `brand/asmbly.svg` logo and local `Inter` variable font, and enforces `>=20px` mobile-legible typography and zero clipping.
-4. **Live Publish (`scripts/publish.py`)**: Posts simultaneously to Instagram (`@simeon.json`) and the Asmbly LinkedIn Company Page, then logs live URLs in `seen.json`.
+1. **Antigravity Queue First (`queue/`):** Whenever you use Antigravity with the `asmbly-social-creator` skill to pull unseen Pinterest pins and craft 1-of-1 bespoke designs, drop `<slug>.png` (or `.html`) + `<slug>.txt` (and optional `<slug>.json` with `pin_id`/`pin_url`) into `queue/` and push to `main`. GitHub Actions publishes 1 queued post per weekday and moves it to `output/`.
+2. **Autonomous Pinterest Self-Discovery (`scripts/discover_pins.py` + `scripts/generate_from_pin.py`):** When `queue/` is empty and `GEMINI_API_KEY` is configured in GitHub Actions secrets, GitHub Actions itself:
+   - Pulls the next unseen pin from your `Asmbly Design Inspo` Pinterest board (`704954216612659448`)
+   - Sends the actual pin image to Gemini Vision to code a brand-new 1-of-1 HTML/CSS layout copying that exact pin in Asmbly's brand
+   - Renders `2160×2700` (2x Retina `4:5`) via `scripts/render.py --strict` (`>=28px` mobile floor + zero fake carousel cues)
+   - Runs Vision Visual Self-QA comparing the rendered PNG against the reference pin (auto-fixing until spotless)
+   - Publishes live to Instagram + LinkedIn and records `pin_id` in `seen.json`
 
-## Setup (2 Minutes, Zero New Accounts)
+## GitHub Actions Secrets
 
-### 1. Push to a **private** GitHub repository
-```bash
-git remote add origin https://github.com/<your-username>/asmbly-social-creator.git
-git push -u origin main
-```
-
-### 2. Add ONLY Your 2 Existing Keys as Secrets
-In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**:
-
-| Secret Name | Value |
-| --- | --- |
-| `COMPOSIO_CONSUMER_KEY` | Your existing Composio Connect key (`ck_...`) |
-| `BUFFER_API_KEY` | Your existing Buffer GraphQL API key |
-
-### 3. Test with a Dry Run
-1. Open **Actions → Daily Asmbly Social Post → Run workflow**.
-2. Set `dry_run` to `true` and click **Run workflow**.
-3. Inspect the uploaded `asmbly-social-output-*` artifact, then let the weekday 1:00 PM CAT schedule run hands-off.
+| Secret Name | Required | Purpose |
+| --- | --- | --- |
+| `COMPOSIO_CONSUMER_KEY` | Yes | Pinterest self-discovery (`Asmbly Design Inspo`) + Instagram publishing |
+| `BUFFER_API_KEY` | Yes | Asmbly LinkedIn Company Page publishing |
+| `GEMINI_API_KEY` | Optional (for autonomous mode when `queue/` is empty) | Vision AI to build 1-of-1 HTML layouts directly from unseen Pinterest pins on GitHub Actions |

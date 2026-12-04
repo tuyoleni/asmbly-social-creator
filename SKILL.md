@@ -21,9 +21,9 @@ Great social design adapts proven visual structures that already stop thumbs on 
 Base directory: `/home/antigravity/asmbly-social-creator`.
 
 - `scripts/discover_pins.py` — Deterministic Pinterest self-discovery via Composio (`--list-unseen`, `--next`, `--save-image`).
-- `scripts/templates.py` — 5 proven Pinterest-derived editorial layouts (`stacked_deck`, `scattered_cards`, `cutout_blocks`, `photo_float_card`, `tabbed_folder`) used for zero-API weekday automation.
+- `scripts/generate_from_pin.py` — 1-of-1 Pinterest-image-to-bespoke-HTML Vision generator + Visual Self-QA (zero reused templates; used automatically on GitHub Actions when `GEMINI_API_KEY` is configured).
 - `scripts/render.py` — Strict 2x Retina (`2160×2700`) Playwright renderer with local `Inter-Variable.woff2`, unmodified `brand/asmbly.svg` / `brand/asmbly-icon.svg`, and automated DOM QA (`>=28px` mobile legibility + zero fake carousel cues).
-- `scripts/daily_run.py` — Autonomous weekday runner (`queue/` priority first, then `library/posts.json`).
+- `scripts/daily_run.py` — 100% Pinterest-driven weekday runner (`queue/` first, then autonomous `discover_pins.py` + `generate_from_pin.py` — never falls back to recycled templates).
 - `scripts/publish.py` — Auto-publisher to Instagram (`@simeon.json` via Composio) and Asmbly LinkedIn Company Page (via Buffer).
 - `brand/layout_references.json` — Catalog of proven Pinterest pin archetypes.
 - `brand/backgrounds/` — Bundled sunlit architectural/foliage/dappled-shadow photography for zero-network offline rendering.
@@ -34,7 +34,7 @@ Base directory: `/home/antigravity/asmbly-social-creator`.
 
 ## Non-Negotiable Visual Quality Gates
 
-Every single graphic — whether generated via `templates.py` or hand-coded from a newly discovered Pinterest pin — MUST pass ALL of these rules:
+Every single graphic — built 1-of-1 from an unseen Pinterest pin by Antigravity or `scripts/generate_from_pin.py` — MUST pass ALL of these rules:
 
 ### 1. Bright, Crisp Editorial Surfaces (No Muddy Dark Canvases)
 - Prefer **warm cream (`#faf9f7`)**, **cool architectural stone (`#e9ebef` / `#f4f6f9`)**, **pure white (`#ffffff`)**, **serene sunlit photography** (`brand/backgrounds/foliage-sky.jpg`, `morning-light.jpg`), and **vibrant Asmbly color cards** (`#266df0` royal blue, real 5E `oklch` mint/gold/blue).
