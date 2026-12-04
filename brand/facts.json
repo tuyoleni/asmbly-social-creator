@@ -1,0 +1,110 @@
+{
+  "company": {
+    "name": "Asmbly",
+    "domain": "asmbly.space",
+    "url": "https://asmbly.space",
+    "email": "hello@asmbly.space",
+    "tagline": "More time to teach. More support to learn.",
+    "positioning": "One connected platform for teachers, learners, and schools.",
+    "founded": "Started from one learner in 2020",
+    "founders": ["Simeon Tuyoleni (Founder & CEO)", "Junias", "Stephen"]
+  },
+  "products": {
+    "planner": {
+      "name": "Planner",
+      "audience": "Teachers",
+      "status": "Available now",
+      "summary": "Plans, assessments, and records drafted directly from your own syllabus.",
+      "capabilities": [
+        "Year plans / schemes of work drafted in ~90 seconds",
+        "Weekly 5E lesson plans drafted in ~60 seconds",
+        "Structured around the 5E instructional model (Engage, Explore, Explain, Elaborate, Evaluate)",
+        "Ready-to-use assessments, printable worksheets, and marking guides for every lesson",
+        "Live classroom delivery view",
+        "Attendance and learner progress records that keep themselves as you teach",
+        "Offline sync for low-connectivity classrooms",
+        "Full editability and clean PDF export"
+      ],
+      "trial": "Free 30-day trial, cancel any time at asmbly.space"
+    },
+    "desk": {
+      "name": "Desk",
+      "audience": "Learners",
+      "status": "Coming soon",
+      "summary": "Adaptive support that fits how each learner learns, with teachers kept in the loop.",
+      "capabilities": [
+        "Struggles noticed sooner in everyday work, before test day",
+        "Another way in when the first explanation doesn't land",
+        "Practice matched to the right level on the class curriculum",
+        "Progress shared directly with the teacher"
+      ]
+    },
+    "logbook": {
+      "name": "Logbook",
+      "audience": "Schools & Leaders",
+      "status": "Coming soon",
+      "summary": "One clear picture of progress, syllabus coverage, risk, and resources across the school.",
+      "capabilities": [
+        "Built for support, not surveillance",
+        "Pulls directly from records teachers already keep — no double entry",
+        "Highlights classes and learners at risk while there is still time to help",
+        "Unified school overview across grades, attendance, and resources"
+      ]
+    }
+  },
+  "verified_metrics": {
+    "teachers_using_planner": "500+",
+    "educator_rating": "4.8/5",
+    "teacher_admin_burden": "72%",
+    "year_plan_generation_time": "90s",
+    "weekly_lesson_plan_time": "60s",
+    "native_curriculum_count": 11,
+    "free_trial_days": 30,
+    "offline_capable": true
+  },
+  "native_curriculums": [
+    { "code": "NIED", "region": "Namibia" },
+    { "code": "CAPS", "region": "South Africa" },
+    { "code": "ZIMSEC", "region": "Zimbabwe" },
+    { "code": "CBC", "region": "Kenya" },
+    { "code": "NERDC", "region": "Nigeria" },
+    { "code": "NaCCA", "region": "Ghana" },
+    { "code": "Cambridge", "region": "International" },
+    { "code": "IB", "region": "International" },
+    { "code": "Pearson Edexcel", "region": "International" },
+    { "code": "Common Core", "region": "United States" },
+    { "code": "ACARA", "region": "Australia" }
+  ],
+  "voice_and_copy_rules": {
+    "tone": [
+      "Plain, direct, human, immediately understandable",
+      "Short natural sentences using periods and commas",
+      "Built in classrooms, with teachers: calm architectural confidence",
+      "Concrete numbers and real classroom workflows over abstract claims",
+      "One clear idea per graphic; keep details in the caption"
+    ],
+    "punctuation_rules": [
+      "NEVER use em-dashes (—) or en-dashes (–) in graphics or captions",
+      "Avoid hyphenated clause breaks (' - '); use periods or commas instead",
+      "Keep sentences short, natural, and easy to read on a phone screen"
+    ],
+    "forbidden_words": [
+      "revolutionize",
+      "game-changer",
+      "supercharge",
+      "unlock",
+      "seamless",
+      "cutting-edge",
+      "AI-powered magic",
+      "disrupt",
+      "next-gen",
+      "empower your journey"
+    ],
+    "strict_accuracy_rules": [
+      "Only cite numbers present in verified_metrics or native_curriculums",
+      "Always label Desk and Logbook as 'Coming soon' (never claim they are generally available)",
+      "Always attribute the 30-day free trial to Planner at asmbly.space",
+      "Never fabricate teacher quotes, school names, or unverified percentages"
+    ]
+  }
+}

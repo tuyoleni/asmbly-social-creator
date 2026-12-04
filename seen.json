@@ -1,0 +1,30 @@
+{
+  "pinterest_board_id": "704954216612659448",
+  "pinterest_board_name": "Asmbly Design Inspo",
+  "pinterest_board_url": "https://www.pinterest.com/simeonleni/asmbly-design-inspo/",
+  "board_rss_url": "",
+  "used_pins": [
+    {
+      "pin_id": "198580664811062183",
+      "saved_board_pin_id": "704954147974045259",
+      "pin_url": "https://www.pinterest.com/pin/198580664811062183/",
+      "date": "2026-12-04",
+      "slug": "5e-lesson-timeline",
+      "ratio": "4:5",
+      "output_png": "output/2026-12-04-5e-lesson-timeline.png",
+      "output_txt": "output/2026-12-04-5e-lesson-timeline.txt",
+      "instagram_url": "https://www.instagram.com/p/DgijhUvHcw-/",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7534725818711871488"
+    },
+    {
+      "pin_id": "builtin-dot-matrix-72pct",
+      "date": "2026-12-04",
+      "slug": "teacher-admin-burden",
+      "ratio": "4:5",
+      "output_png": "output/2026-12-04-teacher-admin-burden.png",
+      "output_txt": "output/2026-12-04-teacher-admin-burden.txt",
+      "instagram_url": "https://www.instagram.com/p/Dgirhh6Ha0z/",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7534731850364297216"
+    }
+  ]
+}

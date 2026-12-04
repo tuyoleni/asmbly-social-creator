@@ -1,0 +1,305 @@
+[
+  {
+    "id": "lib-year-plan-90s",
+    "slug": "year-plan-90s",
+    "layout": "time_bar",
+    "theme": "light",
+    "headline_lead": "A full year plan.",
+    "headline_muted": "Drafted from your syllabus in 90 seconds.",
+    "before_label": "Manual scheme of work",
+    "before_value": "Hours of prep",
+    "after_label": "Asmbly Planner",
+    "after_value": "90 seconds",
+    "after_pct": 14,
+    "note": "Editable term by term, aligned directly to your own syllabus.",
+    "caption": "Planning a full academic year should not cost your whole weekend.\n\nUpload your syllabus into Asmbly Planner and get a structured scheme of work drafted in about 90 seconds. Every term, topic, and objective stays fully editable so you remain in complete control.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #LessonPlanning #EdTech #Education"
+  },
+  {
+    "id": "lib-teachers-500-plus",
+    "slug": "teachers-500-plus",
+    "layout": "hero_metric",
+    "theme": "dark",
+    "headline_lead": "Built in real classrooms.",
+    "headline_muted": "Trusted by educators every week.",
+    "metric": "500+",
+    "metric_unit": "teachers",
+    "metric_label": "Using Asmbly Planner to turn their syllabus into ready lessons, assessments, and records.",
+    "metric_sub": "Rated 4.8 out of 5 by teachers using it in daily teaching.",
+    "caption": "More than 500 teachers already use Asmbly Planner to draft schemes of work, 5E lesson plans, worksheets, and marking guides directly from their syllabus.\n\nBuilt with teachers for real classroom pace, with a 4.8 out of 5 educator rating.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #ClassroomLife #EdTech #TeachingTools"
+  },
+  {
+    "id": "lib-syllabus-to-classroom",
+    "slug": "syllabus-to-classroom",
+    "layout": "vertical_flow",
+    "theme": "light",
+    "headline_lead": "From syllabus to classroom.",
+    "headline_muted": "Three calm steps, zero blank pages.",
+    "steps": [
+      {
+        "tag": "Step 01",
+        "title": "Start with your syllabus",
+        "desc": "Built natively for 11 curriculum frameworks including NIED, CAPS, ZIMSEC, CBC, and Cambridge."
+      },
+      {
+        "tag": "Step 02",
+        "title": "Draft your plan in seconds",
+        "desc": "Year plans take about 90 seconds. Weekly 5E lesson plans take about 60 seconds."
+      },
+      {
+        "tag": "Step 03",
+        "title": "Walk into class ready",
+        "desc": "Edit any detail, print clean PDFs, or teach directly from the live delivery view."
+      }
+    ],
+    "caption": "Good planning tools start from what you actually have to teach.\n\nWith Asmbly Planner, you begin with your real syllabus, draft structured year and weekly plans in seconds, and walk into class with editable worksheets and marking guides ready to go.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #LessonPlanning #Teachers #EdTech #5EModel"
+  },
+  {
+    "id": "lib-native-curriculums-11",
+    "slug": "native-curriculums-11",
+    "layout": "curriculum_grid",
+    "theme": "dark",
+    "headline_lead": "11 native curriculums.",
+    "headline_muted": "Your syllabus, never a generic template.",
+    "items": [
+      { "code": "NIED", "region": "Namibia" },
+      { "code": "CAPS", "region": "South Africa" },
+      { "code": "ZIMSEC", "region": "Zimbabwe" },
+      { "code": "CBC", "region": "Kenya" },
+      { "code": "NERDC", "region": "Nigeria" },
+      { "code": "NaCCA", "region": "Ghana" },
+      { "code": "Cambridge", "region": "International" },
+      { "code": "IB", "region": "International" },
+      { "code": "Pearson Edexcel", "region": "International" },
+      { "code": "Common Core", "region": "United States" },
+      { "code": "ACARA", "region": "Australia" }
+    ],
+    "caption": "Generic global tools rarely match how your classroom actually teaches.\n\nAsmbly Planner natively supports 11 curriculum frameworks, including NIED, CAPS, ZIMSEC, CBC, NERDC, NaCCA, Cambridge, IB, Pearson Edexcel, Common Core, and ACARA.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #NIED #CAPS #ZIMSEC #CBC #EdTech"
+  },
+  {
+    "id": "lib-weekly-plan-60s",
+    "slug": "weekly-plan-60s",
+    "layout": "time_bar",
+    "theme": "light",
+    "headline_lead": "Weekly 5E lessons.",
+    "headline_muted": "Drafted in 60 seconds, ready to edit.",
+    "before_label": "Sunday evening prep",
+    "before_value": "Hours every week",
+    "after_label": "Asmbly Planner",
+    "after_value": "60 seconds",
+    "after_pct": 11,
+    "note": "Structured across Engage, Explore, Explain, Elaborate, and Evaluate.",
+    "caption": "Sunday evenings belong to rest, not reformatting lesson tables.\n\nAsmbly Planner drafts weekly 5E lesson plans in about 60 seconds, complete with learning objectives, classroom activities, worksheets, and marking guides that you can edit line by line.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #5EModel #Teachers #LessonPlans #Education"
+  },
+  {
+    "id": "lib-offline-sync",
+    "slug": "offline-sync",
+    "layout": "split_compare",
+    "theme": "dark",
+    "headline_lead": "Built for real classrooms.",
+    "headline_muted": "Works even when the Wi-Fi drops.",
+    "left_label": "Always-online tools",
+    "left_items": [
+      "Lessons stall when school connectivity drops",
+      "Attendance waits until you get back online",
+      "Paper backups pile up across notebooks"
+    ],
+    "right_label": "Asmbly Planner",
+    "right_items": [
+      "Open lessons and delivery view offline",
+      "Record attendance and progress anywhere",
+      "Syncs automatically once connection returns"
+    ],
+    "caption": "Classrooms do not pause when the internet goes down, and neither should your lesson tools.\n\nAsmbly Planner works offline so you can teach, take attendance, and update learner progress in low-connectivity classrooms. Everything syncs cleanly once connectivity returns.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #OfflineFirst #Teachers #EdTechAfrica #ClassroomTech"
+  },
+  {
+    "id": "lib-educator-rating-4-8",
+    "slug": "educator-rating-4-8",
+    "layout": "hero_metric",
+    "theme": "light",
+    "headline_lead": "More time to teach.",
+    "headline_muted": "Rated by the teachers using it daily.",
+    "metric": "4.8",
+    "metric_unit": "out of 5",
+    "metric_label": "Average rating across more than 500 teachers using Asmbly Planner.",
+    "metric_sub": "Built for clarity, speed, and real classroom reliability.",
+    "caption": "The best measure of any education tool is whether teachers still rely on it on a busy Wednesday morning.\n\nMore than 500 teachers use Asmbly Planner today with an average 4.8 out of 5 rating.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #EdTech #Teaching #Education"
+  },
+  {
+    "id": "lib-assessments-marking-guides",
+    "slug": "assessments-marking-guides",
+    "layout": "vertical_flow",
+    "theme": "dark",
+    "headline_lead": "Every lesson stays connected.",
+    "headline_muted": "Plans, worksheets, and marking guides together.",
+    "steps": [
+      {
+        "tag": "01 Plan",
+        "title": "5E lesson drafted from your syllabus",
+        "desc": "Clear learning goals and pacing tailored to your curriculum."
+      },
+      {
+        "tag": "02 Assess",
+        "title": "Printable worksheets ready to hand out",
+        "desc": "Questions aligned directly to what you just taught in class."
+      },
+      {
+        "tag": "03 Mark",
+        "title": "Matching marking guides included",
+        "desc": "Consistent grading rubrics without rewriting answer keys from scratch."
+      }
+    ],
+    "caption": "Writing the lesson plan is only half the job when you still have to build the worksheet and marking key afterward.\n\nAsmbly Planner keeps all three together in one workflow so every lesson ships with ready assessments, printable worksheets, and matching marking guides.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Assessment #Teachers #LessonPlanning #EdTech"
+  },
+  {
+    "id": "lib-one-connected-platform",
+    "slug": "one-connected-platform",
+    "layout": "platform_spine",
+    "theme": "light",
+    "headline_lead": "One connected platform.",
+    "headline_muted": "Built for teachers, learners, and schools.",
+    "products": [
+      {
+        "name": "Planner",
+        "status": "Available now",
+        "live": true,
+        "desc": "For teachers. Plans, assessments, and records drafted directly from your own syllabus."
+      },
+      {
+        "name": "Desk",
+        "status": "Coming soon",
+        "live": false,
+        "desc": "For learners. Adaptive practice aligned to class work, keeping teachers in the loop."
+      },
+      {
+        "name": "Logbook",
+        "status": "Coming soon",
+        "live": false,
+        "desc": "For schools. One clear picture of coverage, attendance, and support with zero double entry."
+      }
+    ],
+    "caption": "Teaching, learning, and school support should not live in disconnected spreadsheets.\n\nAsmbly is building one connected platform. Planner is available now for teachers, while Desk for learners and Logbook for schools are coming soon.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #EdTech #Schools #Teachers #Education"
+  },
+  {
+    "id": "lib-records-keep-themselves",
+    "slug": "records-keep-themselves",
+    "layout": "split_compare",
+    "theme": "dark",
+    "headline_lead": "Records that keep themselves.",
+    "headline_muted": "Zero double entry at the end of term.",
+    "left_label": "Manual recordkeeping",
+    "left_items": [
+      "Copying marks across separate sheets",
+      "Chasing missing attendance weeks later",
+      "Scrambling before term reports are due"
+    ],
+    "right_label": "Asmbly Planner",
+    "right_items": [
+      "Attendance captured right inside each lesson",
+      "Learner progress updates as you teach",
+      "Clean, organized records ready whenever needed"
+    ],
+    "caption": "Admin work gets heavy when every lesson has to be documented twice.\n\nIn Asmbly Planner, attendance and learner progress build automatically as you teach, cutting out repetitive end-of-term data entry.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #SchoolAdmin #EdTech #Teaching"
+  },
+  {
+    "id": "lib-free-trial-30-days",
+    "slug": "free-trial-30-days",
+    "layout": "hero_metric",
+    "theme": "light",
+    "headline_lead": "Test it with your real syllabus.",
+    "headline_muted": "A full month to see how it fits your class.",
+    "metric": "30",
+    "metric_unit": "days free",
+    "metric_label": "Try Asmbly Planner in your actual classroom and cancel any time.",
+    "metric_sub": "Year plans, 5E lessons, worksheets, marking guides, and offline sync included.",
+    "caption": "You should never have to guess if a planning tool fits your classroom.\n\nStart a free 30-day trial of Asmbly Planner using your own syllabus, generate real schemes of work and weekly lessons, and cancel any time.\n\nStart today at asmbly.space.\n\n#Asmbly #Teachers #LessonPlanning #EdTech #FreeTrial"
+  },
+  {
+    "id": "lib-full-editability-pdf",
+    "slug": "full-editability-pdf",
+    "layout": "vertical_flow",
+    "theme": "dark",
+    "headline_lead": "Draft fast. Stay in control.",
+    "headline_muted": "Every plan stays yours to edit and export.",
+    "steps": [
+      {
+        "tag": "01 Draft",
+        "title": "Structured first version in seconds",
+        "desc": "Start with a curriculum-aligned lesson instead of an empty page."
+      },
+      {
+        "tag": "02 Refine",
+        "title": "Edit every objective and activity",
+        "desc": "Adjust timing, examples, and questions to fit your exact learners."
+      },
+      {
+        "tag": "03 Export",
+        "title": "Clean print-ready PDFs",
+        "desc": "Share neatly formatted schemes, lessons, and worksheets with one click."
+      }
+    ],
+    "caption": "Technology should assist the teacher, never lock them into rigid templates.\n\nEvery plan drafted in Asmbly Planner stays 100% editable and exports to clean, print-ready PDFs for your classroom or department file.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #LessonPlans #EdTech #Education"
+  },
+  {
+    "id": "lib-built-from-one-learner",
+    "slug": "built-from-one-learner",
+    "layout": "hero_metric",
+    "theme": "light",
+    "headline_lead": "Started from one learner.",
+    "headline_muted": "Built in classrooms, alongside teachers.",
+    "metric": "2020",
+    "metric_unit": "origin",
+    "metric_label": "Every workflow in Asmbly began with a real student and real classroom constraints.",
+    "metric_sub": "More time to teach. More support to learn.",
+    "caption": "Asmbly did not start in a boardroom. It started from one learner in 2020 and grew alongside teachers navigating heavy admin loads and real classroom realities.\n\nOur goal stays simple: more time to teach, and more support to learn.\n\nExplore Asmbly Planner free for 30 days at asmbly.space.\n\n#Asmbly #Education #Teachers #EdTech #BuiltForClassrooms"
+  },
+  {
+    "id": "lib-live-delivery-view",
+    "slug": "live-delivery-view",
+    "layout": "split_compare",
+    "theme": "dark",
+    "headline_lead": "Teach without tab chaos.",
+    "headline_muted": "One live classroom delivery view.",
+    "left_label": "Scattered files",
+    "left_items": [
+      "Flipping between notes, rubrics, and sheets",
+      "Losing lesson pacing during class transitions",
+      "Re-entering attendance after the bell"
+    ],
+    "right_label": "Planner delivery view",
+    "right_items": [
+      "Lesson steps, timings, and prompts in one view",
+      "Smooth flow through all 5E stages",
+      "Attendance and progress logged on the spot"
+    ],
+    "caption": "Planning is only useful if it stays calm and readable while you are standing in front of 35 learners.\n\nAsmbly Planner includes a live classroom delivery view that keeps your 5E pacing, prompts, and attendance together in one clean workspace.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #ClassroomManagement #Teachers #EdTech #5EModel"
+  },
+  {
+    "id": "lib-support-not-surveillance",
+    "slug": "support-not-surveillance",
+    "layout": "platform_spine",
+    "theme": "light",
+    "headline_lead": "Built for support.",
+    "headline_muted": "Never surveillance or extra paperwork.",
+    "products": [
+      {
+        "name": "Planner",
+        "status": "Available now",
+        "live": true,
+        "desc": "Cuts teacher admin so lessons and records stay light and accurate."
+      },
+      {
+        "name": "Desk",
+        "status": "Coming soon",
+        "live": false,
+        "desc": "Spots learner struggles in everyday practice before test day arrives."
+      },
+      {
+        "name": "Logbook",
+        "status": "Coming soon",
+        "live": false,
+        "desc": "Gives school leaders early visibility from records teachers already keep."
+      }
+    ],
+    "caption": "Schools work best when teachers feel supported instead of buried in compliance forms.\n\nAsmbly Planner is live now for teachers, while Desk (for learners) and Logbook (for school leaders) are coming soon to connect the full picture with zero double entry.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #SchoolLeadership #Teachers #EdTech #Education"
+  }
+]

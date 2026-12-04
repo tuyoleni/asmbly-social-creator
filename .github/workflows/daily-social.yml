@@ -1,0 +1,80 @@
+name: Daily Asmbly Social Post
+
+on:
+  schedule:
+    # Mon-Fri at 11:00 UTC = 1:00 PM CAT (Africa/Windhoek, UTC+2)
+    - cron: '0 11 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Render & run DOM QA without publishing live'
+        type: boolean
+        default: false
+      post_id:
+        description: 'Optional specific library post ID or slug (e.g. year-plan-90s)'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asmbly-daily-social
+  cancel-in-progress: false
+
+jobs:
+  create-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Chromium for Playwright
+        run: playwright install chromium --with-deps
+
+      - name: Render, QA, and publish social post
+        env:
+          COMPOSIO_CONSUMER_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_POST_ID: ${{ inputs.post_id }}
+        run: |
+          args=()
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          if [ -n "$INPUT_POST_ID" ]; then
+            args+=(--post-id "$INPUT_POST_ID")
+          fi
+          python3 scripts/daily_run.py "${args[@]}"
+
+      - name: Upload generated post artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asmbly-social-output-${{ github.run_id }}
+          path: output/
+          retention-days: 14
+
+      - name: Commit updated seen.json, queue/, and output/
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "asmbly-social-bot"
+          git config user.email "bot@asmbly.space"
+          git add -A seen.json queue/ output/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: publish daily Asmbly social post ($(date -u +%Y-%m-%d))"
+            git push
+          fi
