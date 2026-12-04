@@ -349,10 +349,8 @@ mutation CreatePost($input: CreatePostInput!) {
         thumbnail_url: str | None = None,
         mode: str = "shareNow",
     ) -> dict:
-        video_obj: dict = {"url": video_url}
-        if thumbnail_url:
-            video_obj["thumbnailUrl"] = thumbnail_url
-        return self._create_post(channel_id, text, [{"video": video_obj}], mode=mode)
+        # Buffer rejects custom thumbnailUrl on social network video assets
+        return self._create_post(channel_id, text, [{"video": {"url": video_url}}], mode=mode)
 
 
 def main() -> int:

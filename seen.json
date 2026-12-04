@@ -36,6 +36,19 @@
       "output_txt": "output/2026-12-04-sunday-night-prep.txt",
       "instagram_url": "https://www.instagram.com/p/Dgi5emmoYM0/",
       "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7534762549129699328"
+    },
+    {
+      "pin_id": "1136736762243095625-reel",
+      "pin_url": "https://www.pinterest.com/pin/1136736762243095625/",
+      "date": "2026-12-04",
+      "slug": "sunday-5e-reel",
+      "format": "reel",
+      "ratio": "9:16",
+      "music_volume_pct": 50,
+      "output_media": "output/2026-12-04-sunday-5e-reel.mp4",
+      "output_txt": "output/2026-12-04-sunday-5e-reel.txt",
+      "instagram_url": "https://www.instagram.com/reel/Dgi713TB56J/",
+      "linkedin_url": null
     }
   ]
 }
