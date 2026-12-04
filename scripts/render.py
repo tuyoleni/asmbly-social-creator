@@ -144,11 +144,12 @@ DOM_AUDIT_JS = """
     warnings.push(`Inter font not detected in loaded fonts: ${JSON.stringify(loadedFonts)}`);
   }
 
-  // 4. Text clipping, out-of-bounds, and mobile-feed minimum font-size checks
+  // 4. Text clipping, out-of-bounds, mobile-feed minimum font-size, and fake-carousel checks
   const clipped = [];
   const outOfBounds = [];
   const tooSmall = [];
-  const minFontPx = width >= 1080 ? 20 : 16;
+  const fakeCarousel = [];
+  const minFontPx = width >= 1080 ? 28 : 18;
   for (const el of document.querySelectorAll('*')) {
     if (el.closest('[data-bleed="true"]') || el.dataset.bleed === 'true') continue;
     const tag = el.tagName.toLowerCase();
@@ -166,14 +167,18 @@ DOM_AUDIT_JS = """
     );
 
     if (hasDirectText) {
+      const txt = el.textContent.trim();
+      if (/^swipe\b/i.test(txt) || /[→➔➜]$/.test(txt)) {
+        fakeCarousel.push(txt.slice(0, 40));
+      }
       const fontSize = parseFloat(cs.fontSize || '0');
       if (fontSize > 0 && fontSize < minFontPx) {
-        tooSmall.push({ text: el.textContent.trim().slice(0, 40), fontSize: Math.round(fontSize) });
+        tooSmall.push({ text: txt.slice(0, 40), fontSize: Math.round(fontSize) });
       }
       const overflowHidden = ['hidden', 'clip'].includes(cs.overflowX) || ['hidden', 'clip'].includes(cs.overflowY);
       if (overflowHidden && (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)) {
         clipped.push({
-          text: el.textContent.trim().slice(0, 50),
+          text: txt.slice(0, 50),
           scrollW: el.scrollWidth,
           clientW: el.clientWidth,
           scrollH: el.scrollHeight,
@@ -182,7 +187,7 @@ DOM_AUDIT_JS = """
       }
       if (rect.left < -1 || rect.top < -1 || rect.right > width + 1 || rect.bottom > height + 1) {
         outOfBounds.push({
-          text: el.textContent.trim().slice(0, 50),
+          text: txt.slice(0, 50),
           rect: { l: Math.round(rect.left), t: Math.round(rect.top), r: Math.round(rect.right), b: Math.round(rect.bottom) }
         });
       } else if (
@@ -192,7 +197,7 @@ DOM_AUDIT_JS = """
         rect.bottom > height - (safeMargin - 16)
       ) {
         warnings.push(
-          `Text near edge ("${el.textContent.trim().slice(0, 32)}"): l=${Math.round(rect.left)} t=${Math.round(rect.top)} r=${Math.round(rect.right)} b=${Math.round(rect.bottom)}`
+          `Text near edge ("${txt.slice(0, 32)}"): l=${Math.round(rect.left)} t=${Math.round(rect.top)} r=${Math.round(rect.right)} b=${Math.round(rect.bottom)}`
         );
       }
     }
@@ -200,6 +205,9 @@ DOM_AUDIT_JS = """
 
   if (tooSmall.length > 0) {
     issues.push(`Text too small for mobile feed (<${minFontPx}px): ${JSON.stringify(tooSmall.slice(0, 6))}`);
+  }
+  if (fakeCarousel.length > 0) {
+    issues.push(`Fake carousel cue detected on single-image post: ${JSON.stringify(fakeCarousel)}`);
   }
   if (clipped.length > 0) {
     issues.push(`Clipped text elements detected: ${JSON.stringify(clipped.slice(0, 5))}`);

@@ -14,14 +14,14 @@
     ],
     "headline_size": 84,
     "badge_symbol": "*",
-    "pill_label": "60s WITH PLANNER",
+    "pill_label": "60S WITH PLANNER",
     "caption": "Sunday nights belong to rest, not reformatting the same lesson tables every single week.\n\nAsmbly Planner drafts full weekly 5E lesson plans directly from your syllabus in about 60 seconds, complete with activities, printable worksheets, and matching marking guides.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #LessonPlanning #5EModel #Education"
   },
   {
     "id": "lib-5e-scattered-process",
     "slug": "5e-scattered-process",
     "layout": "scattered_cards",
-    "theme": "light",
+    "surface": "warm",
     "kicker_left": "HOW ASMBLY WORKS",
     "kicker_right": "PLANNER",
     "hero_word": "5E Lesson.",
@@ -29,11 +29,11 @@
     "footer_left": "DRAFTED IN 60 SECONDS",
     "footer_right": "asmbly.space",
     "cards": [
-      { "sub": "Start with curiosity", "title": "Engage" },
-      { "sub": "Hands-on discovery", "title": "Explore" },
-      { "sub": "Clear core concepts", "title": "Explain" },
-      { "sub": "Apply to real life", "title": "Elaborate" },
-      { "sub": "Check understanding", "title": "Evaluate" }
+      { "sub": "Spark curiosity", "title": "Engage" },
+      { "sub": "Guided discovery", "title": "Explore" },
+      { "sub": "Core concepts", "title": "Explain" },
+      { "sub": "Real application", "title": "Elaborate" },
+      { "sub": "Check mastery", "title": "Evaluate" }
     ],
     "caption": "Every lesson in Asmbly Planner is built around the 5E instructional model: Engage, Explore, Explain, Elaborate, and Evaluate.\n\nUpload your own syllabus and get a structured, fully editable lesson plan with worksheets and marking guides in about 60 seconds.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #5EModel #Teachers #LessonPlans #EdTech"
   },
@@ -41,7 +41,7 @@
     "id": "lib-cutout-give-back-week",
     "slug": "cutout-give-back-week",
     "layout": "cutout_blocks",
-    "theme": "light",
+    "surface": "warm",
     "eyebrow": "Asmbly Planner",
     "rows": [
       [
@@ -57,8 +57,8 @@
         { "text": "Plans", "rot": -3.5 }
       ]
     ],
-    "footer_line1": "Plans, worksheets, and marking guides from your own syllabus.",
-    "footer_line2": "TRY FREE FOR 30 DAYS AT ASMBLY.SPACE",
+    "footer_line1": "Plans, worksheets, and marking guides from your syllabus.",
+    "footer_line2": "TRY FREE FOR 30 DAYS · ASMBLY.SPACE",
     "caption": "Teachers spend up to 72% of their working week on preparation and admin instead of teaching.\n\nAsmbly Planner drafts weekly 5E lessons in 60 seconds and full year plans in 90 seconds, so your time goes back to your learners.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #Teaching #ClassroomLife #EdTech"
   },
   {
@@ -74,15 +74,14 @@
       "your syllabus."
     ],
     "subtitle": "Editable term by term, built natively for 11 curriculum frameworks.",
-    "segments": 5,
-    "active_segment": 1,
+    "footer_right": "asmbly.space",
     "caption": "Planning a full academic year does not have to cost your whole weekend.\n\nStart with your real syllabus in Asmbly Planner and draft a clean scheme of work in about 90 seconds. Every term, topic, and objective stays yours to edit and export to PDF.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #SchemeOfWork #LessonPlanning #EdTech"
   },
   {
     "id": "lib-folder-real-efficiency",
     "slug": "folder-real-efficiency",
     "layout": "tabbed_folder",
-    "theme": "light",
+    "surface": "cool",
     "title_lines": [
       "What calm",
       "lesson prep",
@@ -112,7 +111,7 @@
     ],
     "headline_size": 84,
     "badge_symbol": "*",
-    "pill_label": "INCLUDED IN EVERY LESSON",
+    "pill_label": "INCLUDED EVERY LESSON",
     "caption": "Finishing a lesson plan is only half the work when you still have to write the worksheet and marking guide afterward.\n\nEvery lesson drafted in Asmbly Planner includes aligned classroom assessments, printable worksheets, and matching marking guides ready for PDF export.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #Assessment #Worksheets #EdTech"
   },
   {
@@ -127,16 +126,15 @@
       "pause when the",
       "Wi-Fi drops."
     ],
-    "subtitle": "Open lessons, take attendance, and track progress offline. Syncs when you reconnect.",
-    "segments": 5,
-    "active_segment": 2,
+    "subtitle": "Open lessons, take attendance, and track progress offline. Syncs automatically.",
+    "footer_right": "asmbly.space",
     "caption": "Real classrooms do not stop when school internet goes out, and neither should your planning tools.\n\nAsmbly Planner works offline so you can teach from the live delivery view and log attendance anywhere. Everything syncs automatically once connectivity returns.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #OfflineFirst #Teachers #EdTechAfrica #ClassroomTech"
   },
   {
     "id": "lib-cutout-11-curriculums",
     "slug": "cutout-11-curriculums",
     "layout": "cutout_blocks",
-    "theme": "dark",
+    "surface": "cool",
     "eyebrow": "Asmbly Planner",
     "rows": [
       [
@@ -159,7 +157,7 @@
     "id": "lib-scattered-platform",
     "slug": "scattered-platform",
     "layout": "scattered_cards",
-    "theme": "dark",
+    "surface": "cool",
     "kicker_left": "ONE CONNECTED PLATFORM",
     "kicker_right": "ASMBLY",
     "hero_word": "Asmbly.",
@@ -167,9 +165,9 @@
     "footer_left": "TEACHERS · LEARNERS · SCHOOLS",
     "footer_right": "asmbly.space",
     "cards": [
-      { "sub": "Available now · Teachers", "title": "Planner" },
-      { "sub": "90s schemes · 60s lessons", "title": "5E Plans" },
-      { "sub": "Auto attendance & marks", "title": "Live Records" },
+      { "sub": "Live now · Teachers", "title": "Planner" },
+      { "sub": "90s year · 60s week", "title": "5E Plans" },
+      { "sub": "Attendance & progress", "title": "Live Records" },
       { "sub": "Coming soon · Learners", "title": "Desk" },
       { "sub": "Coming soon · Schools", "title": "Logbook" }
     ],
@@ -179,7 +177,7 @@
     "id": "lib-folder-no-double-entry",
     "slug": "folder-no-double-entry",
     "layout": "tabbed_folder",
-    "theme": "dark",
+    "surface": "warm",
     "title_lines": [
       "Records that",
       "keep themselves",
@@ -224,15 +222,14 @@
       "every week."
     ],
     "subtitle": "Started from one learner in 2020. Built in real classrooms, alongside teachers.",
-    "segments": 5,
-    "active_segment": 3,
+    "footer_right": "asmbly.space",
     "caption": "Asmbly started from one learner in 2020 and grew alongside real teachers working under real classroom pressures.\n\nToday, more than 500 teachers rely on Asmbly Planner with an average 4.8 out of 5 rating.\n\nTry Planner free for 30 days at asmbly.space.\n\n#Asmbly #Teachers #EdTech #BuiltForClassrooms #Education"
   },
   {
     "id": "lib-cutout-30-day-trial",
     "slug": "cutout-30-day-trial",
     "layout": "cutout_blocks",
-    "theme": "light",
+    "surface": "warm",
     "eyebrow": "Asmbly Planner",
     "rows": [
       [
@@ -248,23 +245,23 @@
         { "text": "Trial", "rot": -3.0 }
       ]
     ],
-    "footer_line1": "Upload your syllabus, draft real lessons, export clean PDFs. Cancel any time.",
-    "footer_line2": "START AT ASMBLY.SPACE",
+    "footer_line1": "Upload your syllabus, draft real lessons, export clean PDFs.",
+    "footer_line2": "START FREE AT ASMBLY.SPACE",
     "caption": "You should never have to guess if a planning tool fits your classroom.\n\nStart a free 30-day trial of Asmbly Planner with your own syllabus, generate real schemes of work and weekly 5E lessons, and cancel any time.\n\nStart today at asmbly.space.\n\n#Asmbly #Teachers #FreeTrial #LessonPlanning #EdTech"
   },
   {
     "id": "lib-scattered-pdf-control",
     "slug": "scattered-pdf-control",
     "layout": "scattered_cards",
-    "theme": "light",
-    "kicker_left": "DRAFT FAST · STAY IN CONTROL",
+    "surface": "warm",
+    "kicker_left": "STAY IN CONTROL",
     "kicker_right": "PLANNER",
     "hero_word": "Ready.",
     "hero_size": 170,
     "footer_left": "100% EDITABLE · CLEAN PDF",
     "footer_right": "asmbly.space",
     "cards": [
-      { "sub": "Your real framework", "title": "Syllabus" },
+      { "sub": "Your curriculum", "title": "Syllabus" },
       { "sub": "About 90 seconds", "title": "Year Plan" },
       { "sub": "About 60 seconds", "title": "5E Lesson" },
       { "sub": "Printable & aligned", "title": "Worksheet" },
@@ -276,7 +273,7 @@
     "id": "lib-folder-support-not-surveillance",
     "slug": "folder-support-not-surveillance",
     "layout": "tabbed_folder",
-    "theme": "light",
+    "surface": "cool",
     "title_lines": [
       "Built for",
       "support, never",

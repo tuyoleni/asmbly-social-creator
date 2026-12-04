@@ -1,175 +1,102 @@
 ---
 name: asmbly-social-creator
-description: Automates creating ready-to-post 2x Retina social media graphics (PNG) and matching captions (TXT) for Asmbly (asmbly.space). Discovers unseen Pinterest editorial/SaaS layout inspiration, strips 100% of original branding, rebuilds the structure in code using real Asmbly brand tokens, local SVG logo mark, SVG connector system, and verified facts, renders via headless Playwright, and runs visual self-QA before finishing.
+description: Automates creating scroll-stopping 2x Retina social media graphics (PNG) and matching captions (TXT) for Asmbly (asmbly.space). Deterministically self-discovers unseen Pinterest editorial/SaaS layouts, copies proven visual structures while stripping 100% of original branding, rebuilds cleanly in Asmbly's bright editorial identity with mobile-legible typography (>=28px), optical vertical centering, zero fake carousel cues on single-image posts, and verified facts, then renders via headless Playwright with strict visual & DOM self-QA.
 ---
 # Asmbly Social Creator (`asmbly-social-creator`)
 
-Automates producing clean, publication-grade social media graphics and captions for **Asmbly** (`asmbly.space`).
+Automates producing scroll-stopping, studio-grade social media graphics and captions for **Asmbly** (`asmbly.space`).
+
+## Core Philosophy: Copy Proven Pinterest Architecture, Never Invent Dry Charts
+
+Great social design adapts proven visual structures that already stop thumbs on Pinterest — never generic SaaS pitch-deck bars, KPI strips, or muddy dark filler templates.
+
+- **Self-Discovery First:** Always discover unseen layouts from Pinterest (`Asmbly Design Inspo`, board ID `704954216612659448`) via `scripts/discover_pins.py` (or explicit Pinterest pin URLs).
+- **100% Brand Stripping:** Copy ONLY the visual structure, tension, proportion, and craft of the reference pin — strip 100% of original branding, copy, logos, and colors, and rebuild strictly in Asmbly's real design system.
+- **One Scroll-Stopping Focus:** Every graphic communicates **one single human idea** in under 2 seconds (15–35 words max on canvas). All supporting context and the CTA go in the `.txt` caption.
+
+---
 
 ## Workspace & Files
 
 Base directory: `/home/antigravity/asmbly-social-creator`.
 
-- `brand/asmbly.svg` — Real, unmodified Asmbly logo mark from `https://asmbly.space/asmbly.svg`.
-- `brand/asmbly-icon.svg` — Real, unmodified royal-blue (`#266DF0`) icon badge from `https://asmbly.space/favicon/icon.svg`.
-- `brand/tokens.json` — Real `asmbly.space` design tokens (Inter `300` display voice, light band `#f6f9fc` / white `#ffffff` + matte dark navy `#0f1a26`, 4-column architectural `.guides` hairlines, `oklch` 5E pill palette, refined SVG connectors).
-- `brand/facts.json` — Verified Asmbly facts, products, stats, 11 native curriculums, copy rules, and banned clichés.
-- `brand/fonts/Inter-Variable.woff2` — Real Inter variable font from `asmbly.space` (auto-injected by `render.py`).
-- `seen.json` — Tracks `board_rss_url` (optional) and every used Pinterest `pin_id` so no inspiration pin is ever repeated.
-- `scripts/render.py` — Single Playwright render script exporting 2x Retina PNGs (`4:5`, `9:16`, `16:9`) + matching `.txt` captions + automated DOM QA.
-- `output/<YYYY-MM-DD>-<slug>.png` & `output/<YYYY-MM-DD>-<slug>.txt` — Final deliverables.
+- `scripts/discover_pins.py` — Deterministic Pinterest self-discovery via Composio (`--list-unseen`, `--next`, `--save-image`).
+- `scripts/templates.py` — 5 proven Pinterest-derived editorial layouts (`stacked_deck`, `scattered_cards`, `cutout_blocks`, `photo_float_card`, `tabbed_folder`) used for zero-API weekday automation.
+- `scripts/render.py` — Strict 2x Retina (`2160×2700`) Playwright renderer with local `Inter-Variable.woff2`, unmodified `brand/asmbly.svg` / `brand/asmbly-icon.svg`, and automated DOM QA (`>=28px` mobile legibility + zero fake carousel cues).
+- `scripts/daily_run.py` — Autonomous weekday runner (`queue/` priority first, then `library/posts.json`).
+- `scripts/publish.py` — Auto-publisher to Instagram (`@simeon.json` via Composio) and Asmbly LinkedIn Company Page (via Buffer).
+- `brand/layout_references.json` — Catalog of proven Pinterest pin archetypes.
+- `brand/backgrounds/` — Bundled sunlit architectural/foliage/dappled-shadow photography for zero-network offline rendering.
+- `brand/facts.json` & `brand/tokens.json` — Verified Asmbly facts, metrics, 11 native curriculums, and real `asmbly.space` design tokens.
+- `seen.json` — Tracks every used Pinterest `pin_id` and published post so no pin or post is repeated.
 
 ---
 
-## Core Design Standard (One Focus, Zero Noise)
+## Non-Negotiable Visual Quality Gates
 
-Before writing a single line of HTML, ask: **"If I scrolled past this online next to the Pinterest reference, does it have the same quiet visual restraint — and focus on ONE single thing?"**
+Every single graphic — whether generated via `templates.py` or hand-coded from a newly discovered Pinterest pin — MUST pass ALL of these rules:
 
-### Graphic vs. Caption Split (NON-NEGOTIABLE)
-- **The graphic = ONE single idea**, scannable in under 2 seconds. Never try to explain the whole company or dump every fact from `facts.json` onto one image.
-- **The caption (`.txt`) = all supporting context, extra stats, and the CTA.**
-- **Hard graphic word budget:** Aim for **15–45 words total** across the entire graphic (title + diagram labels). If you are writing full paragraphs or listing 5 unrelated facts on the canvas, stop and cut 70% of it.
+### 1. Bright, Crisp Editorial Surfaces (No Muddy Dark Canvases)
+- Prefer **warm cream (`#faf9f7`)**, **cool architectural stone (`#e9ebef` / `#f4f6f9`)**, **pure white (`#ffffff`)**, **serene sunlit photography** (`brand/backgrounds/foliage-sky.jpg`, `morning-light.jpg`), and **vibrant Asmbly color cards** (`#266df0` royal blue, real 5E `oklch` mint/gold/blue).
+- **AVOID muddy flat dark-navy (`#0f1a26`) full-bleed backgrounds** with dark-on-dark cards — they look dull on mobile feeds. Use `#0f1a26` strictly as high-contrast ink or crisp solid cut-out blocks on a light canvas.
 
-### Never Build AI-SaaS Landing-Page Noise
-- **No fake website chrome:** No navbars, no glowing status pills (`• PLANNER · WORKFLOW`), no `01 /` sci-fi kickers, no giant blue `"Free trial →"` buttons pasted onto the image.
-- **No box-in-a-box containers:** If the reference diagram floats directly on an open canvas, draw it directly on the canvas — never trap it inside a rounded container card.
-- **No stat-bar dumping:** Never bolt a 3-column KPI strip (`500+`, `4.8/5`, `11`) onto the bottom of a diagram or timeline graphic. If the post is a stat card, pick **one** hero stat.
-- **Real Asmbly typography:** Use **Inter Light (`font-weight: 300`)** for display titles with calm two-tone contrast (`#0f1b26` + `#5f6c79` on light; `#ffffff` + `rgba(255,255,255,0.52)` on flat matte `#0f1a26`), matching live `asmbly.space`. Avoid heavy `600`/`700` startup-template headlines and neon background glows.
-- **Match the reference's whitespace:** Preserve 60–75% open breathing canvas on minimalist diagrams, timelines, flowcharts, and stat cards.
+### 2. True Mobile-Feed Typography (`>= 28px` Hard Floor on `1080px` Canvas)
+An Instagram/LinkedIn `1080×1350` graphic displays at ~`375px` wide on a phone (`0.35x` scale). Anything below `28px` shrinks under `10px` and becomes unreadable:
+- **Hard minimum (enforced by `render.py --strict`):** **`>= 28px`** for ALL text, including eyebrows, footers, pills, badges, and card sub-labels (`28px–30px` -> `~10–10.5px` on phone).
+- **Card titles / key labels:** **`44px–52px`**.
+- **Display headlines:** **`66px–88px`** (and **`150px–176px`** for single-word posters).
 
----
+### 3. Optical Vertical Centering & Balance
+- Never let a focal block or card cluster float up toward the top leaving a dead empty void at the bottom.
+- Wrap focal groups inside a balanced centered container (`margin: auto 0;`) so upper and lower breathing space feel intentional and optically centered.
 
-## Mandatory 6-Step Workflow
+### 4. Never Fake a Carousel on a Single-Image Post
+- If the post is a **single image** (not a multi-slide carousel), **NEVER include**:
+  - Multi-segment Stories/carousel progress bars or dot indicators
+  - `"SWIPE"` pills or `"SWIPE →"` labels
+  - Trailing right-pointing swipe arrows (`→`) in the bottom-right footer
+- `render.py --strict` automatically fails any single-image post containing `"SWIPE"` or trailing `→` arrows.
 
-Execute all six steps in order on every run. Never skip Step 6 (Visual Self-QA).
-
-### Step 1: Pull Unseen Inspiration from Pinterest (Composio)
-
-1. Read `seen.json` first and load `pinterest_board_id` (`704954216612659448`, **Asmbly Design Inspo**) and `used_pins[].pin_id`.
-2. Pull inspiration strictly from Pinterest via Composio (never waste time scraping unrelated sites, and never pull memes from `Quick Saves`):
-   - **Explicit pin URL** provided by the user (check `seen.json` first).
-   - **Your curated Pinterest board (`Asmbly Design Inspo`, ID `704954216612659448`):** Call `PINTEREST_LIST_PINS` via Composio (`COMPOSIO_CONSUMER_KEY` / `~/.composio_consumer_key`), filter to `board_id == "704954216612659448"`, and pick the next pin ID not in `seen.json`.
-   - **Train the Pinterest algorithm:** Whenever a new Pinterest reference pin URL is used, save it onto `Asmbly Design Inspo` (`board_id: "704954216612659448"`) via `PINTEREST_CREATE_PIN` (uploading via `image_base64`, omitting `pinterest.com` in `link`) so Pinterest continuously feeds matching editorial SaaS/Swiss layouts.
-3. Download the chosen pin's image to `/tmp/pin-<id>.jpg` and inspect it visually with `view_file`.
-4. **Target aspect ratio:** Default to **`4:5` (`1080×1350` → `2160×2700` at 2x Retina)** for Instagram and LinkedIn feed posts unless the user explicitly asks for `9:16` (Stories/Reels) or `16:9` (X/YouTube landscape).
-
----
-
-### Step 2: Extract Structure Only (Zero Original Branding)
-
-Decompose **only** the reference pin's visual architecture:
-- **Composition & density:** How much of the canvas is empty breathing space? Does the diagram sit directly on the canvas or inside grid cells?
-- **Geometry & aspect adaptation:** Axis orientation, staggered stem lengths, line weight, dot/node scale, pill proportions, and label placement. When adapting a wide horizontal reference (e.g., a horizontal timeline) to a portrait `4:5` or `9:16` canvas, **rotate the spine 90° to run vertically** rather than shrinking the diagram or abandoning `4:5`.
-- **Visual rhythm:** What is the single focal point, and what stays quiet in the margins?
-
-**Strict Stripping Rule:** Remove **100%** of the pin's original branding, colors, fonts, icons, logos, and copy. Rebuild strictly from structure.
+### 5. Real Unmodified Asmbly Brand Assets & Clean Human Copy
+- **Logo:** Always inject `{{ASMBLY_LOGO_SVG}}` or `{{ASMBLY_ICON_SVG}}` — never redraw or approximate the mark.
+- **No em-dashes (`—`), en-dashes (`–`), or spaced dashes (` - `)** in graphics or captions.
+- **No banned AI clichés** (`revolutionize`, `game-changer`, `supercharge`, `unlock`, `seamless`, etc.).
+- **Strict factual grounding:** Only cite verified facts from `brand/facts.json` (`500+` teachers, `4.8/5` rating, `72%` admin burden, `90s` year plan, `60s` weekly 5E lesson, `11` native curriculums, `30`-day free trial; always label `Desk` and `Logbook` as `Coming soon`).
 
 ---
 
-### Step 3: Apply Real Asmbly Branding
+## Mandatory 6-Step Deterministic Workflow
 
-Read `brand/tokens.json` (if a local `asmbly.space` repo is mounted in the workspace, check its CSS variables first and sync any updates into `brand/tokens.json`).
+### Step 1: Deterministic Pinterest Self-Discovery
+Run `scripts/discover_pins.py` to pull the next unseen pin from `Asmbly Design Inspo` (`704954216612659448`):
+```bash
+python3 /home/antigravity/asmbly-social-creator/scripts/discover_pins.py --next --out /tmp/next-pin.jpg
+```
+Inspect `/tmp/next-pin.jpg` with `view_file`. Whenever a great new reference pin is discovered outside the board, train the Pinterest feed by saving it onto the board:
+```bash
+python3 /home/antigravity/asmbly-social-creator/scripts/discover_pins.py --save-image /tmp/next-pin.jpg --title "Editorial Layout Ref"
+```
 
-- **Surfaces:**
-  - **Light architectural canvas (primary Asmbly identity):** `#ffffff` or `#f6f9fc` with faint 4-column vertical `.guides` (`#0f1b2612`) and `#e6e9ed` hairline dividers.
-  - **Dark architectural navy (for high-contrast system/architecture diagrams):** Flat matte `#0f1a26` with faint `.guides-dark` (`#ffffff0f`) — no loud neon gradients.
-  - Mark full-bleed background/grid/connector layers with `data-bleed="true"`.
-- **Typography & Mobile-Feed Legibility (NON-NEGOTIABLE):**
-  - `Inter` (auto-injected locally by `render.py`).
-  - Display titles: **weight `300`** (`54px–68px`, `letter-spacing: -0.03em`, `line-height: 1.12`), using Asmbly's signature two-tone sentence split (primary ink + muted ink).
-  - **NEVER use tiny unreadable text:** On a `1080px` canvas (viewed at ~`360px` on a phone), **all diagram/stat labels MUST be `>= 24px`** with strong contrast (`>= 0.78` alpha on dark, `#2f3c49`+ on light), and **even quiet footer text MUST be `>= 20px`**. `render.py --strict` enforces `< 20px` as an automatic QA failure.
-  - Always apply `font-variant-numeric: tabular-nums` to numbers and percentages.
-- **Real 5E Pill Palette (exact `oklch` from `asmbly.space/en/planner`):**
-  - `Engage`: `oklch(0.8 0.15 80)` / `#1f2023`
-  - `Explore`: `oklch(0.74 0.14 155)` / `#1f2023`
-  - `Explain`: `oklch(0.72 0.14 250)` / `#1f2023`
-  - `Elaborate`: `oklch(0.72 0.13 295)` / `#1f2023`
-  - `Evaluate`: `oklch(0.72 0.13 22)` / `#1f2023`
-- **Real Local Asmbly SVG Logo (NON-NEGOTIABLE):**
-  - **NEVER** redraw, trace, or approximate the Asmbly logo path.
-  - Always use `{{ASMBLY_LOGO_SVG}}` (monochrome mark inheriting `color`) or `{{ASMBLY_ICON_SVG}}` (royal-blue rounded badge) inside a sized wrapper. `render.py` injects the unmodified SVG from `brand/` and verifies path integrity.
-  - Keep branding quiet and architectural (small lockup in one corner + subtle `asmbly.space` domain).
-- **Refined SVG Connector System:**
-  - **Hairline solid lines:** `1.25px` (`#9aa6b4` light / `rgba(255,255,255,0.24)` dark; `#266df0` when highlighting an active path).
-  - **Fine dashed stems:** `1.25px`, `stroke-dasharray="3 3"` (`#8b96a2` light / `rgba(255,255,255,0.28)` dark).
-  - **Directional arrows:** crisp minimal open-chevron (`stroke-width="1.4"`, `stroke-linecap="round"`).
-  - **Royal-blue anchor nodes:** refined `r="4.5"` `#266df0` dot with subtle `r="8.5"` `rgba(38,109,240,0.16)` halo (or crisp solid `#0f1b26` / `#266df0` dots matching the pin's delicacy).
+### Step 2: Extract Structure & Strip 100% Original Branding
+Decompose ONLY geometry, whitespace ratio, focal object, contrast, and typography hierarchy. Strip 100% of original copy, colors, fonts, logos, and any carousel UI (if rendering a single image).
 
----
+### Step 3: Rebuild in Asmbly Design System
+Use `Inter` (`brand/fonts/Inter-Variable.woff2`), real `{{ASMBLY_LOGO_SVG}}` / `{{ASMBLY_ICON_SVG}}`, bright/vibrant Asmbly surfaces, `>= 28px` mobile-legible text, and optical vertical centering.
 
-### Step 4: Ground in Real Facts & Clean Human Copy
+### Step 4: Ground Copy in `brand/facts.json`
+Write a punchy human hook for the graphic and a 3-sentence caption ending with `Try Planner free for 30 days at asmbly.space.`
 
-Read `brand/facts.json` before writing any copy.
+### Step 5: Render 2x Retina + Automated Strict QA
+```bash
+python3 /home/antigravity/asmbly-social-creator/scripts/render.py \
+  --html /tmp/<slug>.html \
+  --ratio 4:5 \
+  --slug <slug> \
+  --date $(date +%F) \
+  --caption-file /tmp/<slug>.txt \
+  --strict
+```
+Verify `qa.ok == true` before proceeding.
 
-- **Copywriting standard (NON-NEGOTIABLE):**
-  - Write clean, plain, human sentences that anyone understands in one read.
-  - **NEVER use em-dashes (`—`), en-dashes (`–`), or spaced dash breaks (` - `)** in graphics or captions. Use periods, commas, or line breaks instead.
-  - Zero banned clichés (`revolutionize`, `game-changer`, `supercharge`, `unlock`, `seamless`, etc.).
-- **On the graphic:** Minimal, high-signal labels focused on **one single idea** (15–45 words total). Never fabricate stats, quotes, or product availability (`Desk` and `Logbook` are always labeled `coming soon` if shown).
-- **In the matching caption (`output/<date>-<slug>.txt`):**
-  - Clear, natural opening sentence about the single topic in the graphic.
-  - 2 to 3 short, easy-to-read sentences grounded strictly in `brand/facts.json`.
-  - Clean CTA: `Try Planner free for 30 days at asmbly.space.`
-
----
-
-### Step 5: Render Pixel-Exact Assets via Code
-
-1. Write a self-contained HTML/CSS/SVG file (`/tmp/<slug>.html`) at exact logical viewport dimensions:
-   - `4:5`: `1080×1350` → `2160×2700` PNG (2x Retina)
-   - `9:16`: `1080×1920` → `2160×3840` PNG (2x Retina)
-   - `16:9`: `1920×1080` → `3840×2160` PNG (2x Retina)
-2. Run the single render script:
-   ```bash
-   python3 /home/antigravity/asmbly-social-creator/scripts/render.py \
-     --html /tmp/<slug>.html \
-     --ratio <4:5|9:16|16:9> \
-     --slug <slug> \
-     --date $(date +%F) \
-     --caption-file /tmp/<slug>.txt \
-     --strict
-   ```
-3. Verify `qa.ok == true` in the JSON output before proceeding.
-
----
-
-### Step 6: Visual Self-QA & State Update (Mandatory)
-
-1. Visually inspect `output/<date>-<slug>.png` side-by-side in mind against the downloaded Pinterest reference using `view_file`. Check all seven gates:
-   - [ ] **Reference fidelity (restraint & composition):** Does the density, whitespace, and visual calm genuinely match the reference pin — with zero bolted-on landing-page clutter, CTA buttons, or stat-bar bloat?
-   - [ ] **No clipping or stem collisions:** Zero text overlapping connector lines, zero awkward wraps, zero cut-off text.
-   - [ ] **Asmbly authenticity:** Real `Inter 300` editorial voice, authentic surfaces (`#f6f9fc`/`#ffffff` or matte `#0f1a26`), real `oklch` 5E pills, subtle architectural guides.
-   - [ ] **Alignment & precision:** Connectors terminate cleanly on nodes; grid proportions feel intentional.
-   - [ ] **Contrast & legibility:** Every label reads effortlessly when viewed at feed scale.
-   - [ ] **Logo accuracy:** Real unmodified local Asmbly SVG mark, crisp and proportional.
-   - [ ] **Factual accuracy:** 100% grounded in `brand/facts.json`, zero original pin branding residue.
-2. **Fix and re-render automatically** if ANY gate fails.
-3. Once visual QA passes, append the pin to `seen.json` (`pin_id`, `pin_url`, `date`, `slug`, `ratio`, `output_png`, `output_txt`) and delete temporary `/tmp/` files.
-
----
-
-### Optional Step 7: Auto-Publish (Instagram via Composio + Asmbly LinkedIn via Buffer)
-
-When the user asks to auto-post (or on a daily schedule), use `scripts/publish.py`. Account routing lives in `brand/publishing.json` (zero secrets on disk):
-- **Instagram (`@simeon.json`, alias `asmbly`):** via Composio Connect (`COMPOSIO_CONSUMER_KEY` or `~/.composio_consumer_key`).
-- **Asmbly LinkedIn Company Page (`asmblyeducation`, `145312735`):** via Buffer GraphQL API (`BUFFER_API_KEY`, channel `6b132ae08541f09ecb49e92d`), attaching the rendered graphic via a clean HTTPS image URL.
-
-- **Check active connections:**
-  ```bash
-  python3 /home/antigravity/asmbly-social-creator/scripts/publish.py --status
-  ```
-- **Safe dry-run (default):**
-  ```bash
-  python3 /home/antigravity/asmbly-social-creator/scripts/publish.py \
-    --image output/<YYYY-MM-DD>-<slug>.png \
-    --caption-file output/<YYYY-MM-DD>-<slug>.txt \
-    --platform both
-  ```
-- **Publish live to both Instagram & Asmbly LinkedIn Company Page:**
-  ```bash
-  python3 /home/antigravity/asmbly-social-creator/scripts/publish.py \
-    --image output/<YYYY-MM-DD>-<slug>.png \
-    --caption-file output/<YYYY-MM-DD>-<slug>.txt \
-    --platform both \
-    --publish
-  ```
+### Step 6: Visual Self-QA & Queue/Publish
+Inspect the rendered PNG with `view_file` against all quality gates (bright clean surface, mobile-legible `>=28px` text, optical centering, zero fake carousel cues, crisp logo, zero clipping). Fix and re-render until spotless. Drop bespoke approved posts into `queue/<slug>.png` + `queue/<slug>.txt` (or publish directly via `scripts/publish.py --publish`) and record the `pin_id` in `seen.json`.

@@ -6,15 +6,18 @@ Generates 4:5 (1080x1350, rendered 2x Retina = 2160x2700) studio-grade social
 posters strictly in Asmbly's real design system:
   - Inter variable font (local brand/fonts/Inter-Variable.woff2)
   - Real unmodified SVG logo via {{ASMBLY_LOGO_SVG}} / {{ASMBLY_ICON_SVG}}
-  - Real Asmbly surfaces (#f6f9fc, #faf9f7, #ffffff, #0f1a26), royal blue
-    (#266df0), and live 5E oklch palette
-  - 5 genuinely distinct scroll-stopping editorial layouts:
-      1. stacked_deck      — Dappled shadow photo backdrop + tilted stacked color cards + grain
-      2. scattered_cards   — Oversized display word + overlapping tilted numbered cards
-      3. cutout_blocks     — Radical whitespace + tilted solid cut-out word blocks + accent circle
-      4. photo_float_card  — Serene atmospheric photo + floating matte Stories card + progress bar
-      5. tabbed_folder     — Ultra-minimal white file folder silhouette + peeking 5E color tabs
-  - Zero external LLM or network dependencies at runtime
+  - Bright, crisp editorial surfaces (warm cream #faf9f7, cool stone #eceef1,
+    pure white #ffffff, sunlit photography, and vibrant Asmbly royal/5E cards)
+  - True mobile-feed legibility: EVERY text element >= 28px on 1080px canvas
+    (renders >= ~10px on a 375px phone screen; body/titles 30px-88px)
+  - True optical vertical centering on every layout
+  - Zero fake carousel cues (no progress bars, no SWIPE pills, no swipe arrows)
+  - 5 distinct Pinterest-derived layouts:
+      1. stacked_deck      — Dappled shadow backdrop + vibrant stacked card + grain
+      2. scattered_cards   — Optically centered display word + overlapping tilted numbered cards
+      3. cutout_blocks     — Radical whitespace + tilted solid cut-out word blocks + royal circle
+      4. photo_float_card  — Serene sunlit photography + floating matte card (no fake progress bar)
+      5. tabbed_folder     — Seamless white tabbed folder silhouette + peeking 5E color tabs
 """
 
 from __future__ import annotations
@@ -41,29 +44,25 @@ DECK_PALETTES = {
         "front_bg": "#266df0",
         "back_bg": "#112b5e",
         "ink": "#ffffff",
-        "ink_soft": "rgba(255, 255, 255, 0.78)",
-        "rule": "rgba(255, 255, 255, 0.45)",
+        "rule": "rgba(255, 255, 255, 0.50)",
     },
     "explore": {
         "front_bg": "oklch(0.74 0.14 155)",
         "back_bg": "#0b2e21",
         "ink": "#072116",
-        "ink_soft": "rgba(7, 33, 22, 0.78)",
         "rule": "rgba(7, 33, 22, 0.45)",
     },
     "engage": {
         "front_bg": "oklch(0.8 0.15 80)",
         "back_bg": "#3b2c06",
         "ink": "#1a1404",
-        "ink_soft": "rgba(26, 20, 4, 0.78)",
         "rule": "rgba(26, 20, 4, 0.42)",
     },
-    "navy": {
-        "front_bg": "#0f1a26",
-        "back_bg": "#266df0",
-        "ink": "#ffffff",
-        "ink_soft": "rgba(255, 255, 255, 0.76)",
-        "rule": "rgba(255, 255, 255, 0.36)",
+    "explain": {
+        "front_bg": "oklch(0.72 0.14 250)",
+        "back_bg": "#122645",
+        "ink": "#0a1729",
+        "rule": "rgba(10, 23, 41, 0.42)",
     },
 }
 
@@ -105,7 +104,7 @@ def _render_stacked_deck(post: dict) -> str:
     headline_lines = post["headline_lines"]
     pill_label = _esc(post.get("pill_label", "ASMBLY PLANNER"))
     badge_symbol = _esc(post.get("badge_symbol", "*"))
-    font_size = int(post.get("headline_size", 76))
+    font_size = int(post.get("headline_size", 84))
 
     lines_html = "<br />".join(_esc(line) for line in headline_lines)
 
@@ -135,7 +134,7 @@ def _render_stacked_deck(post: dict) -> str:
   .backdrop-scrim {{
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 45%, rgba(15, 22, 32, 0.08), rgba(10, 14, 20, 0.36));
+    background: radial-gradient(circle at 50% 45%, rgba(15, 22, 32, 0.08), rgba(10, 14, 20, 0.34));
   }}
   .stage {{
     position: relative;
@@ -148,23 +147,23 @@ def _render_stacked_deck(post: dict) -> str:
   }}
   .card-back {{
     position: absolute;
-    width: 790px;
-    height: 1030px;
-    border-radius: 34px;
+    width: 820px;
+    height: 1060px;
+    border-radius: 36px;
     background: {pal['back_bg']};
-    transform: rotate(6.5deg) translate(12px, 6px);
+    transform: rotate(6deg) translate(10px, 6px);
     box-shadow: 0 34px 90px rgba(0, 0, 0, 0.45);
     overflow: hidden;
   }}
   .card-front {{
     position: relative;
     z-index: 3;
-    width: 790px;
-    height: 1030px;
-    border-radius: 34px;
+    width: 820px;
+    height: 1060px;
+    border-radius: 36px;
     background: {pal['front_bg']};
     color: {pal['ink']};
-    padding: 60px 62px 58px 62px;
+    padding: 62px 64px 60px 64px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -185,18 +184,18 @@ def _render_stacked_deck(post: dict) -> str:
     z-index: 2;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }}
   .logo-box {{
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }}
   .domain {{
-    font-size: 23px;
+    font-size: 29px;
     font-weight: 600;
     letter-spacing: -0.02em;
     color: {pal['ink']};
@@ -210,51 +209,51 @@ def _render_stacked_deck(post: dict) -> str:
     letter-spacing: -0.042em;
     color: {pal['ink']};
     margin: auto 0;
-    padding-right: 12px;
   }}
   .card-bottom {{
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 34px;
   }}
   .dotted-rule {{
     width: 100%;
     height: 4px;
-    background-image: radial-gradient(circle, {pal['rule']} 1.6px, transparent 1.8px);
-    background-size: 11px 4px;
+    background-image: radial-gradient(circle, {pal['rule']} 1.8px, transparent 2px);
+    background-size: 12px 4px;
     background-repeat: repeat-x;
   }}
   .controls {{
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
   }}
   .circle-badge {{
-    width: 56px;
-    height: 56px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    border: 2px solid {pal['ink']};
+    border: 2.2px solid {pal['ink']};
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 500;
     line-height: 1;
     color: {pal['ink']};
+    flex-shrink: 0;
   }}
   .pill-tag {{
-    height: 56px;
-    padding: 0 28px;
+    height: 64px;
+    padding: 0 32px;
     border-radius: 999px;
-    border: 2px solid {pal['ink']};
+    border: 2.2px solid {pal['ink']};
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 28px;
     font-weight: 500;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: {pal['ink']};
   }}
@@ -288,44 +287,35 @@ def _render_stacked_deck(post: dict) -> str:
 
 
 def _render_scattered_cards(post: dict) -> str:
-    dark = post.get("theme") == "dark"
-    bg = "#0f1a26" if dark else "#faf9f7"
-    card_bg = "#132232" if dark else "#faf9f7"
-    ink = "#ffffff" if dark else "#12151a"
-    muted = "rgba(255, 255, 255, 0.62)" if dark else "#5f6873"
-    border = "rgba(255, 255, 255, 0.28)" if dark else "#1d2229"
-    shadow = "0 14px 36px rgba(0, 0, 0, 0.35)" if dark else "0 10px 26px rgba(15, 23, 35, 0.07)"
+    # Always crisp bright editorial paper surfaces (never muddy dark)
+    bg = "#f4f6f9" if post.get("surface") == "cool" else "#faf9f7"
+    card_bg = "#ffffff" if post.get("surface") == "cool" else "#faf9f7"
+    ink = "#11161d"
+    muted = "#535d68"
+    border = "#1a2028"
+    shadow = "0 12px 30px rgba(15, 23, 35, 0.075)"
 
     kicker_left = _esc(post.get("kicker_left", "HOW ASMBLY WORKS"))
-    kicker_right = _esc(post.get("kicker_right", "2026"))
+    kicker_right = _esc(post.get("kicker_right", "PLANNER"))
     hero_word = _esc(post["hero_word"])
-    hero_size = int(post.get("hero_size", 162))
-    footer_left = _esc(post.get("footer_left", "STEP BY STEP"))
+    hero_size = int(post.get("hero_size", 156))
+    footer_left = _esc(post.get("footer_left", "DRAFTED IN 60 SECONDS"))
     footer_right = _esc(post.get("footer_right", "asmbly.space"))
-    cards = post["cards"]
+    cards = post["cards"][:5]
 
-    # Carefully balanced 5-card and 6-card playful editorial placements (zero text overlap)
-    layouts_5 = [
-        {"left": 74,  "top": 36,  "w": 395, "rot": -7.0, "z": 2},
-        {"left": 512, "top": 78,  "w": 420, "rot": -8.5, "z": 3},
-        {"left": 215, "top": 244, "w": 555, "rot": 6.0,  "z": 4},
-        {"left": 64,  "top": 438, "w": 435, "rot": -6.5, "z": 5},
-        {"left": 514, "top": 484, "w": 425, "rot": -7.5, "z": 6},
+    # Optically centered 5-card composition inside a fixed 700px stage (zero dead bottom void)
+    coords = [
+        {"left": 24,  "top": 22,  "w": 438, "rot": -5.5, "z": 2},
+        {"left": 496, "top": 62,  "w": 442, "rot": -6.5, "z": 3},
+        {"left": 182, "top": 258, "w": 590, "rot": 4.5,  "z": 4},
+        {"left": 18,  "top": 476, "w": 456, "rot": -5.0, "z": 5},
+        {"left": 492, "top": 510, "w": 448, "rot": -6.0, "z": 6},
     ]
-    layouts_6 = [
-        {"left": 78,  "top": 12,  "w": 370, "rot": -8.5, "z": 2},
-        {"left": 524, "top": 58,  "w": 390, "rot": -9.0, "z": 3},
-        {"left": 225, "top": 218, "w": 545, "rot": 7.5,  "z": 4},
-        {"left": 58,  "top": 396, "w": 420, "rot": -7.5, "z": 5},
-        {"left": 522, "top": 388, "w": 395, "rot": -8.0, "z": 6},
-        {"left": 304, "top": 548, "w": 370, "rot": 8.0,  "z": 7},
-    ]
-    coords = layouts_6 if len(cards) >= 6 else layouts_5
 
     cards_html = []
     for idx, (card, pos) in enumerate(zip(cards, coords), start=1):
         badge_bg = FIVE_E_COLORS[(idx - 1) % len(FIVE_E_COLORS)]
-        badge_ink = "#ffffff" if badge_bg == "#266df0" else "#12151a"
+        badge_ink = "#ffffff" if badge_bg == "#266df0" else "#11161d"
         cards_html.append(
             f"""
             <div class="note-card" style="left:{pos['left']}px; top:{pos['top']}px; width:{pos['w']}px; transform:rotate({pos['rot']}deg); z-index:{pos['z']};">
@@ -354,7 +344,7 @@ def _render_scattered_cards(post: dict) -> str:
   .frame {{
     width: 1080px;
     height: 1350px;
-    padding: 68px 66px 64px 66px;
+    padding: 64px 60px 62px 60px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -365,9 +355,9 @@ def _render_scattered_cards(post: dict) -> str:
     align-items: center;
   }}
   .micro {{
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 500;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     color: {ink};
   }}
@@ -377,14 +367,20 @@ def _render_scattered_cards(post: dict) -> str:
     gap: 12px;
   }}
   .logo-box {{
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
   }}
+  .center-group {{
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+  }}
   .hero-word {{
-    margin-top: 26px;
     font-size: {hero_size}px;
     font-weight: 400;
     line-height: 0.94;
@@ -394,16 +390,15 @@ def _render_scattered_cards(post: dict) -> str:
   }}
   .scatter-stage {{
     position: relative;
-    flex: 1;
-    width: 948px;
-    margin: 26px auto 12px auto;
+    width: 960px;
+    height: 700px;
   }}
   .note-card {{
     position: absolute;
     background: {card_bg};
-    border: 1.5px solid {border};
-    border-radius: 24px;
-    padding: 26px 28px 28px 28px;
+    border: 1.8px solid {border};
+    border-radius: 26px;
+    padding: 28px 30px 30px 30px;
     box-shadow: {shadow};
     display: flex;
     flex-direction: column;
@@ -411,73 +406,65 @@ def _render_scattered_cards(post: dict) -> str:
   }}
   .badge {{
     position: absolute;
-    top: -17px;
-    right: -14px;
-    width: 44px;
-    height: 44px;
+    top: -20px;
+    right: -16px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 21px;
+    font-size: 28px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }}
   .card-sub {{
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 400;
     color: {muted};
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     line-height: 1.2;
   }}
   .card-title {{
-    font-size: 38px;
-    font-weight: 400;
+    font-size: 46px;
+    font-weight: 500;
     color: {ink};
     letter-spacing: -0.03em;
-    line-height: 1.1;
+    line-height: 1.08;
   }}
   .footer {{
     display: flex;
     justify-content: space-between;
     align-items: center;
   }}
-  .footer-right {{
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 21px;
-    font-weight: 500;
+  .footer-domain {{
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: {ink};
   }}
 </style>
 </head>
 <body>
   <div class="frame">
-    <div>
-      <div class="topbar">
-        <span class="micro">{kicker_left}</span>
-        <div class="top-right">
-          <div class="logo-box">{{{{ASMBLY_LOGO_SVG}}}}</div>
-          <span class="micro">{kicker_right}</span>
-        </div>
+    <div class="topbar">
+      <span class="micro">{kicker_left}</span>
+      <div class="top-right">
+        <div class="logo-box">{{{{ASMBLY_LOGO_SVG}}}}</div>
+        <span class="micro">{kicker_right}</span>
       </div>
-      <h1 class="hero-word">{hero_word}</h1>
     </div>
 
-    <div class="scatter-stage">
-      {"".join(cards_html)}
+    <div class="center-group">
+      <h1 class="hero-word">{hero_word}</h1>
+      <div class="scatter-stage">
+        {"".join(cards_html)}
+      </div>
     </div>
 
     <div class="footer">
       <span class="micro">{footer_left}</span>
-      <div class="footer-right">
-        <span>{footer_right}</span>
-        <svg width="28" height="20" viewBox="0 0 28 20" fill="none">
-          <line x1="2" y1="10" x2="24" y2="10" stroke="{ink}" stroke-width="2" stroke-linecap="round" />
-          <path d="M17 3 L25 10 L17 17" stroke="{ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        </svg>
-      </div>
+      <span class="footer-domain">{footer_right}</span>
     </div>
   </div>
 </body>
@@ -485,12 +472,12 @@ def _render_scattered_cards(post: dict) -> str:
 
 
 def _render_cutout_blocks(post: dict) -> str:
-    dark = post.get("theme") == "dark"
-    bg = "#0f1a26" if dark else "#eaecf0"
-    ink = "#ffffff" if dark else "#11161d"
-    muted = "rgba(255, 255, 255, 0.72)" if dark else "#2e3742"
-    block_bg = "#ffffff" if dark else "#0f1a26"
-    block_ink = "#0f1a26" if dark else "#ffffff"
+    # Always crisp bright stone/architectural canvas with sharp high-contrast blocks
+    bg = "#f4f6f9" if post.get("surface") == "cool" else "#e9ebef"
+    ink = "#0f1a26"
+    muted = "#36414e"
+    block_bg = "#0f1a26"
+    block_ink = "#ffffff"
     circle_bg = "#266df0"
     circle_ink = "#ffffff"
 
@@ -538,7 +525,7 @@ def _render_cutout_blocks(post: dict) -> str:
   .frame {{
     width: 1080px;
     height: 1350px;
-    padding: 74px 66px 76px 66px;
+    padding: 72px 60px 72px 60px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -547,32 +534,33 @@ def _render_cutout_blocks(post: dict) -> str:
   .top-lockup {{
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }}
   .logo-box {{
-    width: 26px;
-    height: 26px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
   }}
   .eyebrow {{
-    font-size: 24px;
+    font-size: 30px;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: {ink};
   }}
   .cluster {{
+    margin: auto 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }}
   .cut-row {{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
   }}
   .cut-rect {{
     display: inline-flex;
@@ -580,11 +568,11 @@ def _render_cutout_blocks(post: dict) -> str:
     justify-content: center;
     background: {block_bg};
     color: {block_ink};
-    font-size: 76px;
+    font-size: 78px;
     font-weight: 400;
     letter-spacing: -0.035em;
     line-height: 1;
-    padding: 20px 30px 24px 30px;
+    padding: 22px 32px 26px 32px;
     white-space: nowrap;
   }}
   .cut-rect.accent {{
@@ -595,12 +583,12 @@ def _render_cutout_blocks(post: dict) -> str:
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 128px;
-    height: 128px;
+    width: 136px;
+    height: 136px;
     border-radius: 50%;
     background: {circle_bg};
     color: {circle_ink};
-    font-size: 52px;
+    font-size: 54px;
     font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1;
@@ -608,19 +596,19 @@ def _render_cutout_blocks(post: dict) -> str:
   }}
   .bottom-copy {{
     text-align: center;
-    max-width: 780px;
+    max-width: 860px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }}
   .bottom-line1 {{
-    font-size: 23px;
+    font-size: 29px;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.38;
     color: {muted};
   }}
   .bottom-line2 {{
-    font-size: 23px;
+    font-size: 28px;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: {ink};
@@ -650,17 +638,12 @@ def _render_cutout_blocks(post: dict) -> str:
 def _render_photo_float_card(post: dict) -> str:
     bg_uri = _bg_data_uri(post.get("background", "foliage-sky.jpg"))
     card_brand = _esc(post.get("card_brand", "Asmbly"))
-    pill = _esc(post.get("pill", "2026"))
+    pill = _esc(post.get("pill", "90 seconds"))
     title_lines = post["title_lines"]
     subtitle = _esc(post["subtitle"])
-    segments = int(post.get("segments", 5))
-    active_seg = int(post.get("active_segment", 1))
+    footer_right = _esc(post.get("footer_right", "asmbly.space"))
 
     title_html = "<br />".join(_esc(line) for line in title_lines)
-    seg_bars = []
-    for i in range(1, segments + 1):
-        cls = "seg active" if i == active_seg else "seg"
-        seg_bars.append(f'<span class="{cls}"></span>')
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -694,15 +677,15 @@ def _render_photo_float_card(post: dict) -> str:
     justify-content: center;
   }}
   .float-card {{
-    width: 660px;
-    height: 850px;
-    border-radius: 36px;
+    width: 780px;
+    height: 900px;
+    border-radius: 38px;
     background: #fafaf7;
-    padding: 50px 52px 44px 52px;
+    padding: 58px 60px 54px 60px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 30px 80px rgba(15, 26, 38, 0.16);
+    box-shadow: 0 32px 84px rgba(15, 26, 38, 0.16);
   }}
   .card-head {{
     display: flex;
@@ -712,64 +695,58 @@ def _render_photo_float_card(post: dict) -> str:
   .brand-left {{
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }}
   .icon-box {{
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
   }}
   .brand-name {{
-    font-size: 25px;
+    font-size: 30px;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: #0f1b26;
   }}
   .pill {{
-    padding: 7px 22px;
+    padding: 9px 26px;
     border-radius: 999px;
-    border: 1.5px solid #266df0;
+    border: 1.8px solid #266df0;
     color: #266df0;
-    font-size: 20px;
+    font-size: 28px;
     font-weight: 500;
     letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
   }}
   .card-title {{
-    margin-top: 64px;
-    font-size: 56px;
+    margin: auto 0;
+    font-size: 68px;
     font-weight: 300;
-    line-height: 1.13;
+    line-height: 1.12;
     letter-spacing: -0.035em;
     color: #0f1b26;
   }}
   .card-bottom {{
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 24px;
+    padding-top: 26px;
+    border-top: 1px solid #e3e7ec;
   }}
   .card-sub {{
-    font-size: 24px;
+    font-size: 30px;
     font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
     color: #465361;
   }}
-  .progress {{
-    display: flex;
-    gap: 8px;
-    width: 100%;
-  }}
-  .seg {{
-    flex: 1;
-    height: 6px;
-    border-radius: 99px;
-    background: rgba(38, 109, 240, 0.18);
-  }}
-  .seg.active {{
-    background: #266df0;
+  .card-domain {{
+    font-size: 28px;
+    font-weight: 600;
+    color: #266df0;
+    letter-spacing: -0.01em;
   }}
 </style>
 </head>
@@ -777,22 +754,19 @@ def _render_photo_float_card(post: dict) -> str:
   <img class="photo" src="{bg_uri}" data-bleed="true" alt="" />
   <div class="stage">
     <div class="float-card">
-      <div>
-        <div class="card-head">
-          <div class="brand-left">
-            <div class="icon-box">{{{{ASMBLY_ICON_SVG}}}}</div>
-            <div class="brand-name">{card_brand}</div>
-          </div>
-          <div class="pill">{pill}</div>
+      <div class="card-head">
+        <div class="brand-left">
+          <div class="icon-box">{{{{ASMBLY_ICON_SVG}}}}</div>
+          <div class="brand-name">{card_brand}</div>
         </div>
-        <h1 class="card-title">{title_html}</h1>
+        <div class="pill">{pill}</div>
       </div>
+
+      <h1 class="card-title">{title_html}</h1>
 
       <div class="card-bottom">
         <div class="card-sub">{subtitle}</div>
-        <div class="progress" data-bleed="true">
-          {"".join(seg_bars)}
-        </div>
+        <div class="card-domain">{footer_right}</div>
       </div>
     </div>
   </div>
@@ -801,12 +775,12 @@ def _render_photo_float_card(post: dict) -> str:
 
 
 def _render_tabbed_folder(post: dict) -> str:
-    dark = post.get("theme") == "dark"
-    bg = "#0f1a26" if dark else "#eff1f5"
-    folder_bg = "#172638" if dark else "#ffffff"
-    ink = "#ffffff" if dark else "#111820"
-    muted = "rgba(255, 255, 255, 0.56)" if dark else "#5f6c79"
-    drop_shadow = "drop-shadow(0 30px 44px rgba(0, 0, 0, 0.42))" if dark else "drop-shadow(0 22px 36px rgba(15, 27, 38, 0.075))"
+    # Always crisp bright architectural canvas with pure white unified folder silhouette
+    bg = "#f4f5f7" if post.get("surface") == "warm" else "#eef1f5"
+    folder_bg = "#ffffff"
+    ink = "#111820"
+    muted = "#53606d"
+    drop_shadow = "drop-shadow(0 24px 40px rgba(15, 27, 38, 0.08))"
 
     title_lines = post["title_lines"]
     footer_left = _esc(post.get("footer_left", "Asmbly"))
@@ -816,7 +790,7 @@ def _render_tabbed_folder(post: dict) -> str:
     title_html = "<br />".join(_esc(line) for line in title_lines)
     tabs_html = []
     for idx, color in enumerate(tabs[:3]):
-        top_px = 236 + idx * 204
+        top_px = 248 + idx * 214
         tabs_html.append(
             f'<div class="color-tab" data-bleed="true" style="top:{top_px}px; background:{color};"></div>'
         )
@@ -845,47 +819,49 @@ def _render_tabbed_folder(post: dict) -> str:
   }}
   .folder-wrap {{
     position: relative;
-    width: 650px;
-    height: 870px;
+    width: 720px;
+    height: 920px;
     filter: {drop_shadow};
   }}
   .color-tab {{
     position: absolute;
-    right: -46px;
-    width: 78px;
-    height: 178px;
-    border-radius: 0 24px 24px 0;
+    right: -48px;
+    width: 82px;
+    height: 186px;
+    border-radius: 0 26px 26px 0;
     z-index: 1;
   }}
   .folder-top-tab {{
     position: absolute;
     top: 0;
-    right: -46px;
-    width: 70px;
-    height: 204px;
-    border-radius: 0 26px 26px 0;
+    right: -48px;
+    width: 74px;
+    height: 214px;
+    border-radius: 0 28px 28px 0;
     background: {folder_bg};
     z-index: 5;
   }}
   .folder-body {{
     position: relative;
     z-index: 4;
-    width: 650px;
-    height: 870px;
-    border-radius: 28px 0 28px 28px;
+    width: 720px;
+    height: 920px;
+    border-radius: 30px 0 30px 30px;
     background: {folder_bg};
-    padding: 66px 60px 56px 60px;
+    padding: 72px 64px 62px 64px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
   .folder-title {{
-    font-size: 58px;
+    font-size: 68px;
     font-weight: 300;
-    line-height: 1.13;
+    line-height: 1.12;
     letter-spacing: -0.035em;
     color: {ink};
-    max-width: 510px;
+    max-width: 580px;
+    margin: auto 0;
+    padding-bottom: 64px;
   }}
   .folder-foot {{
     display: flex;
@@ -895,25 +871,25 @@ def _render_tabbed_folder(post: dict) -> str:
   .brand {{
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }}
   .logo-box {{
-    width: 26px;
-    height: 26px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: {ink};
   }}
   .brand-text {{
-    font-size: 23px;
+    font-size: 30px;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: {ink};
   }}
   .domain {{
-    font-size: 20px;
-    font-weight: 400;
+    font-size: 28px;
+    font-weight: 500;
     color: {muted};
   }}
 </style>

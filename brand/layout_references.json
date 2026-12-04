@@ -1,0 +1,40 @@
+{
+  "philosophy": "Great editorial design adapts proven Pinterest visual structures faithfully — never generic bar charts or corporate templates — stripping 100% of original branding and rebuilding cleanly in Asmbly's brand identity.",
+  "board": {
+    "id": "704954216612659448",
+    "name": "Asmbly Design Inspo",
+    "url": "https://www.pinterest.com/simeonleni/asmbly-design-inspo/"
+  },
+  "proven_archetypes": [
+    {
+      "layout": "stacked_deck",
+      "pin_id": "1116048351440914726",
+      "pin_url": "https://www.pinterest.com/pin/1116048351440914726/",
+      "notes": "Vibrant front card layered over tilted back card against dappled window-shadow photography + subtle paper grain. Omit SWIPE text on single-image posts."
+    },
+    {
+      "layout": "scattered_cards",
+      "pin_id": "1136736762243095625",
+      "pin_url": "https://www.pinterest.com/pin/1136736762243095625/",
+      "notes": "Warm light paper canvas, oversized tight-tracked hero word, optically centered cluster of 5 tilted bordered cards with circular numbered badges. Omit trailing arrow on single-image posts."
+    },
+    {
+      "layout": "cutout_blocks",
+      "pin_id": "1139270037025395458",
+      "pin_url": "https://www.pinterest.com/pin/1139270037025395458/",
+      "notes": "Generous cool-stone whitespace framing a dead-center tilted solid cut-out word-block collage with one circular accent badge."
+    },
+    {
+      "layout": "photo_float_card",
+      "pin_id": "642044490673822187",
+      "pin_url": "https://www.pinterest.com/pin/642044490673822187/",
+      "notes": "Serene full-bleed sunlit photography framing a centered matte off-white card with crisp icon, pill, editorial headline, and clean footer (NO carousel progress bar on single-image posts)."
+    },
+    {
+      "layout": "tabbed_folder",
+      "pin_id": "354377064446158470",
+      "pin_url": "https://www.pinterest.com/pin/354377064446158470/",
+      "notes": "Clean light architectural backdrop with a seamless pure-white tabbed file folder silhouette and vivid 5E color index tabs peeking from the right edge."
+    }
+  ]
+}
