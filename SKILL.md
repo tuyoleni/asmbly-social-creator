@@ -43,8 +43,9 @@ Every single graphic or Reel — built 1-of-1 from an unseen Pinterest pin by An
 
 ### 1b. Reels Rules: Calm Focus, Exact Safe Area, and 50% Lo-Fi Audio
 - **Calm, uncluttered focus (NEVER busy):** Keep every Reel beat quiet and instantly readable in 0.5 seconds — ONE clear focal message per scene, generous whitespace, never busy scrolling text walls competing behind the message.
-- **Exact Instagram Reels Safe Area (hard QA enforced by `render_reel.py --strict`):**
-  - Full canvas: `1080×1920` (9:16); Profile Grid 3:4 crop: `1080×1440` (`y: 240..1680`).
+- **Exact Video Aspect Ratios & Safe Area (hard QA enforced by `render_reel.py --strict`):**
+  - **Instagram Reels:** `9:16` (`1080×1920`); Profile Grid 3:4 crop: `1080×1440` (`y: 240..1680`).
+  - **LinkedIn Feed Video:** Native **`4:5` (`1080×1350`)** automatically exported alongside every Reel (`*-linkedin-4x5.mp4`, centered on `y: 200..1550`) so LinkedIn never letterboxes or crops a 9:16 Reel.
   - Keep ALL text and focal UI strictly inside `y: 250..1500` (`top >= 250px`, `bottom <= 1500px` clearing the 420px bottom caption/audio bar) and `x: 80..900` in the lower half (`y > 960`, clearing the 180px right-side like/comment/share rail) / `x: 80..1000` in the upper half.
 - **Lo-Fi Music at 50% Volume:** Always mix real Lo-Fi tracks from `brand/audio/` at **`50%` volume (`--music-volume 0.50`)** via `scripts/audio.py` so music sits smoothly beneath the visuals without ever overpowering.
 

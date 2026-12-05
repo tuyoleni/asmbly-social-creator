@@ -205,6 +205,7 @@ def main() -> int:
     slug = ""
     is_reel = False
     final_media: Path
+    final_linkedin_media: Path | None = None
     final_thumb: Path | None = None
     final_txt: Path
     thumb_offset_ms = 1200
@@ -225,6 +226,11 @@ def main() -> int:
             shutil.copy2(queued["mp4"], final_media)
             final_txt.write_text(caption_text + "\n", encoding="utf-8")
             queue_cleanup = [queued["mp4"], queued["txt"]]
+            li_q = QUEUE_DIR / f"{queued['slug']}-linkedin-4x5.mp4"
+            if li_q.exists():
+                final_linkedin_media = OUTPUT_DIR / f"{today_str}-{slug}-linkedin-4x5.mp4"
+                shutil.copy2(li_q, final_linkedin_media)
+                queue_cleanup.append(li_q)
             if queued["thumb"]:
                 final_thumb = OUTPUT_DIR / f"{today_str}-{slug}-thumb.jpg"
                 shutil.copy2(queued["thumb"], final_thumb)
@@ -233,6 +239,7 @@ def main() -> int:
             is_reel = True
             reel_info = render_reel_strict(queued["reel_html"], caption_text, slug, today_str, OUTPUT_DIR, meta)
             final_media = Path(reel_info["mp4_path"])
+            final_linkedin_media = Path(reel_info["linkedin_mp4_path"]) if reel_info.get("linkedin_mp4_path") else None
             final_thumb = Path(reel_info["thumb_path"])
             final_txt = Path(reel_info["caption_path"])
             queue_cleanup = [queued["reel_html"], queued["txt"]]
@@ -300,6 +307,8 @@ def main() -> int:
     ]
     if is_reel:
         pub_cmd.extend(["--thumb-offset", str(thumb_offset_ms)])
+        if final_linkedin_media and final_linkedin_media.exists():
+            pub_cmd.extend(["--linkedin-video", str(final_linkedin_media)])
         if final_thumb and final_thumb.exists():
             pub_cmd.extend(["--thumb", str(final_thumb)])
     if not args.dry_run:

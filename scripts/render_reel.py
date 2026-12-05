@@ -253,6 +253,33 @@ def render_reel(
             if ff.returncode != 0:
                 raise RuntimeError(f"ffmpeg video encode failed: {ff_err.decode('utf-8', 'replace')[-800:]}")
 
+    # 4b. Derive native 4:5 (1080x1350) LinkedIn feed video centered on the Reels safe area (y:200..1550)
+    linkedin_mp4_path = out_dir / f"{date_str}-{clean_slug}-linkedin-4x5.mp4"
+    li_cmd = [
+        "ffmpeg",
+        "-y",
+        "-i",
+        str(mp4_path),
+        "-vf",
+        "crop=1080:1350:0:200",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "19",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "copy",
+        "-movflags",
+        "+faststart",
+        str(linkedin_mp4_path),
+    ]
+    li_proc = subprocess.run(li_cmd, capture_output=True, text=True, check=False)
+    if li_proc.returncode != 0:
+        raise RuntimeError(f"ffmpeg LinkedIn 4:5 export failed: {li_proc.stderr[-600:]}")
+
     # 5. Verify encoded MP4 with ffprobe
     probe = subprocess.run(
         [
@@ -274,6 +301,9 @@ def render_reel(
     result = {
         "ok": len(all_issues) == 0,
         "mp4_path": str(mp4_path),
+        "linkedin_mp4_path": str(linkedin_mp4_path),
+        "instagram_dimensions": "1080x1920 (9:16)",
+        "linkedin_dimensions": "1080x1350 (4:5)",
         "thumb_path": str(thumb_path),
         "contact_sheet": str(sheet_path),
         "duration_sec": duration_sec,

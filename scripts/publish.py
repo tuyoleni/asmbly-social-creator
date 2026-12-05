@@ -358,7 +358,8 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="Path to brand/publishing.json")
     parser.add_argument("--status", action="store_true", help="Verify Instagram (Composio) and LinkedIn (Buffer) connections")
     parser.add_argument("--image", type=Path, help="Path to rendered PNG/JPG graphic")
-    parser.add_argument("--video", type=Path, help="Path to rendered MP4 Reel/video")
+    parser.add_argument("--video", type=Path, help="Path to rendered 9:16 MP4 Instagram Reel")
+    parser.add_argument("--linkedin-video", type=Path, help="Optional native 4:5 (1080x1350) MP4 video for LinkedIn feed")
     parser.add_argument("--thumb", type=Path, help="Optional JPEG cover thumbnail for video posts")
     parser.add_argument("--thumb-offset", type=int, default=1200, help="Instagram Reel cover offset in ms (default: 1200)")
     parser.add_argument("--caption-file", type=Path, help="Path to matching .txt caption")
@@ -406,13 +407,14 @@ def main() -> int:
         "mode": "publish" if args.publish else "dry_run",
         "media_type": "reel_video" if is_video else "image",
         "media_path": str(media_path),
+        "linkedin_video_path": str(args.linkedin_video) if (is_video and args.linkedin_video) else None,
         "caption_preview": caption[:160],
         "platforms": {},
     }
 
-    # Upload video + optional thumb once to Composio workbench when publishing a Reel/video
+    # Upload 9:16 Instagram Reel (and separate 4:5 LinkedIn video if provided) when publishing live
     hosted_video_url: str | None = None
-    hosted_thumb_url: str | None = None
+    hosted_li_video_url: str | None = None
     if is_video and args.publish:
         if not composio:
             print(json.dumps({"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY for video hosting"}, indent=2))
@@ -422,9 +424,11 @@ def main() -> int:
         if not hosted_video_url:
             print(json.dumps({"ok": False, "error": f"Failed to host MP4 video: {vid_up}"}, indent=2))
             return 1
-        if args.thumb and args.thumb.exists():
-            th_up = composio.upload_file_to_workbench(args.thumb.read_bytes(), args.thumb.name)
-            hosted_thumb_url = th_up.get("url")
+        if args.linkedin_video and args.linkedin_video.exists():
+            li_up = composio.upload_file_to_workbench(args.linkedin_video.read_bytes(), args.linkedin_video.name)
+            hosted_li_video_url = li_up.get("url") or hosted_video_url
+        else:
+            hosted_li_video_url = hosted_video_url
 
     for p in platforms:
         if p == "instagram":
@@ -463,12 +467,11 @@ def main() -> int:
             li_cfg = cfg["linkedin"]
             if args.publish:
                 if is_video:
-                    assert hosted_video_url is not None
+                    assert hosted_li_video_url is not None
                     result["platforms"]["linkedin"] = buffer.publish_video_post(
                         channel_id=li_cfg["buffer_channel_id"],
                         text=caption,
-                        video_url=hosted_video_url,
-                        thumbnail_url=hosted_thumb_url,
+                        video_url=hosted_li_video_url,
                         mode=args.buffer_mode,
                     )
                 else:
