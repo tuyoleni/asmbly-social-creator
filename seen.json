@@ -49,6 +49,33 @@
       "output_txt": "output/2026-12-04-sunday-5e-reel.txt",
       "instagram_url": "https://www.instagram.com/reel/Dgi713TB56J/",
       "linkedin_url": null
+    },
+    {
+      "pin_id": "704954147974047571",
+      "pin_url": "https://www.pinterest.com/pin/704954147974047571/",
+      "date": "2026-12-05",
+      "slug": "sunday-prep-circled",
+      "format": "image",
+      "ratio": "4:5",
+      "output_png": "output/2026-12-05-sunday-prep-circled.png",
+      "output_txt": "output/2026-12-05-sunday-prep-circled.txt",
+      "instagram_url": "https://www.instagram.com/p/DgjBiyvIchC/",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7534780279983603712"
+    },
+    {
+      "pin_id": "704954147974047558",
+      "pin_url": "https://www.pinterest.com/pin/704954147974047558/",
+      "date": "2026-12-05",
+      "slug": "classroom-support-reel",
+      "format": "reel",
+      "ratio": "9:16",
+      "linkedin_ratio": "4:5",
+      "music_volume_pct": 50,
+      "output_media": "output/2026-12-05-classroom-support-reel.mp4",
+      "output_linkedin_media": "output/2026-12-05-classroom-support-reel-linkedin-4x5.mp4",
+      "output_txt": "output/2026-12-05-classroom-support-reel.txt",
+      "instagram_url": "https://www.instagram.com/reel/DgjCMb5R08U/",
+      "linkedin_url": null
     }
   ]
 }
