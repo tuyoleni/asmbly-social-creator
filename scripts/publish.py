@@ -38,7 +38,7 @@ def load_config(config_path: Path) -> dict:
 
 def get_composio_key(cfg: dict) -> str | None:
     env_var = cfg.get("composio_env_var", "COMPOSIO_CONSUMER_KEY")
-    key = os.environ.get(env_var)
+    key = os.environ.get("COMPOSIO_MCP_KEY") or os.environ.get(env_var)
     if not key:
         local_key_file = Path.home() / ".composio_consumer_key"
         if local_key_file.exists():
