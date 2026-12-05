@@ -35,7 +35,11 @@ from render import find_chrome_executable, prepare_html  # noqa: E402
 REEL_WIDTH = 1080
 REEL_HEIGHT = 1920
 
-# Instagram Reels safe zone audit (keeps all text out of top UI, bottom caption, and right action rail)
+# Exact Instagram Reels safe-area audit (1080x1920; Grid 3:4 = y 240..1680):
+#   - Top >= 250px clear (status bar + Reels header)
+#   - Bottom <= 1500px (420px clear for username/caption/audio pill)
+#   - Left >= 80px clear (edge crop on tall phones)
+#   - Right <= 900px in lower half (y > 960, clears like/comment/share rail), <= 1000px in upper half
 REEL_QA_JS = """
 ({ width, height }) => {
   const issues = [];
@@ -67,11 +71,9 @@ REEL_QA_JS = """
     if (fontSize > 0 && fontSize < minFontPx) {
       issues.push(`Reel text too small (<${minFontPx}px): "${txt.slice(0, 36)}" = ${Math.round(fontSize)}px`);
     }
-    if (rect.left < 56 || rect.right > width - 56 || rect.top < 150 || rect.bottom > height - 260) {
-      warnings.push(`Near Reels UI chrome ("${txt.slice(0, 28)}"): l=${Math.round(rect.left)} t=${Math.round(rect.top)} r=${Math.round(rect.right)} b=${Math.round(rect.bottom)}`);
-    }
-    if (rect.left < -2 || rect.right > width + 2 || rect.top < -2 || rect.bottom > height + 2) {
-      issues.push(`Text clipped outside 1080x1920 frame: "${txt.slice(0, 36)}"`);
+    const maxRight = rect.bottom > 960 ? 900 : 1000;
+    if (rect.left < 76 || rect.right > maxRight || rect.top < 245 || rect.bottom > 1505) {
+      issues.push(`Outside Instagram Reels safe area ("${txt.slice(0, 30)}"): l=${Math.round(rect.left)} t=${Math.round(rect.top)} r=${Math.round(rect.right)} b=${Math.round(rect.bottom)} (allowed x:80..${maxRight}, y:250..1500)`);
     }
   }
 
@@ -197,6 +199,7 @@ def render_reel(
                 music_volume=music_volume,
                 track_path=audio_track,
                 style=audio_style,
+                seed_key=clean_slug,
             )
 
             # 4. Stream deterministic 30fps PNG frames straight into ffmpeg + mux with 50% background music

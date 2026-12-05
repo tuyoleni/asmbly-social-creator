@@ -123,14 +123,17 @@ def synthesize_editorial_bed(
     return out_wav
 
 
-def find_library_track() -> Path | None:
+def find_library_track(seed_key: str = "") -> Path | None:
     if not AUDIO_LIBRARY_DIR.exists():
         return None
     tracks = sorted(
         p for p in AUDIO_LIBRARY_DIR.iterdir()
         if p.is_file() and p.suffix.lower() in (".mp3", ".wav", ".m4a", ".aac", ".ogg")
     )
-    return tracks[0] if tracks else None
+    if not tracks:
+        return None
+    idx = sum(ord(ch) for ch in seed_key) % len(tracks) if seed_key else 0
+    return tracks[idx]
 
 
 def build_background_audio(
@@ -139,39 +142,54 @@ def build_background_audio(
     music_volume: float = 0.50,
     track_path: Path | None = None,
     style: str = "calm_rhodes",
+    seed_key: str = "",
 ) -> dict:
     """
     Create final polished AAC background audio at exact `music_volume` (default 0.50 = 50%).
-    Applies warm lowpass polish, loudness normalization to -16 LUFS, then scales to 50% volume.
+    Uses real Lo-Fi tracks from `brand/audio/` when present (rotating cleanly across tracks),
+    falling back to synthesized Rhodes bed only if `brand/audio/` is empty.
     """
     music_volume = max(0.05, min(1.0, float(music_volume)))
     source_used = "synthesized:" + style
+    is_real_track = False
 
     with tempfile.TemporaryDirectory() as td:
         tmp_dir = Path(td)
         if track_path and track_path.exists():
             src_audio = track_path
             source_used = str(track_path)
+            is_real_track = True
         else:
-            lib_track = find_library_track()
+            lib_track = find_library_track(seed_key=seed_key)
             if lib_track:
                 src_audio = lib_track
                 source_used = str(lib_track)
+                is_real_track = True
             else:
                 src_audio = synthesize_editorial_bed(duration_sec, tmp_dir / "bed.wav", style=style)
 
         fade_out_start = max(0.2, duration_sec - 1.5)
-        # Warm lowpass + soft studio reverb echo + normalize to -16 LUFS + scale to exact music_volume (0.50 = 50%)
-        af = (
-            f"atrim=0:{duration_sec:.3f},"
-            f"asetpts=PTS-STARTPTS,"
-            f"lowpass=f=4800,"
-            f"aecho=0.8:0.88:42:0.22,"
-            f"loudnorm=I=-16:TP=-2:LRA=11,"
-            f"afade=t=in:st=0:d=0.6,"
-            f"afade=t=out:st={fade_out_start:.3f}:d=1.5,"
-            f"volume={music_volume:.3f}"
-        )
+        if is_real_track:
+            # Preserve real Pixabay Lo-Fi mastering: normalize to -16 LUFS, clean fades, exact 50% volume
+            af = (
+                f"atrim=0:{duration_sec:.3f},"
+                f"asetpts=PTS-STARTPTS,"
+                f"loudnorm=I=-16:TP=-2:LRA=11,"
+                f"afade=t=in:st=0:d=0.6,"
+                f"afade=t=out:st={fade_out_start:.3f}:d=1.5,"
+                f"volume={music_volume:.3f}"
+            )
+        else:
+            af = (
+                f"atrim=0:{duration_sec:.3f},"
+                f"asetpts=PTS-STARTPTS,"
+                f"lowpass=f=4800,"
+                f"aecho=0.8:0.88:42:0.22,"
+                f"loudnorm=I=-16:TP=-2:LRA=11,"
+                f"afade=t=in:st=0:d=0.6,"
+                f"afade=t=out:st={fade_out_start:.3f}:d=1.5,"
+                f"volume={music_volume:.3f}"
+            )
 
         out_m4a.parent.mkdir(parents=True, exist_ok=True)
         cmd = [

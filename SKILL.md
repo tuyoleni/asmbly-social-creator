@@ -41,8 +41,12 @@ Every single graphic or Reel — built 1-of-1 from an unseen Pinterest pin by An
 - Prefer **warm cream (`#faf9f7`)**, **cool architectural stone (`#e9ebef` / `#f4f6f9`)**, **pure white (`#ffffff`)**, **serene sunlit photography** (`brand/backgrounds/foliage-sky.jpg`, `morning-light.jpg`), and **vibrant Asmbly color cards** (`#266df0` royal blue, real 5E `oklch` mint/gold/blue).
 - **NEVER use dark navy (`#0f1a26`) as a full-bleed background** on static posts OR Reels. Use `#0f1a26` / `#11161d` strictly for crisp high-contrast typography or cut-out blocks on light canvases.
 
-### 1b. Reels Background Audio = 50% Volume
-- Always mix Reel background music at **`50%` volume (`--music-volume 0.50`)** via `scripts/audio.py` so music feels warm, calm, and never overpowering.
+### 1b. Reels Rules: Calm Focus, Exact Safe Area, and 50% Lo-Fi Audio
+- **Calm, uncluttered focus (NEVER busy):** Keep every Reel beat quiet and instantly readable in 0.5 seconds — ONE clear focal message per scene, generous whitespace, never busy scrolling text walls competing behind the message.
+- **Exact Instagram Reels Safe Area (hard QA enforced by `render_reel.py --strict`):**
+  - Full canvas: `1080×1920` (9:16); Profile Grid 3:4 crop: `1080×1440` (`y: 240..1680`).
+  - Keep ALL text and focal UI strictly inside `y: 250..1500` (`top >= 250px`, `bottom <= 1500px` clearing the 420px bottom caption/audio bar) and `x: 80..900` in the lower half (`y > 960`, clearing the 180px right-side like/comment/share rail) / `x: 80..1000` in the upper half.
+- **Lo-Fi Music at 50% Volume:** Always mix real Lo-Fi tracks from `brand/audio/` at **`50%` volume (`--music-volume 0.50`)** via `scripts/audio.py` so music sits smoothly beneath the visuals without ever overpowering.
 
 ### 2. True Mobile-Feed Typography (`>= 28px` Hard Floor on `1080px` Canvas)
 An Instagram/LinkedIn `1080×1350` graphic displays at ~`375px` wide on a phone (`0.35x` scale). Anything below `28px` shrinks under `10px` and becomes unreadable:
