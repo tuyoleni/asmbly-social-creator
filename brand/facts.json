@@ -105,6 +105,21 @@
       "Always label Desk and Logbook as 'Coming soon' (never claim they are generally available)",
       "Always attribute the 30-day free trial to Planner at asmbly.space",
       "Never fabricate teacher quotes, school names, or unverified percentages"
+    ],
+    "content_diversity_rules": [
+      "DO NOT hover around or repeatedly center posts on the '5E' instructional model; it is just one small detail, not the whole brand story",
+      "Rotate broadly across Asmbly's full world of topics so every post feels fresh and human",
+      "Check seen.json and recent posts before choosing a topic so the same angle never repeats back-to-back"
+    ],
+    "content_pillars": [
+      "Real teacher life: reclaiming weekends, cutting admin friction, staying energized for the classroom",
+      "Local & global curriculum fit: built natively for NIED, CAPS, ZIMSEC, CBC, NERDC, NaCCA, Cambridge, IB, Edexcel, Common Core, and ACARA",
+      "Offline-first reality: built to sync reliably in low-connectivity classrooms where Wi-Fi drops",
+      "Classroom delivery & everyday craft: live classroom delivery view, printable worksheets, assessments, marking guides, and clean editable PDFs",
+      "Records that keep themselves: attendance and learner progress tracked naturally as you teach, with zero double entry",
+      "Learners supported early (Desk, Coming soon): catching struggles in everyday work before test day and offering another way in when the first explanation doesn't land",
+      "Schools built for support, not surveillance (Logbook, Coming soon): clear visibility into syllabus coverage, risk, and resources while there is still time to help",
+      "Origin & philosophy: started from one learner in 2020, built in real classrooms alongside teachers"
     ]
   }
 }

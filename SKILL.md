@@ -66,11 +66,12 @@ An Instagram/LinkedIn `1080×1350` graphic displays at ~`375px` wide on a phone 
   - Trailing right-pointing swipe arrows (`→`) in the bottom-right footer
 - `render.py --strict` automatically fails any single-image post containing `"SWIPE"` or trailing `→` arrows.
 
-### 5. Real Unmodified Asmbly Brand Assets & Clean Human Copy
+### 5. Real Unmodified Asmbly Brand Assets, Broad Topic Variety & Clean Human Copy
 - **Logo:** Always inject `{{ASMBLY_LOGO_SVG}}` or `{{ASMBLY_ICON_SVG}}` — never redraw or approximate the mark.
+- **Broad topic variety (NEVER hover around "5E"):** Do not keep repeating the "5E" model or the same lesson-plan timer angle. Rotate widely across `content_pillars` in `brand/facts.json`: real teacher life, offline-first classrooms, native local/global curriculums (NIED, CAPS, CBC, ZIMSEC, NERDC, NaCCA, Cambridge, IB, etc.), live classroom delivery, printable worksheets & marking guides, records that keep themselves without double entry, catching learner struggles before test day (`Desk`, Coming soon), school support over surveillance (`Logbook`, Coming soon), and Asmbly's 2020 origin story.
 - **No em-dashes (`—`), en-dashes (`–`), or spaced dashes (` - `)** in graphics or captions.
 - **No banned AI clichés** (`revolutionize`, `game-changer`, `supercharge`, `unlock`, `seamless`, etc.).
-- **Strict factual grounding:** Only cite verified facts from `brand/facts.json` (`500+` teachers, `4.8/5` rating, `72%` admin burden, `90s` year plan, `60s` weekly 5E lesson, `11` native curriculums, `30`-day free trial; always label `Desk` and `Logbook` as `Coming soon`).
+- **Strict factual grounding:** Only cite verified facts from `brand/facts.json` (`500+` teachers, `4.8/5` rating, `72%` admin burden, `90s` year plan, `60s` weekly lesson, `11` native curriculums, `30`-day free trial; always label `Desk` and `Logbook` as `Coming soon`).
 
 ---
 
