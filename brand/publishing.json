@@ -3,6 +3,11 @@
   "composio_env_var": "COMPOSIO_CONSUMER_KEY",
   "buffer_api_url": "https://api.buffer.com",
   "buffer_env_var": "BUFFER_API_KEY",
+  "pinterest": {
+    "provider": "composio",
+    "account_id": "pinterest_humor-malter",
+    "board_id": "704954216612659448"
+  },
   "instagram": {
     "provider": "composio",
     "account_id": "instagram_atopic-poss",

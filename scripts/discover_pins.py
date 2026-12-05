@@ -52,12 +52,13 @@ def extract_pin_image_url(pin: dict) -> str | None:
     return pin.get("image_url")
 
 
-def list_board_pins(composio: ComposioClient, board_id: str, page_size: int = 50) -> list[dict]:
+def list_board_pins(composio: ComposioClient, board_id: str, account_id: str | None = None, page_size: int = 50) -> list[dict]:
+    acct_arg = f", account={account_id!r}" if account_id else ""
     code = f"""
 import json
 res, err = run_composio_tool(
     'PINTEREST_LIST_PINS',
-    {{'page_size': {page_size}}}
+    {{'page_size': {page_size}}}{acct_arg}
 )
 if err:
     print(json.dumps({{"ok": False, "error": err}}))
@@ -77,10 +78,11 @@ else:
     return parsed.get("items", [])
 
 
-def save_pin_to_board(composio: ComposioClient, board_id: str, image_path: Path, title: str, description: str = "") -> dict:
+def save_pin_to_board(composio: ComposioClient, board_id: str, image_path: Path, title: str, description: str = "", account_id: str | None = None) -> dict:
     b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
     ext = image_path.suffix.lower().lstrip(".")
     content_type = "image/png" if ext == "png" else "image/jpeg"
+    acct_arg = f", account={account_id!r}" if account_id else ""
     code = f"""
 import json
 res, err = run_composio_tool(
@@ -94,7 +96,7 @@ res, err = run_composio_tool(
             'content_type': {content_type!r},
             'data': {b64!r}
         }}
-    }}
+    }}{acct_arg}
 )
 print(json.dumps({{"ok": not err, "error": err, "response": res}}))
 """
@@ -126,7 +128,9 @@ def main() -> int:
 
     seen = load_seen()
     cfg = load_config(PUB_CONFIG_PATH)
-    board_id = args.board_id or seen.get("pinterest_board_id", "704954216612659448")
+    pin_cfg = cfg.get("pinterest") or {}
+    account_id = pin_cfg.get("account_id")
+    board_id = args.board_id or pin_cfg.get("board_id") or seen.get("pinterest_board_id", "704954216612659448")
     used_ids = {str(p.get("pin_id")) for p in seen.get("used_pins", [])}
     used_ids.update(str(p.get("saved_board_pin_id")) for p in seen.get("used_pins", []) if p.get("saved_board_pin_id"))
 
@@ -141,11 +145,11 @@ def main() -> int:
         if not args.save_image.exists():
             print(json.dumps({"ok": False, "error": f"Image not found: {args.save_image}"}, indent=2))
             return 1
-        res = save_pin_to_board(composio, board_id, args.save_image, args.title)
+        res = save_pin_to_board(composio, board_id, args.save_image, args.title, account_id=account_id)
         print(json.dumps(res, indent=2))
         return 0 if res.get("ok") else 2
 
-    pins = list_board_pins(composio, board_id)
+    pins = list_board_pins(composio, board_id, account_id=account_id)
     unseen = []
     for p in pins:
         pid = str(p.get("id", ""))
