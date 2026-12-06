@@ -108,6 +108,7 @@
     ],
     "content_diversity_rules": [
       "DO NOT hover around or repeatedly center posts on the '5E' instructional model; it is just one small detail, not the whole brand story",
+      "NEVER assume a single school calendar or term count (e.g. '4 terms', 'Term 4', or Northern-only seasons); Asmbly serves 3-term, 4-term, and 2-semester schools globally. Use universally relatable moments like 'first day', 'exam season', 'end of the year', and 'holiday break'",
       "Rotate broadly across Asmbly's full world of topics so every post feels fresh and human",
       "Check seen.json and recent posts before choosing a topic so the same angle never repeats back-to-back"
     ],
