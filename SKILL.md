@@ -23,6 +23,7 @@ Base directory: `/home/antigravity/asmbly-social-creator`.
 - `scripts/discover_pins.py` — Deterministic Pinterest self-discovery via Composio (`--list-unseen`, `--next`, `--media-type all|image|video`, `--save-image`) covering BOTH static layouts and Pinterest Reels/motion inspiration.
 - `scripts/generate_from_pin.py` — 1-of-1 Pinterest-image-to-bespoke-HTML Vision generator + Visual Self-QA (zero reused templates).
 - `scripts/render.py` — Strict 2x Retina (`2160×2700`) Playwright renderer for 4:5 graphics (`>=28px` mobile floor + zero fake carousel cues).
+- `scripts/render_quote.py` — Asmbly's official Education Quote System renderer (real high-res Wikimedia/public B&W portrait cutout breaking above a rotating Asmbly color block on warm graph paper + tight inline text-hugging quote bands + quiet centered `Asmbly` signature, zero bottom hairline bar).
 - `scripts/render_reel.py` + `scripts/audio.py` — Unified 9:16 (`1080×1920`, 30fps) Reels motion renderer + Instagram Reels safe-zone QA + contact-sheet export + warm editorial background music mixed at **exact `50%` volume (`--music-volume 0.50`)**.
 - `scripts/daily_run.py` — Unified Pinterest-driven weekday runner handling BOTH 4:5 graphics and 9:16 Reels (`queue/*.mp4`, `queue/*.reel.html`, `queue/*.png`, `queue/*.html`).
 - `scripts/publish.py` — Unified auto-publisher to Instagram (Feed Photos + Reels via Composio) and Asmbly LinkedIn Company Page (Images + Native Video via Buffer).
