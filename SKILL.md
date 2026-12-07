@@ -98,8 +98,12 @@ Decompose ONLY geometry, whitespace ratio, focal object, contrast, and typograph
 ### Step 3: Rebuild in Asmbly Design System
 Use `Inter` (`brand/fonts/Inter-Variable.woff2`), real `{{ASMBLY_LOGO_SVG}}` / `{{ASMBLY_ICON_SVG}}`, bright/vibrant Asmbly surfaces, `>= 28px` mobile-legible text, and optical vertical centering.
 
-### Step 4: Ground Copy in `brand/facts.json`
-Write a punchy human hook for the graphic and a 3-sentence caption ending with `Try Planner free for 30 days at asmbly.space.`
+### Step 4: Write Community-First Editorial Captions (UNESCO / GPE Standard)
+`@withasmbly` builds a community, not a sales feed. Never end Instagram captions with pushy sales CTAs (`Try free`, `Sign up`, `Link in bio`). Follow the 4-part `@unesco` / `@gpforeducation` editorial cadence:
+1. **Expansive Opening Hook (1–2 lines before `...more`):** Open with a thoughtful question, real classroom insight, or crisp two-sentence thesis.
+2. **Human Context Paragraph:** Expand *why it matters* in real classrooms and communities — concrete, warm, dignified, zero fluff.
+3. **Mission Anchor (`At @withasmbly...`):** Connect naturally to Asmbly's purpose (standing beside teachers and learners, zero SaaS/sales pitch). Use clean, scannable emoji/bullet lines only when sharing concrete verified numbers or milestones.
+4. **Noble Closing Conviction or Gratitude + 1–3 Movement Hashtags:** Close with a resonant `"Because..."` statement or genuine `"💙 Thank you..."` line, followed by 1–3 restrained tags (`#WithAsmbly`, `#ForTeachers`, `#EducationMatters`). Never use em-dashes (`—`), en-dashes (`–`), or spaced dashes (` - `).
 
 ### Step 5: Render 2x Retina + Automated Strict QA
 ```bash

@@ -61,18 +61,30 @@ res, err = run_composio_tool(
     {{'page_size': {page_size}}}{acct_arg}
 )
 if err:
-    print(json.dumps({{"ok": False, "error": err}}))
+    print('JSON_OUT:' + json.dumps({{"ok": False, "error": err}}))
 else:
     data = (res or {{}}).get('data') or res or {{}}
     items = data.get('items') or (data.get('data') or {{}}).get('items') or []
-    filtered = [p for p in items if str(p.get('board_id', '')) == {str(board_id)!r}]
-    print(json.dumps({{"ok": True, "total_fetched": len(items), "board_count": len(filtered), "items": filtered}}))
+    filtered = [
+        {{
+            "id": p.get("id"),
+            "board_id": p.get("board_id"),
+            "created_at": p.get("created_at"),
+            "title": p.get("title"),
+            "description": (p.get("description") or "")[:160],
+            "media": {{"images": ((p.get("media") or {{}}).get("images") or {{}})}},
+        }}
+        for p in items
+        if str(p.get('board_id', '')) == {str(board_id)!r}
+    ]
+    print('JSON_OUT:' + json.dumps({{"ok": True, "total_fetched": len(items), "board_count": len(filtered), "items": filtered}}))
 """
     res = composio.call_tool("COMPOSIO_REMOTE_WORKBENCH", {"code_to_execute": code})
     stdout = (res.get("data") or {}).get("stdout", "").strip()
     if not stdout:
         raise RuntimeError(f"PINTEREST_LIST_PINS returned empty output: {res}")
-    parsed = json.loads(stdout.splitlines()[-1])
+    json_lines = [l[len("JSON_OUT:"):] for l in stdout.splitlines() if l.startswith("JSON_OUT:")]
+    parsed = json.loads(json_lines[-1] if json_lines else stdout.splitlines()[-1])
     if not parsed.get("ok"):
         raise RuntimeError(f"PINTEREST_LIST_PINS failed: {parsed}")
     return parsed.get("items", [])
