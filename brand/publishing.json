@@ -9,18 +9,18 @@
     "board_id": "704954216612659448"
   },
   "instagram": {
-    "provider": "composio",
-    "account_id": "instagram_atopic-poss",
-    "alias": "asmbly",
-    "username": "simeon.json",
-    "ig_user_id": "40938660689080486"
+    "provider": "buffer",
+    "buffer_organization_id": "6b132a8cac2619ca37f2a9d4",
+    "buffer_channel_id": "6b18e0b25ead0a865d66e0f2",
+    "display_name": "withasmbly",
+    "username": "withasmbly"
   },
   "linkedin": {
     "provider": "buffer",
     "buffer_organization_id": "6b132a8cac2619ca37f2a9d4",
-    "buffer_channel_id": "6b132ae08541f09ecb49e92d",
+    "buffer_channel_id": "6b18e4a95ead0a865d67598b",
     "display_name": "Asmbly",
-    "handle": "asmblyeducation",
+    "handle": "withasmbly",
     "company_url": "https://www.linkedin.com/company/145312735",
     "fallback_composio_account_id": "linkedin_wellat-bood",
     "fallback_person_urn": "urn:li:person:9IivJtU9TF"

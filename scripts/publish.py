@@ -299,7 +299,14 @@ class BufferClient:
         )
         return ((res.get("data") or {}).get("channels")) or []
 
-    def _create_post(self, channel_id: str, text: str, assets: list[dict], mode: str = "shareNow") -> dict:
+    def _create_post(
+        self,
+        channel_id: str,
+        text: str,
+        assets: list[dict],
+        mode: str = "shareNow",
+        metadata: dict | None = None,
+    ) -> dict:
         mutation = """
 mutation CreatePost($input: CreatePostInput!) {
   createPost(input: $input) {
@@ -308,6 +315,7 @@ mutation CreatePost($input: CreatePostInput!) {
         id
         text
         status
+        dueAt
         externalLink
         assets {
           id
@@ -321,15 +329,16 @@ mutation CreatePost($input: CreatePostInput!) {
   }
 }
 """
-        variables = {
-            "input": {
-                "channelId": channel_id,
-                "text": text,
-                "schedulingType": "automatic",
-                "mode": mode,
-                "assets": assets,
-            }
+        post_input: dict = {
+            "channelId": channel_id,
+            "text": text,
+            "schedulingType": "automatic",
+            "mode": mode,
+            "assets": assets,
         }
+        if metadata:
+            post_input["metadata"] = metadata
+        variables = {"input": post_input}
         res = self.gql(mutation, variables)
         if res.get("errors"):
             return {"ok": False, "errors": res["errors"]}
@@ -338,8 +347,15 @@ mutation CreatePost($input: CreatePostInput!) {
             return {"ok": True, "post": cp["post"]}
         return {"ok": False, "error": cp.get("message") or cp}
 
-    def publish_image_post(self, channel_id: str, text: str, image_url: str, mode: str = "shareNow") -> dict:
-        return self._create_post(channel_id, text, [{"image": {"url": image_url}}], mode=mode)
+    def publish_image_post(
+        self,
+        channel_id: str,
+        text: str,
+        image_url: str,
+        mode: str = "shareNow",
+        metadata: dict | None = None,
+    ) -> dict:
+        return self._create_post(channel_id, text, [{"image": {"url": image_url}}], mode=mode, metadata=metadata)
 
     def publish_video_post(
         self,
@@ -348,9 +364,10 @@ mutation CreatePost($input: CreatePostInput!) {
         video_url: str,
         thumbnail_url: str | None = None,
         mode: str = "shareNow",
+        metadata: dict | None = None,
     ) -> dict:
         # Buffer rejects custom thumbnailUrl on social network video assets
-        return self._create_post(channel_id, text, [{"video": {"url": video_url}}], mode=mode)
+        return self._create_post(channel_id, text, [{"video": {"url": video_url}}], mode=mode, metadata=metadata)
 
 
 def main() -> int:
@@ -358,6 +375,7 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="Path to brand/publishing.json")
     parser.add_argument("--status", action="store_true", help="Verify Instagram (Composio) and LinkedIn (Buffer) connections")
     parser.add_argument("--image", type=Path, help="Path to rendered PNG/JPG graphic")
+    parser.add_argument("--image-url", type=str, help="Optional already-hosted public HTTPS image URL")
     parser.add_argument("--video", type=Path, help="Path to rendered 9:16 MP4 Instagram Reel")
     parser.add_argument("--linkedin-video", type=Path, help="Optional native 4:5 (1080x1350) MP4 video for LinkedIn feed")
     parser.add_argument("--thumb", type=Path, help="Optional JPEG cover thumbnail for video posts")
@@ -379,11 +397,21 @@ def main() -> int:
 
     if args.status:
         out: dict = {"instagram": {}, "linkedin": {}}
-        out["instagram"] = composio.check_instagram_active() if composio else {"active": False, "error": "Missing COMPOSIO_CONSUMER_KEY"}
+        ig_cfg = cfg.get("instagram", {})
+        if ig_cfg.get("provider") == "buffer":
+            if buffer:
+                channels = buffer.list_channels(ig_cfg["buffer_organization_id"])
+                matched = [c for c in channels if c.get("id") == ig_cfg["buffer_channel_id"]]
+                out["instagram"] = {"active": bool(matched), "provider": "buffer", "channel": matched[0] if matched else None}
+            else:
+                out["instagram"] = {"active": False, "provider": "buffer", "error": "Missing BUFFER_API_KEY"}
+        else:
+            out["instagram"] = composio.check_instagram_active() if composio else {"active": False, "error": "Missing COMPOSIO_CONSUMER_KEY"}
         if buffer:
             li_cfg = cfg.get("linkedin", {})
             channels = buffer.list_channels(li_cfg["buffer_organization_id"])
-            out["linkedin"] = {"active": len(channels) > 0, "provider": "buffer", "channels": channels}
+            matched = [c for c in channels if c.get("id") == li_cfg["buffer_channel_id"]]
+            out["linkedin"] = {"active": bool(matched), "provider": "buffer", "channel": matched[0] if matched else None, "channels": channels}
         else:
             out["linkedin"] = {"active": False, "provider": "buffer", "error": "Missing BUFFER_API_KEY"}
         print(json.dumps(out, indent=2))
@@ -391,8 +419,8 @@ def main() -> int:
 
     is_video = bool(args.video)
     media_path = args.video if is_video else args.image
-    if not media_path or not media_path.exists():
-        print(json.dumps({"ok": False, "error": "Provide an existing --image or --video path."}, indent=2))
+    if not args.image_url and (not media_path or not media_path.exists()):
+        print(json.dumps({"ok": False, "error": "Provide an existing --image, --image-url, or --video path."}, indent=2))
         return 1
 
     caption = args.caption
@@ -406,19 +434,21 @@ def main() -> int:
     result: dict = {
         "mode": "publish" if args.publish else "dry_run",
         "media_type": "reel_video" if is_video else "image",
-        "media_path": str(media_path),
+        "media_path": str(media_path) if media_path else args.image_url,
         "linkedin_video_path": str(args.linkedin_video) if (is_video and args.linkedin_video) else None,
         "caption_preview": caption[:160],
         "platforms": {},
     }
 
-    # Upload 9:16 Instagram Reel (and separate 4:5 LinkedIn video if provided) when publishing live
+    # Upload media once when publishing live
     hosted_video_url: str | None = None
     hosted_li_video_url: str | None = None
+    hosted_image_url: str | None = args.image_url
     if is_video and args.publish:
         if not composio:
             print(json.dumps({"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY for video hosting"}, indent=2))
             return 1
+        assert media_path is not None
         vid_up = composio.upload_file_to_workbench(media_path.read_bytes(), media_path.name)
         hosted_video_url = vid_up.get("url")
         if not hosted_video_url:
@@ -429,36 +459,85 @@ def main() -> int:
             hosted_li_video_url = li_up.get("url") or hosted_video_url
         else:
             hosted_li_video_url = hosted_video_url
+    elif not is_video and args.publish and not hosted_image_url:
+        if not composio:
+            print(json.dumps({"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY for image hosting (or pass --image-url)"}, indent=2))
+            return 1
+        assert media_path is not None
+        img = Image.open(media_path).convert("RGB")
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=95, optimize=True)
+        uploaded = composio.upload_file_to_workbench(buf.getvalue(), media_path.stem + ".jpg")
+        hosted_image_url = uploaded.get("url")
+        if not hosted_image_url:
+            print(json.dumps({"ok": False, "error": f"Image hosting failed: {uploaded}"}, indent=2))
+            return 1
 
     for p in platforms:
         if p == "instagram":
-            if not composio:
-                result["platforms"]["instagram"] = {"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY"}
-                continue
             ig_cfg = cfg["instagram"]
-            if args.publish:
-                if is_video:
-                    assert hosted_video_url is not None
-                    result["platforms"]["instagram"] = composio.publish_instagram_reel(
-                        hosted_video_url,
-                        caption,
-                        ig_cfg["account_id"],
-                        ig_cfg["ig_user_id"],
-                        thumb_offset_ms=args.thumb_offset,
-                    )
+            if ig_cfg.get("provider") == "buffer":
+                if not buffer:
+                    result["platforms"]["instagram"] = {"ok": False, "error": "Missing BUFFER_API_KEY"}
+                    continue
+                if args.publish:
+                    ig_meta = {"instagram": {"type": "reel" if is_video else "post", "shouldShareToFeed": True}}
+                    if is_video:
+                        assert hosted_video_url is not None
+                        result["platforms"]["instagram"] = buffer.publish_video_post(
+                            channel_id=ig_cfg["buffer_channel_id"],
+                            text=caption,
+                            video_url=hosted_video_url,
+                            mode=args.buffer_mode,
+                            metadata=ig_meta,
+                        )
+                    else:
+                        assert hosted_image_url is not None
+                        result["platforms"]["instagram"] = buffer.publish_image_post(
+                            channel_id=ig_cfg["buffer_channel_id"],
+                            text=caption,
+                            image_url=hosted_image_url,
+                            mode=args.buffer_mode,
+                            metadata=ig_meta,
+                        )
                 else:
-                    result["platforms"]["instagram"] = composio.publish_instagram(
-                        media_path, caption, ig_cfg["account_id"], ig_cfg["ig_user_id"]
-                    )
+                    channels = buffer.list_channels(ig_cfg["buffer_organization_id"])
+                    matched = [c for c in channels if c.get("id") == ig_cfg["buffer_channel_id"]]
+                    result["platforms"]["instagram"] = {
+                        "ready": bool(matched),
+                        "provider": "buffer",
+                        "media_type": "REELS" if is_video else "IMAGE",
+                        "channel": matched[0] if matched else None,
+                        "buffer_mode": args.buffer_mode,
+                    }
             else:
-                st = composio.check_instagram_active()
-                result["platforms"]["instagram"] = {
-                    "ready": st["active"],
-                    "provider": "composio",
-                    "media_type": "REELS" if is_video else "IMAGE",
-                    "account_id": ig_cfg["account_id"],
-                    "username": ig_cfg["username"],
-                }
+                if not composio:
+                    result["platforms"]["instagram"] = {"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY"}
+                    continue
+                if args.publish:
+                    if is_video:
+                        assert hosted_video_url is not None
+                        result["platforms"]["instagram"] = composio.publish_instagram_reel(
+                            hosted_video_url,
+                            caption,
+                            ig_cfg["account_id"],
+                            ig_cfg["ig_user_id"],
+                            thumb_offset_ms=args.thumb_offset,
+                        )
+                    else:
+                        assert media_path is not None
+                        result["platforms"]["instagram"] = composio.publish_instagram(
+                            media_path, caption, ig_cfg["account_id"], ig_cfg["ig_user_id"]
+                        )
+                else:
+                    st = composio.check_instagram_active()
+                    result["platforms"]["instagram"] = {
+                        "ready": st["active"],
+                        "provider": "composio",
+                        "media_type": "REELS" if is_video else "IMAGE",
+                        "account_id": ig_cfg["account_id"],
+                        "username": ig_cfg["username"],
+                    }
 
         elif p == "linkedin":
             if not buffer:
@@ -475,21 +554,11 @@ def main() -> int:
                         mode=args.buffer_mode,
                     )
                 else:
-                    if not composio:
-                        result["platforms"]["linkedin"] = {"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY for image hosting"}
-                        continue
-                    img = Image.open(media_path).convert("RGB")
-                    buf = io.BytesIO()
-                    img.save(buf, format="JPEG", quality=95, optimize=True)
-                    uploaded = composio.upload_file_to_workbench(buf.getvalue(), media_path.stem + "-li.jpg")
-                    image_url = uploaded.get("url")
-                    if not image_url:
-                        result["platforms"]["linkedin"] = {"ok": False, "error": f"Image hosting failed: {uploaded}"}
-                        continue
+                    assert hosted_image_url is not None
                     result["platforms"]["linkedin"] = buffer.publish_image_post(
                         channel_id=li_cfg["buffer_channel_id"],
                         text=caption,
-                        image_url=image_url,
+                        image_url=hosted_image_url,
                         mode=args.buffer_mode,
                     )
             else:
