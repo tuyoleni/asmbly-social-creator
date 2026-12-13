@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Asmbly — Showing Up Daily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #ccff00;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+      color: #121212;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background: #ccff00;
+      overflow: hidden;
+    }
+    /* Subtle radial warmth so the chartreuse feels printed, not flat digital */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 22% 48%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 60%);
+      pointer-events: none;
+    }
+    .dial-layer {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1350px;
+      pointer-events: none;
+    }
+    .copy-block {
+      position: absolute;
+      left: 72px;
+      top: 50%;
+      transform: translateY(-54%);
+      width: 590px;
+      z-index: 5;
+    }
+    .headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 66px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #121212;
+    }
+    .line-one {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .spark-icon {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      transform: translateY(2px);
+    }
+    .brand-sig {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      z-index: 6;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #141414;
+    }
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+    .brand-word {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #141414;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <!-- Sweeping concentric orbital dial (exact trigonometric arc) -->
+    <svg class="dial-layer" viewBox="0 0 1080 1350" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Inner dashed track -->
+      <circle cx="110" cy="655" r="616" stroke="#141414" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="9 15" />
+      <!-- Outer dashed track -->
+      <circle cx="110" cy="655" r="856" stroke="#141414" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="9 15" />
+      <!-- Far outer subtle track -->
+      <circle cx="110" cy="655" r="1036" stroke="#141414" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="8 16" />
+
+      <!-- Orbital day numbers centered on R = 736 around (110, 655) -->
+      <!-- 17 at -52 deg -->
+      <g transform="translate(563, 75) rotate(-52)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="44" font-weight="500" fill="#141414">17</text>
+      </g>
+      <!-- 16 at -39 deg -->
+      <g transform="translate(682, 192) rotate(-39)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="44" font-weight="500" fill="#141414">16</text>
+      </g>
+      <!-- 15 at -26 deg -->
+      <g transform="translate(771, 332) rotate(-26)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="44" font-weight="500" fill="#141414">15</text>
+      </g>
+      <!-- 14 at -13 deg -->
+      <g transform="translate(827, 489) rotate(-13)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="44" font-weight="500" fill="#141414">14</text>
+      </g>
+
+      <!-- Active pill: 13 at 0 deg (846, 655) — subtle nod to 13 Jan Term 1 -->
+      <g transform="translate(846, 655)">
+        <rect x="-92" y="-44" width="184" height="88" rx="44" fill="#151515" />
+        <text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="46" font-weight="600" fill="#ffffff">13</text>
+      </g>
+
+      <!-- 12 at +13 deg -->
+      <g transform="translate(827, 821) rotate(13)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="44" font-weight="500" fill="#141414">12</text>
+      </g>
+      <!-- 11 at +26 deg -->
+      <g transform="translate(771, 978) rotate(26)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="44" font-weight="500" fill="#141414">11</text>
+      </g>
+      <!-- 10 at +39 deg -->
+      <g transform="translate(682, 1118) rotate(39)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Inter, sans-serif" font-size="44" font-weight="500" fill="#141414">10</text>
+      </g>
+    </svg>
+
+    <section class="copy-block">
+      <h1 class="headline">
+        <span class="line-one">It’s about
+          <svg class="spark-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 3C34.2 19.6 44.4 29.8 61 32C44.4 34.2 34.2 44.4 32 61C29.8 44.4 19.6 34.2 3 32C19.6 29.8 29.8 19.6 32 3Z" fill="#6b28ff" />
+          </svg>
+        </span><br />
+        showing up daily.
+      </h1>
+    </section>
+
+    <footer class="brand-sig">
+      <div class="brand-icon">{{ASMBLY_LOGO_SVG}}</div>
+      <span class="brand-word">Asmbly</span>
+    </footer>
+  </main>
+</body>
+</html>
