@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Asmbly — Calm Classroom Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #ffffff;
+      color: #121212;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      display: grid;
+      grid-template-columns: 360px 360px 360px;
+      grid-template-rows: 345px 345px 375px 285px;
+      overflow: hidden;
+    }
+    .tile {
+      position: relative;
+      padding: 36px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bg-white { background: #ffffff; }
+    .bg-soft { background: #f6f6f4; }
+    .bg-lilac { background: #c5b0ff; }
+    .bg-lime { background: #c3f774; }
+
+    .badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .arrow-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #141414;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .badge-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #141414;
+    }
+    .serif-note {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: #121212;
+    }
+
+    /* Teacher portrait cutout layered cleanly across the upper-center checkerboard */
+    .portrait-wrap {
+      position: absolute;
+      left: 52%;
+      top: 52px;
+      transform: translateX(-50%);
+      width: 660px;
+      height: 1040px;
+      z-index: 4;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Center overlapping editorial card (exact P13 layout) */
+    .center-card {
+      position: absolute;
+      left: 360px;
+      top: 690px;
+      width: 360px;
+      height: 375px;
+      background: #f6f6f4;
+      z-index: 6;
+      padding: 30px 28px 24px 28px;
+    }
+    .center-headline-wrap {
+      position: absolute;
+      left: 392px;
+      top: 805px;
+      z-index: 8;
+      width: 640px;
+    }
+    .hl-line {
+      display: inline-block;
+      background: #f6f6f4;
+      padding: 4px 12px 6px 8px;
+      margin-bottom: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #111111;
+      text-transform: uppercase;
+    }
+    .hl-line .thin {
+      font-weight: 500;
+      font-style: italic;
+    }
+    .hl-line.indent {
+      margin-left: 36px;
+    }
+
+    /* Bottom center list + Asmbly signature */
+    .bottom-center {
+      position: relative;
+      z-index: 7;
+      background: #f6f6f4;
+      padding: 28px 34px 44px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #141414;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .brand-sig {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .brand-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #141414;
+    }
+    .brand-icon svg { width: 22px; height: 22px; display: block; }
+    .brand-word {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #141414;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <!-- Row 1 -->
+    <div class="tile bg-white">
+      <div class="badge-row">
+        <span class="arrow-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="badge-text">CALM<br />PREP</span>
+      </div>
+    </div>
+    <div class="tile bg-lilac"></div>
+    <div class="tile bg-lime">
+      <p class="serif-note">Every lesson<br />starts with<br />clarity.</p>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="tile bg-lilac" style="justify-content: flex-start; padding-top: 46px;">
+      <p class="serif-note">Less rush.<br />More real<br />presence.</p>
+    </div>
+    <div class="tile bg-lime"></div>
+    <div class="tile bg-lilac" style="align-items: flex-end; text-align: left;">
+      <div class="badge-row">
+        <span class="arrow-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="badge-text">MORE<br />TIME</span>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="tile bg-white"></div>
+    <div class="tile bg-soft"></div>
+    <div class="tile bg-white"></div>
+
+    <!-- Row 4 -->
+    <div class="tile bg-lilac">
+      <p class="serif-note">Plan once.<br />Reuse every<br />term.</p>
+    </div>
+    <div class="bottom-center">
+      <div class="checklist">
+        <div class="check-item"><span>↗</span><span>Year Plans</span></div>
+        <div class="check-item"><span>↗</span><span>Schemes</span></div>
+        <div class="check-item"><span>↗</span><span>Lessons</span></div>
+      </div>
+      <footer class="brand-sig">
+        <div class="brand-icon">{{ASMBLY_LOGO_SVG}}</div>
+        <span class="brand-word">Asmbly</span>
+      </footer>
+    </div>
+    <div class="tile bg-lime">
+      <div class="badge-row">
+        <span class="arrow-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="badge-text">BUILT FOR<br />TEACHERS</span>
+      </div>
+    </div>
+
+    <!-- Radiant Teacher Cutout -->
+    <div class="portrait-wrap">
+      <img src="/tmp/fresh_pins/teacher_cutout_bw.png" alt="Smiling teacher holding textbooks" />
+    </div>
+
+    <!-- Overlapping Center Card & Bold Editorial Highlight Strips -->
+    <div class="center-card">
+      <div class="badge-row">
+        <span class="arrow-circle" style="width: 44px; height: 44px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="badge-text" style="font-size: 28px;">CALM WEEKS</span>
+      </div>
+    </div>
+    <div class="center-headline-wrap">
+      <div><span class="hl-line">HOW <span class="thin">TO</span> GET YOUR</span></div>
+      <div><span class="hl-line indent"><span class="thin">SUNDAYS</span> BACK</span></div>
+      <div><span class="hl-line"><span class="thin">THIS</span> TERM.</span></div>
+    </div>
+  </main>
+</body>
+</html>
