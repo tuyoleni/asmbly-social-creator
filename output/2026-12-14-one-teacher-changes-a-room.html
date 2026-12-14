@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Asmbly — One Teacher Changes a Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #1443db;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background: radial-gradient(circle at 78% 44%, #245bff 0%, #1443db 52%, #0d2f9e 100%);
+      overflow: hidden;
+    }
+    .visual-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1350px;
+      display: block;
+    }
+    .callout {
+      position: absolute;
+      left: 486px;
+      top: 526px;
+      width: 315px;
+      text-align: right;
+      font-family: 'Inter', sans-serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.92);
+      z-index: 5;
+    }
+    .callout strong {
+      font-weight: 700;
+      font-style: italic;
+      color: #ffffff;
+    }
+    .footer-note {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      bottom: 132px;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+      color: rgba(235, 243, 255, 0.86);
+      z-index: 5;
+    }
+    .brand-sig {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      z-index: 6;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+    .brand-icon svg { width: 24px; height: 24px; display: block; }
+    .brand-word {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <!-- 4x4 Soft Sky-Blue circle matrix with ONE luminous 3D sphere stepping out (adapted from P06) -->
+    <svg class="visual-svg" viewBox="0 0 1080 1350" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="standoutSphere" cx="34%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="48%" stop-color="#e3eeff" />
+          <stop offset="85%" stop-color="#9cc0ff" />
+          <stop offset="100%" stop-color="#5c8dff" />
+        </radialGradient>
+        <filter id="sphereGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#051754" flood-opacity="0.45" />
+        </filter>
+      </defs>
+
+      <!-- 4x4 grid of soft translucent sky-blue circles (radius 72, step 144, centered at x=156..588, y=422..854) -->
+      <g fill="#7aa4ff" fill-opacity="0.42">
+        <!-- Row 0 -->
+        <circle cx="156" cy="422" r="71" />
+        <circle cx="300" cy="422" r="71" />
+        <circle cx="444" cy="422" r="71" />
+        <circle cx="588" cy="422" r="71" />
+        <!-- Row 1 (col 3 stepped out!) -->
+        <circle cx="156" cy="566" r="71" />
+        <circle cx="300" cy="566" r="71" />
+        <circle cx="444" cy="566" r="71" />
+        <!-- Row 2 -->
+        <circle cx="156" cy="710" r="71" />
+        <circle cx="300" cy="710" r="71" />
+        <circle cx="444" cy="710" r="71" />
+        <circle cx="588" cy="710" r="71" />
+        <!-- Row 3 -->
+        <circle cx="156" cy="854" r="71" />
+        <circle cx="300" cy="854" r="71" />
+        <circle cx="444" cy="854" r="71" />
+        <circle cx="588" cy="854" r="71" />
+      </g>
+
+      <!-- Standout luminous 3D sphere on the right -->
+      <circle cx="908" cy="566" r="76" fill="url(#standoutSphere)" filter="url(#sphereGlow)" />
+    </svg>
+
+    <h1 class="callout">
+      One teacher can<br />
+      <strong>change a whole room.</strong>
+    </h1>
+
+    <p class="footer-note">
+      Every doctor, builder, nurse, and leader started in a classroom where one teacher chose to care.
+    </p>
+
+    <footer class="brand-sig">
+      <div class="brand-icon">{{ASMBLY_LOGO_SVG}}</div>
+      <span class="brand-word">Asmbly</span>
+    </footer>
+  </main>
+</body>
+</html>
