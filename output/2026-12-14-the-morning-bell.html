@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Asmbly — The Morning Bell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #171d29;
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background: radial-gradient(circle at 50% 42%, #242f45 0%, #151b27 68%, #0f141e 100%);
+      overflow: hidden;
+    }
+
+    /* Flanking softly blurred receding photo cards (exact P14 visual depth!) */
+    .side-card {
+      position: absolute;
+      top: 238px;
+      width: 390px;
+      height: 780px;
+      border-radius: 40px;
+      overflow: hidden;
+      opacity: 0.44;
+      filter: blur(8px) saturate(0.95);
+      transform: scale(0.94);
+      z-index: 2;
+    }
+    .side-card.left { left: -245px; }
+    .side-card.right { right: -245px; }
+    .side-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .side-card .side-bar {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 28px;
+      height: 136px;
+      border-radius: 30px;
+      background: #7ab0ff;
+    }
+
+    /* Main centered rounded editorial photo card */
+    .main-card {
+      position: absolute;
+      left: 50%;
+      top: 158px;
+      transform: translateX(-50%);
+      width: 676px;
+      height: 970px;
+      border-radius: 46px;
+      overflow: hidden;
+      box-shadow:
+        0 38px 90px rgba(0, 0, 0, 0.52),
+        0 0 0 1.5px rgba(255, 255, 255, 0.14);
+      z-index: 5;
+      background: #101622;
+    }
+    .main-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% 24%;
+      display: block;
+      filter: contrast(1.04) saturate(1.06);
+    }
+    .card-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 18, 30, 0.22) 0%,
+        rgba(12, 18, 30, 0.0) 32%,
+        rgba(12, 18, 30, 0.12) 64%,
+        rgba(12, 18, 30, 0.55) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Top category pill in crisp Asmbly Sky Blue */
+    .top-pill {
+      position: absolute;
+      left: 36px;
+      top: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #bcd7ff;
+      color: #0e1c3a;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      z-index: 7;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    }
+    .pill-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #1c52ff;
+      flex-shrink: 0;
+    }
+
+    /* Soft-glow Asmbly Sky Blue bottom title plate (P14 signature!) */
+    .bottom-plate {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      bottom: 30px;
+      background: rgba(188, 215, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 36px;
+      padding: 36px 40px 34px 40px;
+      box-shadow: 0 18px 46px rgba(10, 26, 72, 0.34);
+      z-index: 7;
+    }
+    .plate-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #0d1a36;
+    }
+    .plate-sub {
+      margin-top: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #24458a;
+    }
+
+    .brand-sig {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      z-index: 6;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+    .brand-icon svg { width: 24px; height: 24px; display: block; }
+    .brand-word {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <!-- Left receding blurred card -->
+    <div class="side-card left" aria-hidden="true">
+      <img src="/tmp/batch6_photos/p_5905944.jpg" alt="" />
+      <div class="side-bar" style="background: #3b82f6;"></div>
+    </div>
+
+    <!-- Right receding blurred card -->
+    <div class="side-card right" aria-hidden="true">
+      <img src="/tmp/batch6_photos/p_36181031.jpg" alt="" />
+      <div class="side-bar" style="background: #93c5fd;"></div>
+    </div>
+
+    <!-- Main sunlit classroom story card -->
+    <article class="main-card">
+      <img src="/tmp/batch6_photos/p_8617993.jpg" alt="Smiling teacher leading a bright classroom" />
+      <div class="card-vignette"></div>
+
+      <div class="top-pill">
+        <span class="pill-dot"></span>
+        <span>Classroom</span>
+      </div>
+
+      <div class="bottom-plate">
+        <h1 class="plate-title">The Morning Bell</h1>
+        <p class="plate-sub">Where every future begins</p>
+      </div>
+    </article>
+
+    <footer class="brand-sig">
+      <div class="brand-icon">{{ASMBLY_LOGO_SVG}}</div>
+      <span class="brand-word">Asmbly</span>
+    </footer>
+  </main>
+</body>
+</html>
