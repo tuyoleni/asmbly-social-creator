@@ -544,12 +544,14 @@ def main() -> int:
                 result["platforms"]["linkedin"] = {"ok": False, "error": "Missing BUFFER_API_KEY"}
                 continue
             li_cfg = cfg["linkedin"]
+            # LinkedIn API does not auto-link plain-text Instagram @handles
+            li_caption = caption.replace("@withasmbly", "Asmbly").replace("@WithAsmbly", "Asmbly")
             if args.publish:
                 if is_video:
                     assert hosted_li_video_url is not None
                     result["platforms"]["linkedin"] = buffer.publish_video_post(
                         channel_id=li_cfg["buffer_channel_id"],
-                        text=caption,
+                        text=li_caption,
                         video_url=hosted_li_video_url,
                         mode=args.buffer_mode,
                     )
@@ -557,7 +559,7 @@ def main() -> int:
                     assert hosted_image_url is not None
                     result["platforms"]["linkedin"] = buffer.publish_image_post(
                         channel_id=li_cfg["buffer_channel_id"],
-                        text=caption,
+                        text=li_caption,
                         image_url=hosted_image_url,
                         mode=args.buffer_mode,
                     )
