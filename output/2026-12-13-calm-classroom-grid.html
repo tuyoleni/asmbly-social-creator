@@ -35,9 +35,10 @@
       justify-content: center;
     }
     .bg-white { background: #ffffff; }
-    .bg-soft { background: #f6f6f4; }
-    .bg-lilac { background: #c5b0ff; }
-    .bg-lime { background: #c3f774; }
+    .bg-soft { background: #f6f8fc; }
+    .bg-sky { background: #bdd7ff; }
+    .bg-ice { background: #e2eeff; }
+    .bg-royal { background: #1c52ff; color: #ffffff; }
 
     .badge-row {
       display: inline-flex;
@@ -48,7 +49,7 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      border: 2px solid #141414;
+      border: 2px solid currentColor;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -61,7 +62,7 @@
       line-height: 1.08;
       letter-spacing: -0.02em;
       text-transform: uppercase;
-      color: #141414;
+      color: inherit;
     }
     .serif-note {
       font-family: 'Newsreader', Georgia, serif;
@@ -95,14 +96,14 @@
       display: block;
     }
 
-    /* Center overlapping editorial card (exact P13 layout) */
+    /* Center overlapping editorial card */
     .center-card {
       position: absolute;
       left: 360px;
       top: 690px;
       width: 360px;
       height: 375px;
-      background: #f6f6f4;
+      background: #f6f8fc;
       z-index: 6;
       padding: 30px 28px 24px 28px;
     }
@@ -115,11 +116,11 @@
     }
     .hl-line {
       display: inline-block;
-      background: #f6f6f4;
+      background: #f6f8fc;
       padding: 4px 12px 6px 8px;
       margin-bottom: 6px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 800;
       line-height: 1.06;
       letter-spacing: -0.03em;
@@ -131,14 +132,14 @@
       font-style: italic;
     }
     .hl-line.indent {
-      margin-left: 36px;
+      margin-left: 34px;
     }
 
     /* Bottom center list + Asmbly signature */
     .bottom-center {
       position: relative;
       z-index: 7;
-      background: #f6f6f4;
+      background: #f6f8fc;
       padding: 28px 34px 44px 34px;
       display: flex;
       flex-direction: column;
@@ -192,27 +193,27 @@
     <div class="tile bg-white">
       <div class="badge-row">
         <span class="arrow-circle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="badge-text">CALM<br />PREP</span>
+        <span class="badge-text">REAL<br />TEACHING</span>
       </div>
     </div>
-    <div class="tile bg-lilac"></div>
-    <div class="tile bg-lime">
-      <p class="serif-note">Every lesson<br />starts with<br />clarity.</p>
+    <div class="tile bg-sky"></div>
+    <div class="tile bg-ice">
+      <p class="serif-note">Every calm<br />room starts<br />with rest.</p>
     </div>
 
     <!-- Row 2 -->
-    <div class="tile bg-lilac" style="justify-content: flex-start; padding-top: 46px;">
+    <div class="tile bg-sky" style="justify-content: flex-start; padding-top: 46px;">
       <p class="serif-note">Less rush.<br />More real<br />presence.</p>
     </div>
-    <div class="tile bg-lime"></div>
-    <div class="tile bg-lilac" style="align-items: flex-end; text-align: left;">
+    <div class="tile bg-ice"></div>
+    <div class="tile bg-royal" style="align-items: flex-end; text-align: left;">
       <div class="badge-row">
         <span class="arrow-circle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="badge-text">MORE<br />TIME</span>
+        <span class="badge-text">PROTECT<br />PEACE</span>
       </div>
     </div>
 
@@ -222,26 +223,26 @@
     <div class="tile bg-white"></div>
 
     <!-- Row 4 -->
-    <div class="tile bg-lilac">
-      <p class="serif-note">Plan once.<br />Reuse every<br />term.</p>
+    <div class="tile bg-sky">
+      <p class="serif-note">Your energy<br />sets the tone<br />every day.</p>
     </div>
     <div class="bottom-center">
       <div class="checklist">
-        <div class="check-item"><span>↗</span><span>Year Plans</span></div>
-        <div class="check-item"><span>↗</span><span>Schemes</span></div>
-        <div class="check-item"><span>↗</span><span>Lessons</span></div>
+        <div class="check-item"><span>↗</span><span>Patience</span></div>
+        <div class="check-item"><span>↗</span><span>Clarity</span></div>
+        <div class="check-item"><span>↗</span><span>Kindness</span></div>
       </div>
       <footer class="brand-sig">
         <div class="brand-icon">{{ASMBLY_LOGO_SVG}}</div>
         <span class="brand-word">Asmbly</span>
       </footer>
     </div>
-    <div class="tile bg-lime">
+    <div class="tile bg-royal">
       <div class="badge-row">
         <span class="arrow-circle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="badge-text">BUILT FOR<br />TEACHERS</span>
+        <span class="badge-text">FOR EVERY<br />TEACHER</span>
       </div>
     </div>
 
@@ -254,15 +255,15 @@
     <div class="center-card">
       <div class="badge-row">
         <span class="arrow-circle" style="width: 44px; height: 44px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="badge-text" style="font-size: 28px;">CALM WEEKS</span>
+        <span class="badge-text" style="font-size: 28px;">TEACHER LIFE</span>
       </div>
     </div>
     <div class="center-headline-wrap">
-      <div><span class="hl-line">HOW <span class="thin">TO</span> GET YOUR</span></div>
-      <div><span class="hl-line indent"><span class="thin">SUNDAYS</span> BACK</span></div>
-      <div><span class="hl-line"><span class="thin">THIS</span> TERM.</span></div>
+      <div><span class="hl-line">HOW <span class="thin">A</span> RESTED</span></div>
+      <div><span class="hl-line indent"><span class="thin">TEACHER</span> CHANGES</span></div>
+      <div><span class="hl-line"><span class="thin">THE</span> WHOLE ROOM.</span></div>
     </div>
   </main>
 </body>

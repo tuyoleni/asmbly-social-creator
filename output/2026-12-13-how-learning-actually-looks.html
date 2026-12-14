@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, initial-scale=1.0" />
-  <title>Asmbly — Term Planning Path</title>
+  <title>Asmbly — How Learning Actually Happens</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
@@ -47,7 +47,7 @@
     }
     .label {
       font-family: 'Inter', sans-serif;
-      font-size: 52px;
+      font-size: 50px;
       font-weight: 500;
       line-height: 1.14;
       letter-spacing: -0.03em;
@@ -89,7 +89,7 @@
 <body>
   <main class="canvas">
     <section class="columns">
-      <!-- LEFT: Planning your term without Asmbly -->
+      <!-- LEFT: How learning actually happens -->
       <div class="col">
         <svg class="matrix-svg" viewBox="0 0 406 760" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g id="dots-left" fill="#dadad5"></g>
@@ -97,24 +97,23 @@
           <g id="nodes-left" fill="#174eff"></g>
         </svg>
         <h2 class="label">
-          Planning your<br />
-          term <em>without</em><br />
-          Asmbly
+          How learning<br />
+          <em>actually</em><br />
+          happens
         </h2>
       </div>
 
-      <!-- RIGHT: Planning your term with Asmbly -->
+      <!-- RIGHT: How we expect it to happen -->
       <div class="col">
         <svg class="matrix-svg" viewBox="0 0 406 760" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g id="dots-right" fill="#dadad5"></g>
-          <!-- Single calm vertical Royal Blue line centered on col 3 -->
           <line id="path-right" stroke="#174eff" stroke-width="8" stroke-linecap="round" />
           <g id="nodes-right" fill="#174eff"></g>
         </svg>
         <h2 class="label">
-          Planning your<br />
-          term <em>with</em><br />
-          Asmbly
+          How we<br />
+          <em>expect it</em><br />
+          to happen
         </h2>
       </div>
     </section>
@@ -148,7 +147,6 @@
     fillDots("dots-left");
     fillDots("dots-right");
 
-    // Exact grid-snapped chaotic path (col, row) matching P05 rhythm
     const leftCoords = [
       [3, 0], [5, 1], [1, 3], [4, 3], [6, 5], [6, 3],
       [2, 5], [0, 6], [6, 7], [4, 6], [4, 3], [3, 7],
@@ -174,7 +172,6 @@
       nodesLeft.appendChild(el);
     }
 
-    // Exact grid-snapped straight vertical path on center column (col 3)
     const [rx, ry0] = pt(3, 0);
     const [, ry1] = pt(3, 11);
     const pr = document.getElementById("path-right");
