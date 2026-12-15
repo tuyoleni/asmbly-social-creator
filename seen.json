@@ -100,6 +100,18 @@
       "instagram_url": "https://www.instagram.com/p/DgtC6DPnfjd/",
       "linkedin_url": null,
       "pin_url": "https://www.pinterest.com/pin/1139270037025395458/"
+    },
+    {
+      "pin_id": "642044490673822187",
+      "date": "2026-12-15",
+      "slug": "04-year-plan-90s",
+      "format": "image",
+      "ratio": "4:5",
+      "output_media": "output/2026-12-15-04-year-plan-90s.png",
+      "output_txt": "output/2026-12-15-04-year-plan-90s.txt",
+      "instagram_url": null,
+      "linkedin_url": null,
+      "pin_url": "https://www.pinterest.com/pin/642044490673822187/"
     }
   ],
   "pin_ids": [
