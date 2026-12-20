@@ -611,7 +611,7 @@ def main() -> int:
                     result["platforms"]["instagram"] = {"ok": False, "error": "Missing BUFFER_API_KEY"}
                     continue
                 if args.publish:
-                    ig_post_type = "reel" if is_video else ("carousel" if is_carousel else "post")
+                    ig_post_type = "reel" if is_video else "post"
                     ig_meta = {"instagram": {"type": ig_post_type, "shouldShareToFeed": True}}
                     if is_video:
                         assert hosted_video_url is not None
