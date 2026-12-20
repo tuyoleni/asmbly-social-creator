@@ -65,18 +65,25 @@ if err:
 else:
     data = (res or {{}}).get('data') or res or {{}}
     items = data.get('items') or (data.get('data') or {{}}).get('items') or []
-    filtered = [
-        {{
+    filtered = []
+    for p in items:
+        if str(p.get('board_id', '')) != {str(board_id)!r}:
+            continue
+        imgs = ((p.get("media") or {{}}).get("images") or {{}})
+        best_url = None
+        for sz in ("1200x", "originals", "600x", "400x300", "150x150"):
+            u = (imgs.get(sz) or {{}}).get("url")
+            if u:
+                best_url = u
+                break
+        filtered.append({{
             "id": p.get("id"),
             "board_id": p.get("board_id"),
-            "created_at": p.get("created_at"),
-            "title": p.get("title"),
-            "description": (p.get("description") or "")[:160],
-            "media": {{"images": ((p.get("media") or {{}}).get("images") or {{}})}},
-        }}
-        for p in items
-        if str(p.get('board_id', '')) == {str(board_id)!r}
-    ]
+            "title": (p.get("title") or "")[:80],
+            "description": (p.get("description") or "")[:100],
+            "image_url": best_url,
+            "media": {{"media_type": (p.get("media") or {{}}).get("media_type")}},
+        }})
     print('JSON_OUT:' + json.dumps({{"ok": True, "total_fetched": len(items), "board_count": len(filtered), "items": filtered}}))
 """
     res = composio.call_tool("COMPOSIO_REMOTE_WORKBENCH", {"code_to_execute": code})
@@ -119,6 +126,33 @@ print(json.dumps({{"ok": not err, "error": err, "response": res}}))
     return json.loads(stdout.splitlines()[-1])
 
 
+def delete_pin_from_board(composio: ComposioClient, pin_id: str, account_id: str | None = None) -> dict:
+    acct_arg = f", account={account_id!r}" if account_id else ""
+    code = f"""
+import json
+res, err = run_composio_tool(
+    'PINTEREST_DELETE_PIN',
+    {{'pin_id': {str(pin_id)!r}}}{acct_arg}
+)
+print('JSON_OUT:' + json.dumps({{"ok": not err, "pin_id": {str(pin_id)!r}, "error": err, "response": res}}))
+"""
+    res = composio.call_tool("COMPOSIO_REMOTE_WORKBENCH", {"code_to_execute": code})
+    stdout = (res.get("data") or {}).get("stdout", "").strip()
+    if not stdout:
+        return {"ok": False, "pin_id": str(pin_id), "raw": res}
+    json_lines = [l[len("JSON_OUT:"):] for l in stdout.splitlines() if l.startswith("JSON_OUT:")]
+    return json.loads(json_lines[-1] if json_lines else stdout.splitlines()[-1])
+
+
+def record_seen_pin_id(pin_id: str) -> None:
+    seen = load_seen()
+    ids = [str(x) for x in seen.get("pin_ids", [])]
+    if str(pin_id) not in ids:
+        ids.append(str(pin_id))
+        seen["pin_ids"] = ids
+        SEEN_PATH.write_text(json.dumps(seen, indent=2) + "\n", encoding="utf-8")
+
+
 def download_image(url: str, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": "asmbly-social-creator/1.0"})
@@ -135,6 +169,8 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=None, help="Output image path for --next (default: /tmp/pin-<id>.jpg)")
     parser.add_argument("--save-image", type=Path, default=None, help="Upload a reference image to the Pinterest board to train its feed")
     parser.add_argument("--title", default="Asmbly Editorial Reference", help="Title when saving a pin via --save-image")
+    parser.add_argument("--delete-pin", action="append", default=None, help="Remove a used pin ID from the Pinterest board and mark it seen (repeatable)")
+    parser.add_argument("--purge-used", action="store_true", help="Remove all pins from the Pinterest board already recorded in seen.json")
     parser.add_argument("--board-id", default=None, help="Override Pinterest board ID from seen.json")
     args = parser.parse_args()
 
@@ -145,6 +181,7 @@ def main() -> int:
     board_id = args.board_id or pin_cfg.get("board_id") or seen.get("pinterest_board_id", "704954216612659448")
     used_ids = {str(p.get("pin_id")) for p in seen.get("used_pins", [])}
     used_ids.update(str(p.get("saved_board_pin_id")) for p in seen.get("used_pins", []) if p.get("saved_board_pin_id"))
+    used_ids.update(str(pid) for pid in seen.get("pin_ids", []))
 
     key = get_composio_key(cfg)
     if not key:
@@ -152,6 +189,16 @@ def main() -> int:
         return 1
 
     composio = ComposioClient(key, cfg.get("composio_mcp_url", "https://connect.composio.dev/mcp"))
+
+    if args.delete_pin:
+        results = []
+        for pid in args.delete_pin:
+            res = delete_pin_from_board(composio, pid, account_id=account_id)
+            if res.get("ok"):
+                record_seen_pin_id(pid)
+            results.append(res)
+        print(json.dumps({"ok": all(r.get("ok") for r in results), "deleted": results}, indent=2))
+        return 0 if all(r.get("ok") for r in results) else 2
 
     if args.save_image:
         if not args.save_image.exists():
@@ -161,7 +208,16 @@ def main() -> int:
         print(json.dumps(res, indent=2))
         return 0 if res.get("ok") else 2
 
-    pins = list_board_pins(composio, board_id, account_id=account_id)
+    pins = list_board_pins(composio, board_id, account_id=account_id, page_size=100)
+
+    if args.purge_used:
+        to_remove = [str(p.get("id")) for p in pins if str(p.get("id")) in used_ids]
+        deleted = []
+        for pid in to_remove:
+            deleted.append(delete_pin_from_board(composio, pid, account_id=account_id))
+        print(json.dumps({"ok": all(r.get("ok") for r in deleted), "matched_on_board": len(to_remove), "deleted": deleted}, indent=2))
+        return 0 if all(r.get("ok") for r in deleted) else 2
+
     unseen = []
     for p in pins:
         pid = str(p.get("id", ""))
