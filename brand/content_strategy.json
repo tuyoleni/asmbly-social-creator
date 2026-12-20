@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20-viral",
+  "version": "2026-12-20-viral-4rot",
   "scope": "Global & African educators — never over-index or force a single curriculum. Every post must earn a DM share, a save, or a follow.",
   "cadence": {
     "posts_per_week": 3,
@@ -9,58 +9,66 @@
     "timezone": "Africa/Windhoek",
     "rule": "Max 1 post/day. Space 48h apart. Avoid late-night (19:00-05:00 CAT) and Saturdays."
   },
-  "algorithm_mechanics_2026": {
-    "instagram_ranking_order": [
-      "1. Watch time & dwell time (Reels completion + multi-slide carousel swipes)",
-      "2. DM shares (forwarding to colleagues/staffroom chats)",
-      "3. Saves (carousels earn ~9x more saves than single images and get resurfaced to non-swipers)",
-      "4. Meaningful comments (specific debate/opinion prompts)",
-      "5. Likes (weakest signal)"
-    ],
-    "linkedin_ranking_order": [
-      "1. Multi-slide carousels / document slides (highest dwell time & engagement; our 7-slide carousel hit 26.3% ER)",
-      "2. Dwell time (61+ sec reads outperform quick scrolls by >10x)",
-      "3. Zero external links in post body (links cut reach up to ~60% — put URLs in comments/profile)",
-      "4. Concrete original data, real build stories, and policy/sector breakdowns"
+  "grid_anti_stripe_rule": {
+    "why": "Instagram has 3 columns. A fixed 3-pillar Mon/Wed/Fri pattern creates vertical stripes where one column only has one content type.",
+    "solution": "Rotate 4 distinct pillars (A -> B -> C -> D -> A...) across the 3 weekly slots. Because 4 and 3 are coprime, every pillar shifts columns each row and never stacks vertically.",
+    "row_pattern": [
+      "Row 1: [A] [B] [C]",
+      "Row 2: [D] [A] [B]",
+      "Row 3: [C] [D] [A]",
+      "Row 4: [B] [C] [D]"
     ]
   },
-  "weekly_viral_mix": [
+  "four_pillar_rotation": [
     {
-      "day": "Monday",
-      "slot": "DM-Share Engine (Discovery)",
-      "goal": "New reach & shares — posts teachers immediately send to their staffroom group",
+      "code": "A",
+      "pillar": "DM-Share Hook (Iconic Leaders & Sharp Classroom Truths)",
+      "goal": "Discovery & DM shares (sends/reach)",
       "formats": [
-        "Iconic African & global education leader quote cards (our #1 IG reach driver: 434 avg reach, 3.8 avg shares)",
-        "High-tension, specific classroom truths or debates (never generic motivational fluff)"
+        "Iconic African & global education leader quote card (B&W cutout — 434 avg IG reach)",
+        "Named-persona staffroom truth or debate built to be forwarded"
       ]
     },
     {
-      "day": "Wednesday",
-      "slot": "Save & Follow Engine (Exclusive Value)",
-      "goal": "Saves, dwell time, and follows — information & frameworks teachers won't find packaged this cleanly anywhere else",
+      "code": "B",
+      "pillar": "Save-Worthy Carousel (Exclusive Intel & Cheat Sheets)",
+      "goal": "Saves (9x single image) & follows",
       "formats": [
-        "Pinterest-matched multi-slide carousels (5-7 slides) & visual breakdowns",
-        "Surprising global/African education data (UNESCO, World Bank, OECD, learning science)",
-        "Practical classroom craft, assessment design, and study/teaching cheat sheets",
-        "Major education/policy shifts decoded into 1 clear visual (only when genuinely newsworthy)"
+        "Pinterest-matched 5-7 slide carousel: learning science, classroom frameworks, or global/African education data (UNESCO/OECD/World Bank)",
+        "Policy or curriculum updates decoded only when genuinely newsworthy"
       ]
     },
     {
-      "day": "Friday",
-      "slot": "Real Proof, Milestones or Relatable Reel",
-      "goal": "Authority, trust & discovery — earned product proof or high-completion short video",
+      "code": "C",
+      "pillar": "Earned Proof, Product & Milestones",
+      "goal": "Authority & trust",
       "formats": [
-        "Real build-in-public proof with hard numbers (e.g., 610 exam papers audited, NIED Kinder-to-AS validated, partnerships) — only when earned",
-        "Product releases using reserved Pinterest B10_2226 bento grid",
-        "Short 10-25s relatable IG Reels with a <2s visual hook (IG only — never repost raw vertical video to LinkedIn)"
+        "Concrete build proof with real numbers (e.g., NIED Kinder-to-AS validated, 610 exam papers audited)",
+        "Product releases (reserved Pinterest B10_2226 bento grid) & partnerships (African EdTech Alliance)"
+      ]
+    },
+    {
+      "code": "D",
+      "pillar": "High-Retention Visual / IG Reel (LI Static Equivalent)",
+      "goal": "Watch time & cold reach",
+      "formats": [
+        "IG: 10-25s relatable teacher Reel with <2s visual hook + named-persona send CTA",
+        "LI: Clean visual breakdown or data graphic (never repost raw vertical video to LinkedIn)"
       ]
     }
   ],
+  "installed_viral_skills": [
+    "viral-short-form",
+    "viral-instagram-reels",
+    "viral-hooks",
+    "viral-short-form-ideas",
+    "viral-captions-and-ctas"
+  ],
   "anti_patterns": [
-    "Forcing NIED or any single curriculum into posts when there is no natural story",
+    "Fixed Mon/Wed/Fri pillar mapping that creates vertical column stripes on IG",
+    "Forcing NIED or any single curriculum into posts without a natural story",
     "Generic sentimental teacher quotes (collapsed to 7-11 reach on IG)",
-    "Single-image default when a carousel would earn 9x saves and 2-3x dwell time",
-    "External URLs in LinkedIn post body",
+    "External URLs in LinkedIn post body (-60% reach)",
     "Raw vertical video reposts on LinkedIn (4 avg reach)",
     "Purple/lilac themes or em-dashes/en-dashes"
   ]
