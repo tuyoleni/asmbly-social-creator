@@ -1,61 +1,67 @@
 {
-  "version": "2026-12-20",
-  "scope": "Africa-wide and global educators (Namibia, South Africa, Kenya, Zimbabwe, Nigeria, Ghana, Cambridge, IB, and beyond — never limited to Namibia only).",
+  "version": "2026-12-20-viral",
+  "scope": "Global & African educators — never over-index or force a single curriculum. Every post must earn a DM share, a save, or a follow.",
   "cadence": {
     "posts_per_week": 3,
     "days": ["Monday", "Wednesday", "Friday"],
     "default_time_cat": "13:00",
     "default_time_utc": "11:00",
     "timezone": "Africa/Windhoek",
-    "rule": "Never post more than once per day. Avoid late-night (19:00-05:00 CAT) and Saturday slots."
+    "rule": "Max 1 post/day. Space 48h apart. Avoid late-night (19:00-05:00 CAT) and Saturdays."
   },
-  "weekly_balance": [
+  "algorithm_mechanics_2026": {
+    "instagram_ranking_order": [
+      "1. Watch time & dwell time (Reels completion + multi-slide carousel swipes)",
+      "2. DM shares (forwarding to colleagues/staffroom chats)",
+      "3. Saves (carousels earn ~9x more saves than single images and get resurfaced to non-swipers)",
+      "4. Meaningful comments (specific debate/opinion prompts)",
+      "5. Likes (weakest signal)"
+    ],
+    "linkedin_ranking_order": [
+      "1. Multi-slide carousels / document slides (highest dwell time & engagement; our 7-slide carousel hit 26.3% ER)",
+      "2. Dwell time (61+ sec reads outperform quick scrolls by >10x)",
+      "3. Zero external links in post body (links cut reach up to ~60% — put URLs in comments/profile)",
+      "4. Concrete original data, real build stories, and policy/sector breakdowns"
+    ]
+  },
+  "weekly_viral_mix": [
     {
       "day": "Monday",
-      "slot": "Reach Engine",
-      "pillar": "African & Global Education Leaders",
-      "goal": "Discovery & shares — brings new teachers and educators onto the page",
-      "benchmark": "434 avg reach / 3.8 avg shares on IG (48.6% of total IG reach)",
-      "format": "Asmbly official B&W portrait cutout quote card (high-res verified photo + verified quote)",
-      "never": "Never use low-res cutouts or invented quotes"
+      "slot": "DM-Share Engine (Discovery)",
+      "goal": "New reach & shares — posts teachers immediately send to their staffroom group",
+      "formats": [
+        "Iconic African & global education leader quote cards (our #1 IG reach driver: 434 avg reach, 3.8 avg shares)",
+        "High-tension, specific classroom truths or debates (never generic motivational fluff)"
+      ]
     },
     {
       "day": "Wednesday",
-      "slot": "Reason to Follow (Exclusive Intel)",
-      "pillar": "Education, Curriculum & Policy Briefs (Only From Asmbly)",
-      "goal": "Follows, saves, and authority — practical, verified info educators cannot get summarized anywhere else",
-      "benchmark": "59.8 avg reach on LI (4-10x higher than generic posts; #1 LI post at 124 reach)",
-      "topics": [
-        "Curriculum & syllabus updates decoded across NIED, CAPS, CBC, ZIMSEC, NERDC, NaCCA, Cambridge, and IB",
-        "National & continental education policy shifts, exam changes, and research distilled into 1 sharp visual",
-        "Original Asmbly classroom & syllabus data (e.g., exam-paper audits, curriculum coverage patterns, validation findings)"
-      ],
-      "format": "Pinterest-matched editorial infographic, structured data visual, or multi-slide carousel"
+      "slot": "Save & Follow Engine (Exclusive Value)",
+      "goal": "Saves, dwell time, and follows — information & frameworks teachers won't find packaged this cleanly anywhere else",
+      "formats": [
+        "Pinterest-matched multi-slide carousels (5-7 slides) & visual breakdowns",
+        "Surprising global/African education data (UNESCO, World Bank, OECD, learning science)",
+        "Practical classroom craft, assessment design, and study/teaching cheat sheets",
+        "Major education/policy shifts decoded into 1 clear visual (only when genuinely newsworthy)"
+      ]
     },
     {
       "day": "Friday",
-      "slot": "Proof, Milestones & Culture",
-      "pillar": "Real Build Proof, Product Releases & Partnerships (or IG-only Reel)",
-      "goal": "Trust & engagement — concrete proof of what Asmbly is building and shipping",
-      "benchmark": "26.3% ER on LI / 15.5% ER on IG (Alliance carousel); 42 reach on LI (610 exam papers); 80.5 avg reach on IG Reels",
-      "topics": [
-        "Concrete product milestones backed by real numbers (e.g., NIED Kinder-to-AS validated in Planner, 610 exam papers audited)",
-        "Product releases (using reserved Pinterest B10_2226 bento grid)",
-        "Ecosystem news & partnerships (e.g., African EdTech Alliance)",
-        "Short relatable IG-only Reels (never repost raw vertical video to LinkedIn)"
-      ],
-      "format": "Pinterest-matched visual proof card, carousel, or IG-only Reel"
+      "slot": "Real Proof, Milestones or Relatable Reel",
+      "goal": "Authority, trust & discovery — earned product proof or high-completion short video",
+      "formats": [
+        "Real build-in-public proof with hard numbers (e.g., 610 exam papers audited, NIED Kinder-to-AS validated, partnerships) — only when earned",
+        "Product releases using reserved Pinterest B10_2226 bento grid",
+        "Short 10-25s relatable IG Reels with a <2s visual hook (IG only — never repost raw vertical video to LinkedIn)"
+      ]
     }
   ],
-  "banned_content": [
-    "Generic sentimental teacher quotes (averaged 9.6 reach during Dec 14-18)",
-    "Abstract SaaS/product slogans without concrete proof or numbers",
-    "Raw vertical video reposts on LinkedIn (averaged 4 reach)",
-    "Purple/lilac brand themes (strictly Asmbly Blue, except themed holidays)",
-    "Em-dashes or en-dashes in graphics or captions"
-  ],
-  "engagement_rules": {
-    "reason_to_follow_test": "Before creating any Wed/Fri post, verify: does this give teachers across Africa and beyond specific info, data, or a tool update they won't get elsewhere?",
-    "caption_trigger": "End Wed/Fri captions with one specific question or save-worthy cue to drive comments and saves."
-  }
+  "anti_patterns": [
+    "Forcing NIED or any single curriculum into posts when there is no natural story",
+    "Generic sentimental teacher quotes (collapsed to 7-11 reach on IG)",
+    "Single-image default when a carousel would earn 9x saves and 2-3x dwell time",
+    "External URLs in LinkedIn post body",
+    "Raw vertical video reposts on LinkedIn (4 avg reach)",
+    "Purple/lilac themes or em-dashes/en-dashes"
+  ]
 }
