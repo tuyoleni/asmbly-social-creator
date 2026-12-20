@@ -306,6 +306,7 @@ class BufferClient:
         assets: list[dict],
         mode: str = "shareNow",
         metadata: dict | None = None,
+        due_at: str | None = None,
     ) -> dict:
         mutation = """
 mutation CreatePost($input: CreatePostInput!) {
@@ -329,13 +330,16 @@ mutation CreatePost($input: CreatePostInput!) {
   }
 }
 """
+        effective_mode = "customScheduled" if (due_at and mode == "shareNow") else mode
         post_input: dict = {
             "channelId": channel_id,
             "text": text,
             "schedulingType": "automatic",
-            "mode": mode,
+            "mode": effective_mode,
             "assets": assets,
         }
+        if due_at:
+            post_input["dueAt"] = due_at
         if metadata:
             post_input["metadata"] = metadata
         variables = {"input": post_input}
@@ -354,8 +358,16 @@ mutation CreatePost($input: CreatePostInput!) {
         image_url: str,
         mode: str = "shareNow",
         metadata: dict | None = None,
+        due_at: str | None = None,
     ) -> dict:
-        return self._create_post(channel_id, text, [{"image": {"url": image_url}}], mode=mode, metadata=metadata)
+        return self._create_post(
+            channel_id,
+            text,
+            [{"image": {"url": image_url}}],
+            mode=mode,
+            metadata=metadata,
+            due_at=due_at,
+        )
 
     def publish_video_post(
         self,
@@ -365,9 +377,17 @@ mutation CreatePost($input: CreatePostInput!) {
         thumbnail_url: str | None = None,
         mode: str = "shareNow",
         metadata: dict | None = None,
+        due_at: str | None = None,
     ) -> dict:
         # Buffer rejects custom thumbnailUrl on social network video assets
-        return self._create_post(channel_id, text, [{"video": {"url": video_url}}], mode=mode, metadata=metadata)
+        return self._create_post(
+            channel_id,
+            text,
+            [{"video": {"url": video_url}}],
+            mode=mode,
+            metadata=metadata,
+            due_at=due_at,
+        )
 
 
 def main() -> int:
@@ -383,7 +403,8 @@ def main() -> int:
     parser.add_argument("--caption-file", type=Path, help="Path to matching .txt caption")
     parser.add_argument("--caption", type=str, help="Inline caption text")
     parser.add_argument("--platform", choices=["instagram", "linkedin", "both"], default="both")
-    parser.add_argument("--buffer-mode", choices=["shareNow", "addToQueue", "shareNext"], default="shareNow")
+    parser.add_argument("--buffer-mode", choices=["shareNow", "addToQueue", "shareNext", "customScheduled"], default="shareNow")
+    parser.add_argument("--due-at", type=str, default=None, help="ISO-8601 UTC timestamp for customScheduled posts (e.g. 2026-12-21T11:00:00Z)")
     parser.add_argument("--publish", action="store_true", help="Actually publish live (omit for safe dry-run)")
 
     args = parser.parse_args()
@@ -490,6 +511,7 @@ def main() -> int:
                             video_url=hosted_video_url,
                             mode=args.buffer_mode,
                             metadata=ig_meta,
+                            due_at=args.due_at,
                         )
                     else:
                         assert hosted_image_url is not None
@@ -499,6 +521,7 @@ def main() -> int:
                             image_url=hosted_image_url,
                             mode=args.buffer_mode,
                             metadata=ig_meta,
+                            due_at=args.due_at,
                         )
                 else:
                     channels = buffer.list_channels(ig_cfg["buffer_organization_id"])
@@ -509,6 +532,7 @@ def main() -> int:
                         "media_type": "REELS" if is_video else "IMAGE",
                         "channel": matched[0] if matched else None,
                         "buffer_mode": args.buffer_mode,
+                        "due_at": args.due_at,
                     }
             else:
                 if not composio:
@@ -554,6 +578,7 @@ def main() -> int:
                         text=li_caption,
                         video_url=hosted_li_video_url,
                         mode=args.buffer_mode,
+                        due_at=args.due_at,
                     )
                 else:
                     assert hosted_image_url is not None
@@ -562,6 +587,7 @@ def main() -> int:
                         text=li_caption,
                         image_url=hosted_image_url,
                         mode=args.buffer_mode,
+                        due_at=args.due_at,
                     )
             else:
                 channels = buffer.list_channels(li_cfg["buffer_organization_id"])
@@ -572,6 +598,7 @@ def main() -> int:
                     "media_type": "VIDEO" if is_video else "IMAGE",
                     "channel": matched[0] if matched else None,
                     "buffer_mode": args.buffer_mode,
+                    "due_at": args.due_at,
                 }
 
     if args.publish:
