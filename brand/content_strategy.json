@@ -1,5 +1,6 @@
 {
   "version": "2026-12-20",
+  "scope": "Africa-wide and global educators (Namibia, South Africa, Kenya, Zimbabwe, Nigeria, Ghana, Cambridge, IB, and beyond — never limited to Namibia only).",
   "cadence": {
     "posts_per_week": 3,
     "days": ["Monday", "Wednesday", "Friday"],
@@ -12,8 +13,8 @@
     {
       "day": "Monday",
       "slot": "Reach Engine",
-      "pillar": "Namibian & African Education Leaders",
-      "goal": "Discovery & shares — brings new Namibian teachers onto the page",
+      "pillar": "African & Global Education Leaders",
+      "goal": "Discovery & shares — brings new teachers and educators onto the page",
       "benchmark": "434 avg reach / 3.8 avg shares on IG (48.6% of total IG reach)",
       "format": "Asmbly official B&W portrait cutout quote card (high-res verified photo + verified quote)",
       "never": "Never use low-res cutouts or invented quotes"
@@ -21,13 +22,13 @@
     {
       "day": "Wednesday",
       "slot": "Reason to Follow (Exclusive Intel)",
-      "pillar": "Namibia Education & Curriculum Briefs (Only From Asmbly)",
-      "goal": "Follows, saves, and authority — useful verified info teachers cannot get summarized anywhere else",
+      "pillar": "Education, Curriculum & Policy Briefs (Only From Asmbly)",
+      "goal": "Follows, saves, and authority — practical, verified info educators cannot get summarized anywhere else",
       "benchmark": "59.8 avg reach on LI (4-10x higher than generic posts; #1 LI post at 124 reach)",
       "topics": [
-        "NIED syllabus updates, subject changes, and phase guides (Kinder / Pre-Primary to NSSCAS / AS)",
-        "MoEAC school standards, exam schedules, and policy changes decoded into 1 clear visual",
-        "Original Asmbly data & findings (e.g., exam-paper audits, syllabus validation findings, assessment patterns)"
+        "Curriculum & syllabus updates decoded across NIED, CAPS, CBC, ZIMSEC, NERDC, NaCCA, Cambridge, and IB",
+        "National & continental education policy shifts, exam changes, and research distilled into 1 sharp visual",
+        "Original Asmbly classroom & syllabus data (e.g., exam-paper audits, curriculum coverage patterns, validation findings)"
       ],
       "format": "Pinterest-matched editorial infographic, structured data visual, or multi-slide carousel"
     },
@@ -54,7 +55,7 @@
     "Em-dashes or en-dashes in graphics or captions"
   ],
   "engagement_rules": {
-    "reason_to_follow_test": "Before creating any Wed/Fri post, verify: does this give a Namibian teacher specific info, data, or a tool update they won't get elsewhere?",
+    "reason_to_follow_test": "Before creating any Wed/Fri post, verify: does this give teachers across Africa and beyond specific info, data, or a tool update they won't get elsewhere?",
     "caption_trigger": "End Wed/Fri captions with one specific question or save-worthy cue to drive comments and saves."
   }
 }
