@@ -64,10 +64,17 @@
     "viral-short-form-ideas",
     "viral-captions-and-ctas"
   ],
+  "production_rules": {
+    "quote_cards": "Globally or regionally recognizable faces only. Shoulders MUST NEVER be flat-cropped; AI-outpaint cropped shoulders before cutting out. Enforced automatically by scripts/render_quote.py --strict.",
+    "carousels": "Every carousel must be designed from a real multi-slide Pinterest carousel layout (cover -> progression -> CTA), never by cloning a single-post template.",
+    "tags_and_radar_mentions": "Always tag @withasmbly (#withasmbly + IG photo userTags + LinkedIn Asmbly URN) AND mention relevant radar organizations (e.g., @unesco, @unicef, @gpforeducation, @obamafoundation, @edtechhub, NIED / Ministry of Education) via brand/org_mentions.json."
+  },
   "anti_patterns": [
     "Fixed Mon/Wed/Fri pillar mapping that creates vertical column stripes on IG",
     "Forcing NIED or any single curriculum into posts without a natural story",
     "Generic sentimental teacher quotes (collapsed to 7-11 reach on IG)",
+    "Cloning a single-post layout 4 times instead of using a real Pinterest carousel structure",
+    "Flat-cropped shoulders or obscure faces on quote cards",
     "External URLs in LinkedIn post body (-60% reach)",
     "Raw vertical video reposts on LinkedIn (4 avg reach)",
     "Purple/lilac themes or em-dashes/en-dashes"

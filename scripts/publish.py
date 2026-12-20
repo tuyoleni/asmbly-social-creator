@@ -351,6 +351,25 @@ mutation CreatePost($input: CreatePostInput!) {
             return {"ok": True, "post": cp["post"]}
         return {"ok": False, "error": cp.get("message") or cp}
 
+    def _image_asset(self, url: str, user_tags: list[str] | None = None, alt_text: str = "") -> dict:
+        img_obj: dict = {"url": url}
+        if user_tags:
+            # Spread tags neatly along the lower third so they never stack
+            tags_payload = []
+            n = len(user_tags)
+            for idx, handle in enumerate(user_tags):
+                clean = handle.lstrip("@").strip()
+                if not clean:
+                    continue
+                x = round(0.25 + (0.5 * idx / max(1, n - 1)) if n > 1 else 0.5, 2)
+                tags_payload.append({"handle": clean, "x": x, "y": 0.85})
+            if tags_payload:
+                img_obj["metadata"] = {
+                    "altText": alt_text or "Asmbly editorial visual",
+                    "userTags": tags_payload,
+                }
+        return {"image": img_obj}
+
     def publish_image_post(
         self,
         channel_id: str,
@@ -359,11 +378,37 @@ mutation CreatePost($input: CreatePostInput!) {
         mode: str = "shareNow",
         metadata: dict | None = None,
         due_at: str | None = None,
+        user_tags: list[str] | None = None,
+        alt_text: str = "",
     ) -> dict:
         return self._create_post(
             channel_id,
             text,
-            [{"image": {"url": image_url}}],
+            [self._image_asset(image_url, user_tags=user_tags, alt_text=alt_text)],
+            mode=mode,
+            metadata=metadata,
+            due_at=due_at,
+        )
+
+    def publish_carousel_post(
+        self,
+        channel_id: str,
+        text: str,
+        image_urls: list[str],
+        mode: str = "shareNow",
+        metadata: dict | None = None,
+        due_at: str | None = None,
+        user_tags: list[str] | None = None,
+        alt_text: str = "",
+    ) -> dict:
+        assets = [
+            self._image_asset(u, user_tags=(user_tags if i == 0 else None), alt_text=alt_text)
+            for i, u in enumerate(image_urls)
+        ]
+        return self._create_post(
+            channel_id,
+            text,
+            assets,
             mode=mode,
             metadata=metadata,
             due_at=due_at,
@@ -390,12 +435,56 @@ mutation CreatePost($input: CreatePostInput!) {
         )
 
 
+ORG_MENTIONS_PATH = PROJECT_ROOT / "brand" / "org_mentions.json"
+
+
+def load_org_mentions() -> dict:
+    if ORG_MENTIONS_PATH.exists():
+        return json.loads(ORG_MENTIONS_PATH.read_text(encoding="utf-8"))
+    return {"default_instagram_tags": ["withasmbly"], "organizations": {}}
+
+
+def format_linkedin_caption_and_annotations(caption: str, mention_orgs: list[str], registry: dict) -> tuple[str, list[dict]]:
+    """Replace @ig handles with clean org names for LinkedIn and build native Buffer AnnotationInputLinkedIn entries."""
+    orgs = registry.get("organizations") or {}
+    text = caption
+    for org in orgs.values():
+        ig_h = org.get("instagram_handle")
+        name = org.get("name")
+        if ig_h and name:
+            text = text.replace(f"@{ig_h}", name).replace(f"@{ig_h.capitalize()}", name)
+    text = text.replace("@withasmbly", "Asmbly").replace("@WithAsmbly", "Asmbly")
+
+    annotations: list[dict] = []
+    keys = list(dict.fromkeys(["asmbly"] + list(mention_orgs or [])))
+    for key in keys:
+        org = orgs.get(key) or {}
+        li = org.get("linkedin") or {}
+        if not (li.get("id") and li.get("entity") and li.get("localizedName") and li.get("vanityName") and li.get("link")):
+            continue
+        needle = li["localizedName"]
+        pos = text.find(needle)
+        if pos >= 0:
+            annotations.append(
+                {
+                    "id": str(li["id"]),
+                    "entity": str(li["entity"]),
+                    "start": pos,
+                    "length": len(needle),
+                    "localizedName": str(li["localizedName"]),
+                    "vanityName": str(li["vanityName"]),
+                    "link": str(li["link"]),
+                }
+            )
+    return text, annotations
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Auto-publish Asmbly graphics or Reels to Instagram and LinkedIn.")
+    parser = argparse.ArgumentParser(description="Auto-publish Asmbly graphics, carousels, or Reels to Instagram and LinkedIn.")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="Path to brand/publishing.json")
     parser.add_argument("--status", action="store_true", help="Verify Instagram (Composio) and LinkedIn (Buffer) connections")
     parser.add_argument("--image", type=Path, help="Path to rendered PNG/JPG graphic")
-    parser.add_argument("--image-url", type=str, help="Optional already-hosted public HTTPS image URL")
+    parser.add_argument("--image-url", action="append", default=None, help="Hosted public HTTPS image URL (pass multiple times for a carousel)")
     parser.add_argument("--video", type=Path, help="Path to rendered 9:16 MP4 Instagram Reel")
     parser.add_argument("--linkedin-video", type=Path, help="Optional native 4:5 (1080x1350) MP4 video for LinkedIn feed")
     parser.add_argument("--thumb", type=Path, help="Optional JPEG cover thumbnail for video posts")
@@ -405,6 +494,9 @@ def main() -> int:
     parser.add_argument("--platform", choices=["instagram", "linkedin", "both"], default="both")
     parser.add_argument("--buffer-mode", choices=["shareNow", "addToQueue", "shareNext", "customScheduled"], default="shareNow")
     parser.add_argument("--due-at", type=str, default=None, help="ISO-8601 UTC timestamp for customScheduled posts (e.g. 2026-12-21T11:00:00Z)")
+    parser.add_argument("--tag-user", action="append", default=None, help="Instagram photo user tag handle without @ (repeatable; always includes withasmbly)")
+    parser.add_argument("--mention-org", action="append", default=None, help="Org key from brand/org_mentions.json to tag on IG and annotate on LinkedIn (repeatable)")
+    parser.add_argument("--alt-text", type=str, default="", help="Accessible alt text for image assets")
     parser.add_argument("--publish", action="store_true", help="Actually publish live (omit for safe dry-run)")
 
     args = parser.parse_args()
@@ -464,7 +556,11 @@ def main() -> int:
     # Upload media once when publishing live
     hosted_video_url: str | None = None
     hosted_li_video_url: str | None = None
-    hosted_image_url: str | None = args.image_url
+    hosted_image_urls: list[str] = list(args.image_url or [])
+    is_carousel = (not is_video) and len(hosted_image_urls) > 1
+    if is_carousel:
+        result["media_type"] = "carousel"
+        result["media_path"] = hosted_image_urls
     if is_video and args.publish:
         if not composio:
             print(json.dumps({"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY for video hosting"}, indent=2))
@@ -480,7 +576,7 @@ def main() -> int:
             hosted_li_video_url = li_up.get("url") or hosted_video_url
         else:
             hosted_li_video_url = hosted_video_url
-    elif not is_video and args.publish and not hosted_image_url:
+    elif not is_video and args.publish and not hosted_image_urls:
         if not composio:
             print(json.dumps({"ok": False, "error": "Missing COMPOSIO_CONSUMER_KEY for image hosting (or pass --image-url)"}, indent=2))
             return 1
@@ -489,10 +585,23 @@ def main() -> int:
         buf = io.BytesIO()
         img.save(buf, format="JPEG", quality=95, optimize=True)
         uploaded = composio.upload_file_to_workbench(buf.getvalue(), media_path.stem + ".jpg")
-        hosted_image_url = uploaded.get("url")
-        if not hosted_image_url:
+        url_up = uploaded.get("url")
+        if not url_up:
             print(json.dumps({"ok": False, "error": f"Image hosting failed: {uploaded}"}, indent=2))
             return 1
+        hosted_image_urls = [url_up]
+
+    org_registry = load_org_mentions()
+    orgs_map = org_registry.get("organizations") or {}
+    ig_user_tags: list[str] = list(org_registry.get("default_instagram_tags") or ["withasmbly"])
+    for key in (args.mention_org or []):
+        h = (orgs_map.get(key) or {}).get("instagram_handle")
+        if h and h not in ig_user_tags:
+            ig_user_tags.append(h)
+    for h in (args.tag_user or []):
+        clean = h.lstrip("@").strip()
+        if clean and clean not in ig_user_tags:
+            ig_user_tags.append(clean)
 
     for p in platforms:
         if p == "instagram":
@@ -502,7 +611,8 @@ def main() -> int:
                     result["platforms"]["instagram"] = {"ok": False, "error": "Missing BUFFER_API_KEY"}
                     continue
                 if args.publish:
-                    ig_meta = {"instagram": {"type": "reel" if is_video else "post", "shouldShareToFeed": True}}
+                    ig_post_type = "reel" if is_video else ("carousel" if is_carousel else "post")
+                    ig_meta = {"instagram": {"type": ig_post_type, "shouldShareToFeed": True}}
                     if is_video:
                         assert hosted_video_url is not None
                         result["platforms"]["instagram"] = buffer.publish_video_post(
@@ -513,15 +623,27 @@ def main() -> int:
                             metadata=ig_meta,
                             due_at=args.due_at,
                         )
-                    else:
-                        assert hosted_image_url is not None
-                        result["platforms"]["instagram"] = buffer.publish_image_post(
+                    elif is_carousel:
+                        result["platforms"]["instagram"] = buffer.publish_carousel_post(
                             channel_id=ig_cfg["buffer_channel_id"],
                             text=caption,
-                            image_url=hosted_image_url,
+                            image_urls=hosted_image_urls,
                             mode=args.buffer_mode,
                             metadata=ig_meta,
                             due_at=args.due_at,
+                            user_tags=ig_user_tags,
+                            alt_text=args.alt_text,
+                        )
+                    else:
+                        result["platforms"]["instagram"] = buffer.publish_image_post(
+                            channel_id=ig_cfg["buffer_channel_id"],
+                            text=caption,
+                            image_url=hosted_image_urls[0],
+                            mode=args.buffer_mode,
+                            metadata=ig_meta,
+                            due_at=args.due_at,
+                            user_tags=ig_user_tags,
+                            alt_text=args.alt_text,
                         )
                 else:
                     channels = buffer.list_channels(ig_cfg["buffer_organization_id"])
@@ -529,7 +651,8 @@ def main() -> int:
                     result["platforms"]["instagram"] = {
                         "ready": bool(matched),
                         "provider": "buffer",
-                        "media_type": "REELS" if is_video else "IMAGE",
+                        "media_type": "REELS" if is_video else ("CAROUSEL" if is_carousel else "IMAGE"),
+                        "user_tags": ig_user_tags,
                         "channel": matched[0] if matched else None,
                         "buffer_mode": args.buffer_mode,
                         "due_at": args.due_at,
@@ -568,8 +691,10 @@ def main() -> int:
                 result["platforms"]["linkedin"] = {"ok": False, "error": "Missing BUFFER_API_KEY"}
                 continue
             li_cfg = cfg["linkedin"]
-            # LinkedIn API does not auto-link plain-text Instagram @handles
-            li_caption = caption.replace("@withasmbly", "Asmbly").replace("@WithAsmbly", "Asmbly")
+            li_caption, li_annotations = format_linkedin_caption_and_annotations(
+                caption, args.mention_org or [], org_registry
+            )
+            li_meta = {"linkedin": {"annotations": li_annotations}} if li_annotations else None
             if args.publish:
                 if is_video:
                     assert hosted_li_video_url is not None
@@ -578,15 +703,25 @@ def main() -> int:
                         text=li_caption,
                         video_url=hosted_li_video_url,
                         mode=args.buffer_mode,
+                        metadata=li_meta,
+                        due_at=args.due_at,
+                    )
+                elif is_carousel:
+                    result["platforms"]["linkedin"] = buffer.publish_carousel_post(
+                        channel_id=li_cfg["buffer_channel_id"],
+                        text=li_caption,
+                        image_urls=hosted_image_urls,
+                        mode=args.buffer_mode,
+                        metadata=li_meta,
                         due_at=args.due_at,
                     )
                 else:
-                    assert hosted_image_url is not None
                     result["platforms"]["linkedin"] = buffer.publish_image_post(
                         channel_id=li_cfg["buffer_channel_id"],
                         text=li_caption,
-                        image_url=hosted_image_url,
+                        image_url=hosted_image_urls[0],
                         mode=args.buffer_mode,
+                        metadata=li_meta,
                         due_at=args.due_at,
                     )
             else:
@@ -595,7 +730,8 @@ def main() -> int:
                 result["platforms"]["linkedin"] = {
                     "ready": bool(matched),
                     "provider": "buffer",
-                    "media_type": "VIDEO" if is_video else "IMAGE",
+                    "media_type": "VIDEO" if is_video else ("CAROUSEL" if is_carousel else "IMAGE"),
+                    "annotations": li_annotations,
                     "channel": matched[0] if matched else None,
                     "buffer_mode": args.buffer_mode,
                     "due_at": args.due_at,

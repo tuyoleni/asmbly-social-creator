@@ -74,6 +74,49 @@ def extract_chroma_bw_cutout(src_path: Path, dst_png: Path) -> Path:
     return dst_png
 
 
+def validate_uncropped_shoulders(cutout_path: Path) -> list[str]:
+    """Detect flat vertical shoulder/arm cuts on the left or right edge of a portrait cutout.
+
+    Returns a list of QA issue strings; empty list means shoulders are naturally uncropped.
+    """
+    im = Image.open(cutout_path).convert("RGBA")
+    bbox = im.getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    w, h = im.size
+    if w < 10 or h < 10:
+        return ["Portrait cutout is too small."]
+    alpha = im.getchannel("A")
+    px = alpha.load()
+
+    def max_vertical_run(col_x: int) -> int:
+        best = cur = 0
+        for y in range(h):
+            if px[col_x, y] > 40:
+                cur += 1
+                if cur > best:
+                    best = cur
+            else:
+                cur = 0
+        return best
+
+    issues: list[str] = []
+    threshold = max(48, int(h * 0.12))
+    left_run = max(max_vertical_run(0), max_vertical_run(1), max_vertical_run(2))
+    right_run = max(max_vertical_run(w - 1), max_vertical_run(w - 2), max_vertical_run(w - 3))
+    if left_run >= threshold:
+        issues.append(
+            f"Left shoulder/arm appears flat-cropped ({left_run}px vertical wall / {h}px height). "
+            "Outpaint left shoulder with AI before cutting out."
+        )
+    if right_run >= threshold:
+        issues.append(
+            f"Right shoulder/arm appears flat-cropped ({right_run}px vertical wall / {h}px height). "
+            "Outpaint right shoulder with AI before cutting out."
+        )
+    return issues
+
+
 def build_quote_html(
     portrait_uri: str,
     quote_lines: list[str],
@@ -301,6 +344,8 @@ def main() -> int:
         else:
             cutout = args.portrait.resolve()
 
+        shoulder_issues = validate_uncropped_shoulders(cutout)
+
         html_doc = build_quote_html(
             portrait_uri=cutout.as_uri(),
             quote_lines=args.line,
@@ -323,6 +368,9 @@ def main() -> int:
             scale=2,
             caption=caption,
         )
+        if shoulder_issues:
+            res["qa"]["issues"].extend(shoulder_issues)
+            res["qa"]["ok"] = False
 
     print(json.dumps(res, indent=2))
     if args.strict and not res["qa"]["ok"]:

@@ -1,0 +1,66 @@
+{
+  "description": "Verified Instagram handles and LinkedIn organization metadata for native Buffer photo userTags and clickable LinkedIn organization annotations.",
+  "default_instagram_tags": ["withasmbly"],
+  "organizations": {
+    "asmbly": {
+      "name": "Asmbly",
+      "instagram_handle": "withasmbly",
+      "linkedin": {
+        "id": "145312735",
+        "entity": "urn:li:organization:145312735",
+        "localizedName": "Asmbly",
+        "vanityName": "withasmbly",
+        "link": "https://www.linkedin.com/company/withasmbly"
+      }
+    },
+    "unesco": {
+      "name": "UNESCO",
+      "instagram_handle": "unesco",
+      "linkedin": {
+        "localizedName": "UNESCO",
+        "vanityName": "unesco",
+        "link": "https://www.linkedin.com/company/unesco"
+      }
+    },
+    "unicef": {
+      "name": "UNICEF",
+      "instagram_handle": "unicef",
+      "linkedin": {
+        "localizedName": "UNICEF",
+        "vanityName": "unicef",
+        "link": "https://www.linkedin.com/company/unicef"
+      }
+    },
+    "gpe": {
+      "name": "Global Partnership for Education",
+      "instagram_handle": "gpforeducation",
+      "linkedin": {
+        "localizedName": "Global Partnership for Education",
+        "vanityName": "global-partnership-for-education",
+        "link": "https://www.linkedin.com/company/global-partnership-for-education"
+      }
+    },
+    "obama_foundation": {
+      "name": "Obama Foundation",
+      "instagram_handle": "obamafoundation",
+      "linkedin": {
+        "localizedName": "Obama Foundation",
+        "vanityName": "obama-foundation",
+        "link": "https://www.linkedin.com/company/obama-foundation"
+      }
+    },
+    "barack_obama": {
+      "name": "Barack Obama",
+      "instagram_handle": "barackobama"
+    },
+    "edtech_hub": {
+      "name": "EdTech Hub",
+      "instagram_handle": "edtechhub",
+      "linkedin": {
+        "localizedName": "EdTech Hub",
+        "vanityName": "edtechhub",
+        "link": "https://www.linkedin.com/company/edtechhub"
+      }
+    }
+  }
+}
