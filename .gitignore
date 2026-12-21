@@ -6,3 +6,6 @@ __pycache__/
 .composio_consumer_key
 .DS_Store
 /tmp/
+node_modules/
+reels/projects/*/out/
+reels/projects/*/voice/stems/
