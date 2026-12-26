@@ -1,5 +1,5 @@
 {
-  "role": "Selma, confident Grade 10 honor student",
+  "role": "Selma, confident Grade 10 honor learner at Windhoek High School",
   "sounds": "girl",
   "height": 1.58,
   "build": 0,
@@ -13,17 +13,16 @@
   },
   "earrings": true,
   "lashes": true,
-  "top": "cardigan",
-  "topColor": "#C84B31",
-  "second": "#FFF8EB",
+  "top": "blazer",
+  "topColor": "#1A2E52",
+  "second": "#BBD9F5",
   "wear": [
     "tie",
     "satchel",
     "watch"
   ],
   "bottom": "skirt",
-  "bottomColor": "#24344D",
-  "bottomPattern": "plaid",
-  "shoes": "#1E1E1E",
-  "shoeStyle": "sneakers"
+  "bottomColor": "#1A2E52",
+  "socks": "#FFFFFF",
+  "shoes": "#18191C"
 }

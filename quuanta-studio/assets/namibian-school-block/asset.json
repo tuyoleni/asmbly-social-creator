@@ -1,0 +1,32 @@
+{
+  "name": "namibian-school-block",
+  "title": "Two-storey Namibian high school building",
+  "tags": [
+    "building",
+    "school",
+    "namibia",
+    "windhoek"
+  ],
+  "marks": [
+    "two-storey plastered classroom block with covered ground colonnade and upper walkway",
+    "white and olive-green (Jan Jonker style) or maroon and mustard-yellow themes",
+    "multi-pane steel classroom windows, pitched corrugated tin roof, and optional painted gable sign wall with school crest and Namibian flag"
+  ],
+  "props": {
+    "p": [0, 0, 0],
+    "theme": "green",
+    "schoolName": "KHOMAS HIGH SCHOOL",
+    "gable": false
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 88,
+  "history": [
+    {
+      "version": 1,
+      "by": "asmbly",
+      "date": "2026-12-26",
+      "change": "authentic Namibian 2-storey school block modeled on Windhoek high schools"
+    }
+  ]
+}

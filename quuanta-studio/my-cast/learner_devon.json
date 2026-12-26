@@ -1,5 +1,5 @@
 {
-  "role": "Devon, athletic Grade 11 prefect & sports captain",
+  "role": "Devon, athletic Grade 11 prefect at Windhoek High School",
   "sounds": "boy",
   "height": 1.68,
   "build": 1,
@@ -13,10 +13,10 @@
     "color": "#261B14"
   },
   "top": "blazer",
-  "topColor": "#1E3A5F",
+  "topColor": "#1A2E52",
   "pattern": "stripes",
-  "print": "#D4A024",
-  "second": "#FFFFFF",
+  "print": "#D4A638",
+  "second": "#BBD9F5",
   "wear": [
     "tie",
     "medal",
@@ -24,7 +24,6 @@
     "watch"
   ],
   "bottom": "trousers",
-  "bottomColor": "#334155",
-  "shoes": "#1A1A1A",
-  "shoeStyle": "sneakers"
+  "bottomColor": "#6B727C",
+  "shoes": "#18191C"
 }

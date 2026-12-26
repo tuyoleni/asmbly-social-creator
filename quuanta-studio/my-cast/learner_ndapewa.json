@@ -1,5 +1,5 @@
 {
-  "role": "Ndapewa, quiet bookworm Grade 7 reader",
+  "role": "Ndapewa, quiet bookworm Grade 8 learner at Windhoek High School",
   "sounds": "girl",
   "height": 1.48,
   "build": 0,
@@ -14,17 +14,15 @@
   },
   "glasses": "round",
   "lashes": true,
-  "top": "sweater",
-  "topColor": "#52A882",
-  "pattern": "knit",
-  "print": "#3B8C68",
-  "second": "#FFFFFF",
+  "top": "uniform",
+  "topColor": "#BBD9F5",
+  "second": "#1A2E52",
   "wear": [
-    "scarf",
+    "tie",
     "backpack"
   ],
   "bottom": "skirt",
-  "bottomColor": "#24344D",
-  "shoes": "#2E2E2E",
-  "shoeStyle": "sneakers"
+  "bottomColor": "#1A2E52",
+  "socks": "#FFFFFF",
+  "shoes": "#18191C"
 }

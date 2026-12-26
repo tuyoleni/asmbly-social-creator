@@ -1,0 +1,30 @@
+{
+  "name": "namibian-flagpole",
+  "title": "Namibian school courtyard flagpole",
+  "tags": [
+    "school",
+    "namibia",
+    "flag",
+    "landmark"
+  ],
+  "marks": [
+    "tall galvanized steel flagpole on a concrete plinth base",
+    "rippling Namibian national flag with 12-ray gold sun, white-fimbriated red diagonal, blue hoist, and green fly"
+  ],
+  "props": {
+    "p": [0, 0, 0],
+    "height": 7.2,
+    "flag": true
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 86,
+  "history": [
+    {
+      "version": 1,
+      "by": "asmbly",
+      "date": "2026-12-26",
+      "change": "school courtyard flagpole with rippling Namibian flag"
+    }
+  ]
+}

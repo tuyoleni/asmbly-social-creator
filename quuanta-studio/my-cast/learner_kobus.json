@@ -1,5 +1,5 @@
 {
-  "role": "Kobus, playful creative Grade 8 class clown",
+  "role": "Kobus, playful creative Grade 8 learner at Windhoek High School",
   "sounds": "boy",
   "height": 1.54,
   "build": 1,
@@ -13,18 +13,16 @@
     "style": "curly",
     "color": "#B84A24"
   },
-  "hat": "beanie",
-  "hatColor": "#E05A3F",
-  "top": "bomber",
-  "topColor": "#2A6F68",
-  "second": "#F8FAFC",
+  "top": "uniform",
+  "topColor": "#BBD9F5",
+  "second": "#1A2E52",
   "wear": [
+    "tie",
     "backpack",
-    "patches",
     "watch"
   ],
-  "bottom": "cargo",
-  "bottomColor": "#475569",
-  "shoes": "#E05A3F",
-  "shoeStyle": "sneakers"
+  "bottom": "shorts",
+  "bottomColor": "#6B727C",
+  "socks": "#7A828C",
+  "shoes": "#18191C"
 }

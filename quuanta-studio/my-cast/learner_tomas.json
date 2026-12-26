@@ -1,7 +1,7 @@
 {
-  "role": "Tomas, curious Grade 5 explorer",
+  "role": "Tomas, curious Grade 8 learner at Windhoek High School",
   "sounds": "boy",
-  "height": 1.42,
+  "height": 1.44,
   "build": 0,
   "skin": "#8C593A",
   "face": {
@@ -13,15 +13,15 @@
     "color": "#1B1614"
   },
   "top": "uniform",
-  "topColor": "#DCEBFA",
-  "second": "#266DF0",
+  "topColor": "#BBD9F5",
+  "second": "#1A2E52",
   "wear": [
     "tie",
     "backpack",
     "watch"
   ],
   "bottom": "shorts",
-  "bottomColor": "#24344D",
-  "shoes": "#266DF0",
-  "shoeStyle": "sneakers"
+  "bottomColor": "#6B727C",
+  "socks": "#7A828C",
+  "shoes": "#18191C"
 }
