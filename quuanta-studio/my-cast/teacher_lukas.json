@@ -1,0 +1,22 @@
+{
+  "role": "Mr. Lukas, veteran history teacher",
+  "sounds": "man",
+  "height": 1.74,
+  "build": 2,
+  "skin": "#9A6644",
+  "face": {
+    "wide": 1.05,
+    "lines": true
+  },
+  "hair": {
+    "style": "curly",
+    "color": "#6E6A66"
+  },
+  "beard": "full",
+  "top": "jacket",
+  "topColor": "#6B705C",
+  "second": "#F5EBDC",
+  "bottom": "trousers",
+  "bottomColor": "#3D3A36",
+  "shoes": "#2B2118"
+}

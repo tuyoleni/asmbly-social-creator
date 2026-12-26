@@ -1,0 +1,21 @@
+{
+  "role": "Devon, athletic Grade 11 prefect",
+  "sounds": "boy",
+  "height": 1.68,
+  "build": 1,
+  "skin": "#B37D54",
+  "face": {
+    "jaw": 1.04,
+    "brows": 1.08
+  },
+  "hair": {
+    "style": "fade",
+    "color": "#261B14"
+  },
+  "top": "jacket",
+  "topColor": "#1E3A5F",
+  "second": "#FFFFFF",
+  "bottom": "trousers",
+  "bottomColor": "#334155",
+  "shoes": "#1A1A1A"
+}

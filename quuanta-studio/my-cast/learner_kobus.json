@@ -1,0 +1,22 @@
+{
+  "role": "Kobus, playful creative Grade 8 learner",
+  "sounds": "boy",
+  "height": 1.54,
+  "build": 1,
+  "skin": "#EBC3A4",
+  "face": {
+    "wide": 1.02,
+    "freckles": true,
+    "eyes": 1.1
+  },
+  "hair": {
+    "style": "curly",
+    "color": "#9E4B28"
+  },
+  "top": "tee",
+  "topColor": "#F8FAFC",
+  "second": "#266DF0",
+  "bottom": "shorts",
+  "bottomColor": "#475569",
+  "shoes": "#262626"
+}

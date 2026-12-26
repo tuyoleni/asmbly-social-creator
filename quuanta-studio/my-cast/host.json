@@ -1,0 +1,26 @@
+{
+  "role": "Nangula, Asmbly host & warm Namibian educator",
+  "sounds": "woman",
+  "height": 1.68,
+  "build": 1,
+  "skin": "#7A4B2E",
+  "face": {
+    "wide": 1.0,
+    "jaw": 0.92,
+    "eyes": 1.08,
+    "brows": 1.05
+  },
+  "hair": {
+    "style": "braids",
+    "color": "#1E1815"
+  },
+  "glasses": "round",
+  "earrings": true,
+  "lashes": true,
+  "top": "shirt",
+  "topColor": "#266DF0",
+  "second": "#FAF9F7",
+  "bottom": "trousers",
+  "bottomColor": "#1F2A38",
+  "shoes": "#2E2520"
+}

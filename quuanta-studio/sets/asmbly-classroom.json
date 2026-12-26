@@ -1,0 +1,107 @@
+{
+  "from": "classroom",
+  "sky": [
+    "#CFE6FA",
+    "#FFF5DF"
+  ],
+  "sun": {
+    "from": [
+      0.65,
+      0.72,
+      0.85
+    ],
+    "color": "#FFE4B5",
+    "power": 2.4,
+    "soft": 1.6
+  },
+  "change": [
+    {
+      "use": "room",
+      "n": 1,
+      "props": {
+        "w": 6.4,
+        "d": 5.6,
+        "h": 2.9,
+        "wall": "#F7ECD4",
+        "floor": "tiles",
+        "windows": 2,
+        "door": true,
+        "ceiling": true,
+        "accent": "#DCE9F7"
+      }
+    },
+    {
+      "use": "whiteboard",
+      "n": 1,
+      "at": [
+        0.0,
+        -1.65
+      ],
+      "props": {
+        "lines": [
+          "GRADE 8 MATHS",
+          "NIED Term 1",
+          "12 x 8 = 96",
+          "Group Work"
+        ]
+      }
+    },
+    {
+      "use": "desk",
+      "n": 1,
+      "at": [
+        -1.8,
+        -1.15
+      ],
+      "turn": 15,
+      "props": {
+        "color": "#B98652"
+      }
+    },
+    {
+      "use": "bookshelf",
+      "n": 1,
+      "at": [
+        -2.35,
+        -1.45
+      ],
+      "turn": 25
+    },
+    {
+      "use": "bookshelf",
+      "n": 2,
+      "at": [
+        2.25,
+        -1.45
+      ],
+      "turn": -25,
+      "props": {
+        "seed": 3
+      }
+    },
+    {
+      "use": "pot-plant",
+      "n": 1,
+      "at": [
+        1.85,
+        -1.35
+      ]
+    }
+  ],
+  "items": [
+    {
+      "use": "acacia-tree",
+      "at": [
+        -2.5,
+        -5.5
+      ]
+    },
+    {
+      "use": "acacia-tree",
+      "at": [
+        2.8,
+        -6.0
+      ]
+    }
+  ]
+}

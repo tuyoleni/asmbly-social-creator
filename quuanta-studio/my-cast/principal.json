@@ -1,0 +1,23 @@
+{
+  "role": "Mr. Shikongo, wise school principal",
+  "sounds": "man",
+  "height": 1.8,
+  "build": 2,
+  "skin": "#73442A",
+  "face": {
+    "wide": 1.06,
+    "lines": true
+  },
+  "hair": {
+    "style": "balding",
+    "color": "#5C5B58"
+  },
+  "beard": "moustache",
+  "glasses": "square",
+  "top": "suit",
+  "topColor": "#2C3E50",
+  "second": "#FAF9F7",
+  "bottom": "trousers",
+  "bottomColor": "#2C3E50",
+  "shoes": "#1C1917"
+}

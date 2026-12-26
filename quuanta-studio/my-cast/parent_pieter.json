@@ -1,0 +1,22 @@
+{
+  "role": "Uncle Pieter, supportive dad & workshop owner",
+  "sounds": "man",
+  "height": 1.81,
+  "build": 1,
+  "skin": "#C89672",
+  "face": {
+    "jaw": 1.06
+  },
+  "hair": {
+    "style": "short",
+    "color": "#4A3525"
+  },
+  "beard": "stubble",
+  "hat": "cap",
+  "top": "shirt",
+  "topColor": "#B89B72",
+  "second": "#EFE7DA",
+  "bottom": "trousers",
+  "bottomColor": "#3B4A5A",
+  "shoes": "#3D2B1F"
+}

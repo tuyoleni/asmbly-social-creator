@@ -1,0 +1,23 @@
+{
+  "role": "Ndapewa, quiet bookworm Grade 7 learner",
+  "sounds": "girl",
+  "height": 1.48,
+  "build": 0,
+  "skin": "#7E4E32",
+  "face": {
+    "wide": 0.96,
+    "eyes": 1.12
+  },
+  "hair": {
+    "style": "locs",
+    "color": "#1C1613"
+  },
+  "glasses": "round",
+  "lashes": true,
+  "top": "vest",
+  "topColor": "#52A882",
+  "second": "#FFFFFF",
+  "bottom": "skirt",
+  "bottomColor": "#24344D",
+  "shoes": "#1E1E1E"
+}

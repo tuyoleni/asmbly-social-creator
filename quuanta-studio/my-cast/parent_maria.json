@@ -1,0 +1,23 @@
+{
+  "role": "Meme Maria, warm mother & community elder",
+  "sounds": "woman",
+  "height": 1.65,
+  "build": 1,
+  "skin": "#845033",
+  "face": {
+    "wide": 1.03
+  },
+  "hair": {
+    "style": "scarf",
+    "color": "#C84B31"
+  },
+  "earrings": true,
+  "lashes": true,
+  "top": "dress",
+  "topColor": "#2E7A5A",
+  "pattern": "kitenge",
+  "print": "#F3CD56",
+  "bottom": "skirt",
+  "bottomColor": "#2E7A5A",
+  "shoes": "#4A3222"
+}

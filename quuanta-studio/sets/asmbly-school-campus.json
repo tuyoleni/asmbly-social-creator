@@ -1,0 +1,160 @@
+{
+  "name": "asmbly-school-campus",
+  "title": "Namibian school campus exterior",
+  "tags": [
+    "school",
+    "outside",
+    "namibia",
+    "day"
+  ],
+  "sky": [
+    "#7FB2E6",
+    "#FFF0CC"
+  ],
+  "sun": {
+    "from": [
+      0.72,
+      0.58,
+      0.78
+    ],
+    "color": "#FFE2AC",
+    "power": 2.8,
+    "soft": 1.4
+  },
+  "haze": {
+    "color": "#F7E6C4",
+    "near": 32,
+    "far": 120
+  },
+  "camera": {
+    "from": [
+      0.0,
+      1.55,
+      5.2
+    ],
+    "at": [
+      0.0,
+      1.15,
+      -1.5
+    ],
+    "fov": 42
+  },
+  "ground": [
+    {
+      "kind": "sand",
+      "size": [
+        140,
+        120
+      ],
+      "color": "#D6A972"
+    },
+    {
+      "kind": "plain",
+      "size": [
+        18,
+        12
+      ],
+      "color": "#C9B99F",
+      "soft": true
+    }
+  ],
+  "items": [
+    {
+      "use": "gabled-house",
+      "at": [
+        -4.4,
+        -6.2
+      ],
+      "turn": 6,
+      "size": 1.15
+    },
+    {
+      "use": "block-house",
+      "at": [
+        2.2,
+        -5.6
+      ],
+      "turn": -5,
+      "size": 1.25,
+      "props": {
+        "col": "#F2DFC1",
+        "roof": 1,
+        "i": 2
+      }
+    },
+    {
+      "use": "block-house",
+      "at": [
+        7.5,
+        -5.0
+      ],
+      "turn": -18,
+      "size": 1.2,
+      "props": {
+        "col": "#EBC999",
+        "roof": 1,
+        "i": 3
+      }
+    },
+    {
+      "use": "bench",
+      "at": [
+        -2.2,
+        -1.9
+      ],
+      "turn": 16
+    },
+    {
+      "use": "bench",
+      "at": [
+        2.3,
+        -1.8
+      ],
+      "turn": -18
+    },
+    {
+      "use": "iron-fence",
+      "at": [
+        -9.0,
+        -7.8
+      ],
+      "row": {
+        "n": 6,
+        "step": [
+          3.6,
+          0
+        ]
+      }
+    },
+    {
+      "use": "water-tank",
+      "at": [
+        6.2,
+        -6.6
+      ]
+    },
+    {
+      "use": "acacia-tree",
+      "at": [
+        -5.8,
+        -4.2
+      ],
+      "size": 1.2,
+      "props": {
+        "seed": 2
+      }
+    },
+    {
+      "use": "acacia-tree",
+      "at": [
+        5.0,
+        -4.4
+      ],
+      "turn": 45,
+      "size": 1.2,
+      "props": {
+        "seed": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "from": "living-room",
+  "remove": [
+    "beer-can",
+    "cash-bundle",
+    "sauce-jar"
+  ]
+}

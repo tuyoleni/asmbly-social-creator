@@ -1,0 +1,23 @@
+{
+  "role": "Mr. Tangi, energetic maths teacher",
+  "sounds": "man",
+  "height": 1.78,
+  "build": 1,
+  "skin": "#6A3E25",
+  "face": {
+    "jaw": 1.02,
+    "brows": 1.1
+  },
+  "hair": {
+    "style": "fade",
+    "color": "#1A1614"
+  },
+  "beard": "short",
+  "glasses": "square",
+  "top": "vest",
+  "topColor": "#D4A024",
+  "second": "#FAF9F7",
+  "bottom": "trousers",
+  "bottomColor": "#2C3542",
+  "shoes": "#3B281E"
+}

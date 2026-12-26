@@ -1,0 +1,21 @@
+{
+  "role": "Selma, confident Grade 10 learner",
+  "sounds": "girl",
+  "height": 1.58,
+  "build": 0,
+  "skin": "#56301C",
+  "face": {
+    "eyes": 1.12
+  },
+  "hair": {
+    "style": "afro",
+    "color": "#1A1512"
+  },
+  "lashes": true,
+  "top": "shirt",
+  "topColor": "#FFF4D6",
+  "second": "#1E4E8C",
+  "bottom": "skirt",
+  "bottomColor": "#24344D",
+  "shoes": "#1E1E1E"
+}

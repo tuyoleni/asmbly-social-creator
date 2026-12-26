@@ -1,0 +1,21 @@
+{
+  "role": "Tomas, curious Grade 5 learner",
+  "sounds": "boy",
+  "height": 1.42,
+  "build": 0,
+  "skin": "#8C593A",
+  "face": {
+    "wide": 1.04,
+    "eyes": 1.15
+  },
+  "hair": {
+    "style": "short",
+    "color": "#1B1614"
+  },
+  "top": "shirt",
+  "topColor": "#EBF2FF",
+  "second": "#266DF0",
+  "bottom": "shorts",
+  "bottomColor": "#24344D",
+  "shoes": "#1E1E1E"
+}
