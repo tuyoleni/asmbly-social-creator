@@ -72,7 +72,7 @@ const Model: React.FC<{ p?: V3; ridge?: boolean; tufts?: boolean }> = ({
       // Cluster along left/right edges & back verge so center tarmac stays clean
       const side = i % 2 === 0 ? -1 : 1;
       const x = side * (4.6 + rnd(i * 11 + 1) * 14.0);
-      const z = 4.0 - rnd(i * 17 + 3) * 18.0;
+      const z = -2.5 - rnd(i * 17 + 3) * 16.0;
       const s = 0.65 + rnd(i * 23 + 5) * 0.9;
       dummy.position.set(x, 0, z);
       dummy.rotation.set((rnd(i * 7) - 0.5) * 0.35, rnd(i * 13) * Math.PI * 2, (rnd(i * 19) - 0.5) * 0.35);
