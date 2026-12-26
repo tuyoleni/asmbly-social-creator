@@ -1,0 +1,32 @@
+{
+  "name": "windhoek-hills",
+  "title": "Displaced Khomas Hochland hills and instanced Namibian grass tufts",
+  "tags": [
+    "landscape",
+    "namibia",
+    "windhoek",
+    "mountains",
+    "grass"
+  ],
+  "marks": [
+    "multi-octave displaced Khomas Hochland / Auas mountain ridge along the Windhoek horizon",
+    "procedural ochre rock and dry sage bushveld vertex shading",
+    "single-draw-call InstancedMesh Namibian grass tufts and pebbles along courtyard edges"
+  ],
+  "props": {
+    "p": [0, 0, 0],
+    "ridge": true,
+    "tufts": true
+  },
+  "onGround": true,
+  "version": 1,
+  "score": 89,
+  "history": [
+    {
+      "version": 1,
+      "by": "asmbly",
+      "date": "2026-12-26",
+      "change": "displaced Windhoek mountain horizon and instanced Namibian grass tufts"
+    }
+  ]
+}

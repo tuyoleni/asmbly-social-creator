@@ -36,6 +36,17 @@
       "props": {
         "seed": 4
       }
+    },
+    {
+      "use": "windhoek-hills",
+      "at": [
+        0,
+        0
+      ],
+      "props": {
+        "ridge": true,
+        "tufts": true
+      }
     }
   ]
 }

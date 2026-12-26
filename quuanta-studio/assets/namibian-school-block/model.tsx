@@ -312,12 +312,14 @@ const Model: React.FC<{
   schoolName?: string;
   motto?: string;
   gable?: boolean;
+  lit?: boolean;
 }> = ({
   p = [0, 0, 0],
   theme = 'green',
   schoolName = 'WINDHOEK HIGH SCHOOL',
   motto = 'WINDHOEK HIGH SCHOOL · EXCELLENCE & INTEGRITY',
   gable = false,
+  lit = false,
 }) => {
   const isGreen = theme !== 'maroon';
   const W = 14.8, D = 6.2, H = 6.7;
@@ -346,8 +348,20 @@ const Model: React.FC<{
   const pillarBot = lowerWall;
   const plinth = tm(K + 'plinth', concreteT(), { rough: 0.93, rep: [3, 1], bump: 1.8 });
   const roofMat = tm(K + 'tin', roofTinT('#B5C0C8'), { rough: 0.42, metal: 0.42, rep: [3.2, 1], noBump: true });
-  const winMatA = tm(K + 'wA_' + theme, schoolWindowT(frameHex, 0), { rough: 0.12, metal: 0.45, env: 2.4, noBump: true });
-  const winMatB = tm(K + 'wB_' + theme, schoolWindowT(frameHex, 1), { rough: 0.12, metal: 0.45, env: 2.4, noBump: true });
+  const winMatA = tm(
+    K + 'wA_' + theme + '_' + lit,
+    schoolWindowT(frameHex, 0),
+    lit
+      ? { color: '#FFE4A8', emissive: '#FFBA4A', emi: 1.35, rough: 0.25, noBump: true }
+      : { rough: 0.12, metal: 0.45, env: 2.4, noBump: true }
+  );
+  const winMatB = tm(
+    K + 'wB_' + theme + '_' + lit,
+    schoolWindowT(frameHex, 1),
+    lit
+      ? { color: '#FFE4A8', emissive: '#FFBA4A', emi: 1.15, rough: 0.25, noBump: true }
+      : { rough: 0.12, metal: 0.45, env: 2.4, noBump: true }
+  );
   const darkCorridor = col('#242C24', 0.95, 0.02);
   const doorMat = col('#6A4228', 0.78, 0.05);
   const visionMat = tm(K + 'vis_' + motto, visionBannerT(motto), { rough: 0.85, noBump: true });
