@@ -1,5 +1,5 @@
 {
-  "role": "Ndapewa, quiet bookworm Grade 7 learner",
+  "role": "Ndapewa, quiet bookworm Grade 7 reader",
   "sounds": "girl",
   "height": 1.48,
   "build": 0,
@@ -14,10 +14,17 @@
   },
   "glasses": "round",
   "lashes": true,
-  "top": "vest",
+  "top": "sweater",
   "topColor": "#52A882",
+  "pattern": "knit",
+  "print": "#3B8C68",
   "second": "#FFFFFF",
+  "wear": [
+    "scarf",
+    "backpack"
+  ],
   "bottom": "skirt",
   "bottomColor": "#24344D",
-  "shoes": "#1E1E1E"
+  "shoes": "#2E2E2E",
+  "shoeStyle": "sneakers"
 }

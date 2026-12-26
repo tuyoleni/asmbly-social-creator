@@ -1,5 +1,5 @@
 {
-  "role": "Kobus, playful creative Grade 8 learner",
+  "role": "Kobus, playful creative Grade 8 class clown",
   "sounds": "boy",
   "height": 1.54,
   "build": 1,
@@ -11,12 +11,20 @@
   },
   "hair": {
     "style": "curly",
-    "color": "#9E4B28"
+    "color": "#B84A24"
   },
-  "top": "tee",
-  "topColor": "#F8FAFC",
-  "second": "#266DF0",
-  "bottom": "shorts",
+  "hat": "beanie",
+  "hatColor": "#E05A3F",
+  "top": "bomber",
+  "topColor": "#2A6F68",
+  "second": "#F8FAFC",
+  "wear": [
+    "backpack",
+    "patches",
+    "watch"
+  ],
+  "bottom": "cargo",
   "bottomColor": "#475569",
-  "shoes": "#262626"
+  "shoes": "#E05A3F",
+  "shoeStyle": "sneakers"
 }

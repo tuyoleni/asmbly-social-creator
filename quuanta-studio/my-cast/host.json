@@ -17,10 +17,16 @@
   "glasses": "round",
   "earrings": true,
   "lashes": true,
-  "top": "shirt",
+  "top": "blazer",
   "topColor": "#266DF0",
   "second": "#FAF9F7",
+  "wear": [
+    "lanyard",
+    "necklace",
+    "watch"
+  ],
   "bottom": "trousers",
   "bottomColor": "#1F2A38",
-  "shoes": "#2E2520"
+  "shoes": "#2E2520",
+  "shoeStyle": "heels"
 }

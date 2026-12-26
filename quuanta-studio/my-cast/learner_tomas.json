@@ -1,5 +1,5 @@
 {
-  "role": "Tomas, curious Grade 5 learner",
+  "role": "Tomas, curious Grade 5 explorer",
   "sounds": "boy",
   "height": 1.42,
   "build": 0,
@@ -12,10 +12,16 @@
     "style": "short",
     "color": "#1B1614"
   },
-  "top": "shirt",
-  "topColor": "#EBF2FF",
+  "top": "uniform",
+  "topColor": "#DCEBFA",
   "second": "#266DF0",
+  "wear": [
+    "tie",
+    "backpack",
+    "watch"
+  ],
   "bottom": "shorts",
   "bottomColor": "#24344D",
-  "shoes": "#1E1E1E"
+  "shoes": "#266DF0",
+  "shoeStyle": "sneakers"
 }

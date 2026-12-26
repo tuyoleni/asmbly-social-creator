@@ -14,10 +14,18 @@
   },
   "beard": "short",
   "glasses": "square",
-  "top": "vest",
-  "topColor": "#D4A024",
+  "top": "cardigan",
+  "topColor": "#D49B27",
+  "pattern": "knit",
+  "print": "#B8801A",
   "second": "#FAF9F7",
+  "wear": [
+    "tie",
+    "pen",
+    "watch"
+  ],
   "bottom": "trousers",
   "bottomColor": "#2C3542",
-  "shoes": "#3B281E"
+  "shoes": "#4A2E1B",
+  "shoeStyle": "boots"
 }

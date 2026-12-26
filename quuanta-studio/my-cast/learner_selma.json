@@ -1,5 +1,5 @@
 {
-  "role": "Selma, confident Grade 10 learner",
+  "role": "Selma, confident Grade 10 honor student",
   "sounds": "girl",
   "height": 1.58,
   "build": 0,
@@ -11,11 +11,19 @@
     "style": "afro",
     "color": "#1A1512"
   },
+  "earrings": true,
   "lashes": true,
-  "top": "shirt",
-  "topColor": "#FFF4D6",
-  "second": "#1E4E8C",
+  "top": "cardigan",
+  "topColor": "#C84B31",
+  "second": "#FFF8EB",
+  "wear": [
+    "tie",
+    "satchel",
+    "watch"
+  ],
   "bottom": "skirt",
   "bottomColor": "#24344D",
-  "shoes": "#1E1E1E"
+  "bottomPattern": "plaid",
+  "shoes": "#1E1E1E",
+  "shoeStyle": "sneakers"
 }

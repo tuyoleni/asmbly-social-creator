@@ -13,10 +13,19 @@
     "color": "#6E6A66"
   },
   "beard": "full",
-  "top": "jacket",
+  "glasses": "round",
+  "top": "waistcoat",
   "topColor": "#6B705C",
+  "pattern": "plaid",
+  "print": "#4F5443",
   "second": "#F5EBDC",
+  "wear": [
+    "bowtie",
+    "satchel",
+    "watch"
+  ],
   "bottom": "trousers",
   "bottomColor": "#3D3A36",
-  "shoes": "#2B2118"
+  "shoes": "#2B2118",
+  "shoeStyle": "boots"
 }

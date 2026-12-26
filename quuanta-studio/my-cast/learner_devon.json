@@ -1,5 +1,5 @@
 {
-  "role": "Devon, athletic Grade 11 prefect",
+  "role": "Devon, athletic Grade 11 prefect & sports captain",
   "sounds": "boy",
   "height": 1.68,
   "build": 1,
@@ -12,10 +12,19 @@
     "style": "fade",
     "color": "#261B14"
   },
-  "top": "jacket",
+  "top": "blazer",
   "topColor": "#1E3A5F",
+  "pattern": "stripes",
+  "print": "#D4A024",
   "second": "#FFFFFF",
+  "wear": [
+    "tie",
+    "medal",
+    "backpack",
+    "watch"
+  ],
   "bottom": "trousers",
   "bottomColor": "#334155",
-  "shoes": "#1A1A1A"
+  "shoes": "#1A1A1A",
+  "shoeStyle": "sneakers"
 }

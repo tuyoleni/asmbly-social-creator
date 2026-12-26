@@ -13,10 +13,17 @@
   },
   "beard": "stubble",
   "hat": "cap",
-  "top": "shirt",
-  "topColor": "#B89B72",
+  "hatColor": "#3B5978",
+  "top": "denim",
+  "topColor": "#8C6E4E",
   "second": "#EFE7DA",
-  "bottom": "trousers",
-  "bottomColor": "#3B4A5A",
-  "shoes": "#3D2B1F"
+  "wear": [
+    "toolbelt",
+    "watch",
+    "patches"
+  ],
+  "bottom": "jeans",
+  "bottomColor": "#2E4057",
+  "shoes": "#3D2B1F",
+  "shoeStyle": "boots"
 }

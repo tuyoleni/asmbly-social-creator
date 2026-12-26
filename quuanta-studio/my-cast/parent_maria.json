@@ -1,5 +1,5 @@
 {
-  "role": "Meme Maria, warm mother & community elder",
+  "role": "Meme Maria, proud Herero mother & community elder",
   "sounds": "woman",
   "height": 1.65,
   "build": 1,
@@ -8,16 +8,25 @@
     "wide": 1.03
   },
   "hair": {
-    "style": "scarf",
-    "color": "#C84B31"
+    "style": "short",
+    "color": "#1E1815"
   },
+  "hat": "otjikaiva",
+  "hatColor": "#C84B31",
   "earrings": true,
   "lashes": true,
-  "top": "dress",
+  "top": "herero",
   "topColor": "#2E7A5A",
-  "pattern": "kitenge",
+  "pattern": "shweshwe",
   "print": "#F3CD56",
-  "bottom": "skirt",
+  "second": "#C84B31",
+  "wear": [
+    "beads",
+    "watch"
+  ],
+  "bottom": "long",
   "bottomColor": "#2E7A5A",
-  "shoes": "#4A3222"
+  "bottomPattern": "shweshwe",
+  "shoes": "#4A3222",
+  "shoeStyle": "sandals"
 }

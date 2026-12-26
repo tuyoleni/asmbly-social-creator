@@ -15,9 +15,17 @@
   "beard": "moustache",
   "glasses": "square",
   "top": "suit",
-  "topColor": "#2C3E50",
+  "topColor": "#243447",
+  "pattern": "pinstripe",
+  "print": "#3A4E66",
   "second": "#FAF9F7",
+  "wear": [
+    "tie",
+    "pen",
+    "watch"
+  ],
   "bottom": "trousers",
-  "bottomColor": "#2C3E50",
-  "shoes": "#1C1917"
+  "bottomColor": "#243447",
+  "shoes": "#1C1917",
+  "shoeStyle": "plain"
 }

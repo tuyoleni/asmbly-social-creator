@@ -10,15 +10,21 @@
   },
   "hair": {
     "style": "bun",
-    "color": "#8C6239"
+    "color": "#8C5A34"
   },
   "glasses": "round",
   "earrings": true,
   "lashes": true,
-  "top": "jacket",
-  "topColor": "#4F8A6E",
-  "second": "#FAF9F7",
+  "top": "labcoat",
+  "topColor": "#F8FAFC",
+  "second": "#4F8A6E",
+  "wear": [
+    "lanyard",
+    "pen",
+    "watch"
+  ],
   "bottom": "trousers",
   "bottomColor": "#334155",
-  "shoes": "#4A3728"
+  "shoes": "#4A3728",
+  "shoeStyle": "plain"
 }
