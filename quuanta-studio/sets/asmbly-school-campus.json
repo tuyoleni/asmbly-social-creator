@@ -1,6 +1,6 @@
 {
   "name": "asmbly-school-campus",
-  "title": "Namibian school campus exterior",
+  "title": "Khomas High School \u2014 Namibian School Campus",
   "tags": [
     "school",
     "outside",
@@ -8,7 +8,7 @@
     "day"
   ],
   "sky": [
-    "#7FB2E6",
+    "#78AEE6",
     "#FFF0CC"
   ],
   "sun": {
@@ -17,25 +17,25 @@
       0.58,
       0.78
     ],
-    "color": "#FFE2AC",
+    "color": "#FFE4B0",
     "power": 2.8,
     "soft": 1.4
   },
   "haze": {
-    "color": "#F7E6C4",
-    "near": 32,
-    "far": 120
+    "color": "#F5E4C4",
+    "near": 36,
+    "far": 130
   },
   "camera": {
     "from": [
       0.0,
       1.55,
-      5.2
+      5.4
     ],
     "at": [
       0.0,
-      1.15,
-      -1.5
+      1.45,
+      -2.0
     ],
     "fov": 42
   },
@@ -46,98 +46,141 @@
         140,
         120
       ],
-      "color": "#D6A972"
+      "color": "#D4A874"
     },
     {
       "kind": "plain",
       "size": [
-        18,
-        12
+        26,
+        18
       ],
-      "color": "#C9B99F",
+      "color": "#C7C2B8",
       "soft": true
     }
   ],
   "items": [
     {
+      "use": "kolmanskop-house",
+      "at": [
+        0.0,
+        -9.8
+      ],
+      "turn": 0,
+      "size": 1.05
+    },
+    {
       "use": "gabled-house",
       "at": [
-        -4.4,
-        -6.2
+        -6.8,
+        -8.5
       ],
-      "turn": 6,
-      "size": 1.15
+      "turn": 14,
+      "size": 1.25
     },
     {
-      "use": "block-house",
+      "use": "gabled-house",
       "at": [
-        2.2,
-        -5.6
+        6.8,
+        -8.5
       ],
-      "turn": -5,
-      "size": 1.25,
+      "turn": -14,
+      "size": 1.25
+    },
+    {
+      "use": "billboard",
+      "at": [
+        -1.45,
+        -4.8
+      ],
+      "size": 0.36,
       "props": {
-        "col": "#F2DFC1",
-        "roof": 1,
-        "i": 2
+        "text": "KHOMAS HIGH SCHOOL",
+        "small": "WINDHOEK \u00b7 NAMIBIA",
+        "color": "#1E3A5F",
+        "ink": "#FFF8E7"
       }
     },
     {
-      "use": "block-house",
-      "at": [
-        7.5,
-        -5.0
-      ],
-      "turn": -18,
-      "size": 1.2,
-      "props": {
-        "col": "#EBC999",
-        "roof": 1,
-        "i": 3
-      }
-    },
-    {
-      "use": "bench",
+      "use": "bollard",
       "at": [
         -2.2,
-        -1.9
-      ],
-      "turn": 16
+        -3.2
+      ]
+    },
+    {
+      "use": "bollard",
+      "at": [
+        2.2,
+        -3.2
+      ]
     },
     {
       "use": "bench",
       "at": [
-        2.3,
-        -1.8
+        -2.4,
+        -2.0
       ],
-      "turn": -18
+      "turn": 14
     },
     {
-      "use": "iron-fence",
+      "use": "bench",
       "at": [
-        -9.0,
-        -7.8
+        2.5,
+        -2.0
       ],
-      "row": {
-        "n": 6,
-        "step": [
-          3.6,
-          0
-        ]
-      }
+      "turn": -14
     },
     {
-      "use": "water-tank",
+      "use": "pot-plant",
       "at": [
-        6.2,
-        -6.6
+        -1.8,
+        -3.4
       ]
+    },
+    {
+      "use": "pot-plant",
+      "at": [
+        1.8,
+        -3.4
+      ]
+    },
+    {
+      "use": "street-lamp",
+      "at": [
+        -3.6,
+        -3.6
+      ]
+    },
+    {
+      "use": "street-lamp",
+      "at": [
+        3.6,
+        -3.6
+      ]
+    },
+    {
+      "use": "litter-bin",
+      "at": [
+        3.4,
+        -2.2
+      ]
+    },
+    {
+      "use": "minibus",
+      "at": [
+        6.0,
+        -2.6
+      ],
+      "turn": -22,
+      "props": {
+        "sign": "SCHOOL BUS"
+      }
     },
     {
       "use": "acacia-tree",
       "at": [
-        -5.8,
-        -4.2
+        -5.2,
+        -4.6
       ],
       "size": 1.2,
       "props": {
@@ -147,8 +190,8 @@
     {
       "use": "acacia-tree",
       "at": [
-        5.0,
-        -4.4
+        5.4,
+        -4.8
       ],
       "turn": 45,
       "size": 1.2,
