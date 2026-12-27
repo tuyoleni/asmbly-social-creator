@@ -8,7 +8,7 @@ export const SEATS = {
   bath: { use: 'bathtub', off: 'clothes', where: ['bathroom'], width: 2.1, clear: 1.2, seats: [[0, 0, 0.12], [0.55, 0.01, 0.12]] },
   sofa: { use: 'sofa', width: 2.6, clear: 1.4, sit: true, seats: [[-0.5, 0.47, 0.27], [0.5, 0.47, 0.27], [0, 0.46, 0.27]] },
   bench: { use: 'bench', width: 2.4, clear: 1.2, sit: true, seats: [[-0.42, 0.3, 0.2], [0.42, 0.3, 0.2]] },
-  desk: { use: 'school-desk', width: 2.2, clear: 1.2, sit: true, seats: [[0, -0.35, 0.22], [-0.45, -0.35, 0.22], [0.45, -0.35, 0.22]], idle: ['markbooks'] },
+  desk: { use: 'school-desk', width: 2.2, clear: 1.2, sit: true, seats: [[0, 0.06, 0.22], [-0.45, 0.06, 0.22], [0.45, 0.06, 0.22]], idle: ['markbooks'] },
 };
 
 // What can stand close to the lens, out of focus, when the script does not say. The first ones a place already has are used.
