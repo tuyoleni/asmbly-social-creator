@@ -124,6 +124,42 @@
       "instagram_url": null,
       "linkedin_url": null,
       "pin_url": "https://www.pinterest.com/pin/354377064446158470/"
+    },
+    {
+      "pin_id": "486529566016856670",
+      "pin_url": "https://www.pinterest.com/pin/486529566016856670/",
+      "date": "2026-12-26",
+      "slug": "family-day-carousel",
+      "format": "carousel",
+      "ratio": "4:5",
+      "slides": [
+        "output/2026-12-26-family-day-01-cover.png",
+        "output/2026-12-26-family-day-02-stanza-1.png",
+        "output/2026-12-26-family-day-03-stanza-2.png",
+        "output/2026-12-26-family-day-04-stanza-3.png",
+        "output/2026-12-26-family-day-05-closing.png"
+      ],
+      "output_txt": "output/2026-12-26-family-day-carousel.txt",
+      "buffer_instagram_post_id": "6b2ffb457049d377e5f2eb4d",
+      "buffer_linkedin_post_id": "6b2ffb50b240e18b870a8bc6"
+    },
+    {
+      "pin_id": "user-upload-new-year-2027-rays-and-27",
+      "date": "2027-01-01",
+      "slug": "new-year-2027-carousel",
+      "format": "carousel",
+      "ratio": "4:5",
+      "slides": [
+        "output/2026-12-31-new-year-2027-01-cover.png",
+        "output/2026-12-31-new-year-2027-02-thank-you.png",
+        "output/2026-12-31-new-year-2027-03-wonder.png",
+        "output/2026-12-31-new-year-2027-04-wish.png",
+        "output/2026-12-31-new-year-2027-05-happy-2027.png"
+      ],
+      "output_txt": "output/2026-12-31-new-year-2027-carousel.txt",
+      "due_at": "2027-01-01T07:00:00Z",
+      "buffer_instagram_post_id": "6b3621ce897ea29066fbebdd",
+      "buffer_linkedin_post_id": "6b3621cf066df54c82fc6e26"
     }
   ],
   "pin_ids": [

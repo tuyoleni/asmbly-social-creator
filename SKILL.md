@@ -49,6 +49,7 @@ Every single graphic or Reel — built 1-of-1 from an unseen Pinterest pin by An
   - **LinkedIn Feed Video:** Native **`4:5` (`1080×1350`)** automatically exported alongside every Reel (`*-linkedin-4x5.mp4`, centered on `y: 200..1550`) so LinkedIn never letterboxes or crops a 9:16 Reel.
   - Keep ALL text and focal UI strictly inside `y: 250..1500` (`top >= 250px`, `bottom <= 1500px` clearing the 420px bottom caption/audio bar) and `x: 80..900` in the lower half (`y > 960`, clearing the 180px right-side like/comment/share rail) / `x: 80..1000` in the upper half.
 - **Lo-Fi Music at 50% Volume:** Always mix real Lo-Fi tracks from `brand/audio/` at **`50%` volume (`--music-volume 0.50`)** via `scripts/audio.py` so music sits smoothly beneath the visuals without ever overpowering.
+- **Instagram Carousel Music (via Buffer):** Whenever publishing a multi-slide **Instagram carousel** through Buffer, ALWAYS attach a **warm, intentional song that directly matches the post's topic and emotional theme** (never a random or generic track). Search Buffer's Instagram audio catalog (`searchInstagramAudio` / `searchInstagramAudioCatalog`) with theme-relevant queries and attach via `metadata.instagram.audio` (or `metadata.instagram.stickerFields.music` for reminder-based publishing).
 
 ### 2. True Mobile-Feed Typography (`>= 28px` Hard Floor on `1080px` Canvas)
 An Instagram/LinkedIn `1080×1350` graphic displays at ~`375px` wide on a phone (`0.35x` scale). Anything below `28px` shrinks under `10px` and becomes unreadable:
